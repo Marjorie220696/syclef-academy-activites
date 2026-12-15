@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>F01-ELEC-01 | Comprendre les fondamentaux de l'électricité – Relevez le défi de fin de module</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+:root{--k:1;--fs:calc(var(--k) * clamp(14px, 0.55vw + 0.85vh + 3px, 19px));--cyan:#55C2FB;--orange:#FA9035;--ok:#5EE0A0;--ko:#FF9A8C;--line:rgba(170,210,255,.30);--muted:#CFDDF2}
+body{font-family:Calibri,Arial,sans-serif;color:#F4F8FF;background:#0b2350;font-size:var(--fs);line-height:1.3;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 55% at 50% -8%,rgba(103,164,225,.55),transparent 60%),radial-gradient(ellipse 60% 50% at 88% 110%,rgba(85,194,251,.16),transparent 60%),linear-gradient(180deg,#1d5296 0%,#164382 35%,#0f3268 70%,#0a234c 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* En-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px)}
+.mod{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tbtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.45em;padding:0 .9em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:.9em}
+.tbtn:hover{background:rgba(255,255,255,.15)}
+.langbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:0 0 0 12px;min-height:44px}
+.langbox label{font-weight:700;font-size:.9em}
+select{font:inherit;color:#fff;background:#12396f;border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 6px;max-width:100%}
+
+/* Progression */
+.prog{display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:0 clamp(10px,2vw,28px) clamp(6px,1.1vh,12px)}
+.prog[hidden],.nav[hidden]{display:none}
+.ptxt{margin:0;font-weight:700;white-space:nowrap;font-size:.95em}
+.dots{display:flex;list-style:none;margin:0;padding:0;flex:1;align-items:center;min-width:0}
+.dots li{flex:1;display:flex;align-items:center;min-width:0}
+.dots li:last-child{flex:0 0 auto}
+.dot{width:clamp(20px,2.3vw,28px);height:clamp(20px,2.3vw,28px);border-radius:50%;display:grid;place-items:center;font-size:.72em;font-weight:700;border:2px solid rgba(207,221,242,.45);color:rgba(235,243,255,.75);background:rgba(255,255,255,.05);flex:none;transition:transform .25s}
+.dot svg{width:70%;height:70%}
+.dot.done{background:var(--cyan);border-color:var(--cyan);color:#0b2350}
+.dot.cur{border-color:var(--orange);color:#fff;background:rgba(250,144,53,.28);transform:scale(1.2);box-shadow:0 0 0 4px rgba(250,144,53,.22)}
+.seg{flex:1;height:3px;margin:0 4px;border-radius:2px;background:rgba(207,221,242,.22)}
+.seg.done{background:var(--cyan)}
+
+/* Zone principale */
+main{min-height:0;overflow:hidden;padding:0 clamp(10px,2vw,28px);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+main>*{min-height:0;min-width:0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(0,12,45,.35),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fit{overflow:hidden}
+.btn{min-height:44px;min-width:44px;padding:.45em 1.1em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.09);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.1}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.17)}
+.btn.pri{background:linear-gradient(180deg,#FFB06A,#FA9035);color:#0b1f3f;border-color:#FFC896;box-shadow:0 6px 18px rgba(250,144,53,.35)}
+.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#FFC08A,#FF9C45)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.big{font-size:1.2em;padding:.6em 2.1em}
+h1,h2,h3{margin:0;line-height:1.15}
+
+/* Introduction */
+.intro{display:grid;place-items:center;min-height:0;padding-bottom:clamp(6px,1.4vh,16px)}
+.icard{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,1.5vh,16px);padding:clamp(12px,2.2vw,30px)}
+.icard img{width:100%;height:auto;max-height:30vh;object-fit:cover;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .icard img{max-height:16vh}
+.intro.c2 .icard img{display:none}
+h1{font-size:2.15em}
+.lead{margin:0;font-size:1.15em;font-weight:700}
+.case{margin:0;color:var(--muted);max-width:52em}
+.meta{margin:0;font-size:.85em;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;color:#E6F0FF}
+
+/* Étape */
+.step{display:grid;gap:clamp(8px,1.4vw,18px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:2px}
+.visual{order:-1;display:flex;flex-direction:column;padding:clamp(6px,1vw,14px);min-height:0;min-width:0}
+.qpanel{display:flex;flex-direction:column;gap:.5em;padding:clamp(10px,1.4vw,22px);min-height:0;min-width:0}
+.stagewrap{flex:1;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
+.stage{position:relative;width:min(100cqw,calc(100cqh * 5 / 3));height:min(100cqh,calc(100cqw * 3 / 5))}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.badge{background:var(--orange);color:#0b1f3f;font-weight:700;border-radius:999px;padding:.12em .7em;font-size:.8em;white-space:nowrap}
+h2{font-size:1.3em}
+.sit{margin:0;color:var(--muted)}
+.sit .lab{display:inline-block;font-weight:700;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.06em;margin-inline-end:.5em;border:1px solid var(--line);border-radius:6px;padding:0 .4em;vertical-align:1px}
+.q{margin:0;font-weight:700;font-size:1.08em;color:#fff}
+.hint{margin:0;font-size:.86em;color:var(--muted)}
+.inter{display:flex;flex-direction:column;gap:.42em}
+.qpanel>*{flex-shrink:0}
+.qpanel{container-type:inline-size}
+@container (min-width:440px){.inter .arow{flex-direction:row;align-items:center;gap:.6em}.inter .arow label{flex:0 0 36%}.inter .arow select{flex:1;min-width:0}}
+.step.c1 .hint{display:none}
+.step.c3.answered .sit{display:none}
+.opts{display:flex;flex-direction:column;gap:.42em}
+.opt{display:flex;align-items:center;gap:.7em;text-align:start;width:100%;min-height:44px;padding:.42em .8em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.2}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13)}
+.opt .rad{flex:none;width:1.15em;height:1.15em;border-radius:50%;border:2px solid #D7E8F8;display:grid;place-items:center}
+.opt[aria-pressed="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.opt[aria-pressed="true"] .rad::after{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--cyan)}
+.opt .otx{flex:1}
+.opt .mk{flex:none;display:flex}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.15em;font-weight:700;min-height:54px}
+.tf .opt .otx{flex:0 1 auto}
+.is-ok{border-color:var(--ok)!important;border-width:2px!important;background:rgba(94,224,160,.15)!important}
+.is-ko{border-color:var(--ko)!important;border-width:2px!important;background:rgba(255,154,140,.14)!important}
+
+/* Association */
+.arow{display:flex;flex-direction:column;gap:.2em}
+.arow label{font-weight:700;display:flex;align-items:center;gap:.4em}
+.arow select{width:100%;min-height:44px;font-size:.92em}
+.sheet{height:100%;display:flex;flex-direction:column;gap:.6em;justify-content:center;padding:.4em .6em}
+.sh-t{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.85em;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:.35em}
+.srow{display:grid;grid-template-columns:auto minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:.7em;padding:.5em .6em;border:1px dashed rgba(207,221,242,.4);border-radius:12px;background:rgba(6,24,56,.35)}
+.srow.filled{border-style:solid;border-color:rgba(85,194,251,.65)}
+.sic svg{width:clamp(28px,3.4vw,46px);height:auto;display:block}
+.sn{font-weight:700}
+.sv{color:var(--muted);font-size:.9em}
+.srow.filled .sv{color:#fff}
+
+/* Saisie numérique */
+.numl{font-weight:700}
+.numrow{display:flex;align-items:center;gap:.6em}
+.numrow input{font:inherit;font-size:1.25em;width:7em;min-height:48px;border-radius:10px;border:2px solid var(--line);background:rgba(4,20,48,.6);color:#fff;padding:0 .5em}
+.numrow input::placeholder{color:#9FB4D3}
+.unit{font-weight:700;font-size:1.1em}
+
+/* Classement */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.32em}
+.ord li{display:flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:.12em .25em .12em .6em;min-height:44px}
+.pos{font-weight:700;color:var(--muted);width:1.2em;flex:none}
+.let{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#0b1f3f;font-weight:700;display:grid;place-items:center;font-size:.85em}
+.ord .otx{flex:1;line-height:1.15}
+.mv{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.09);display:grid;place-items:center}
+.mv:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.mv:disabled{opacity:.3}
+.ord .mk{display:flex;padding:0 .4em}
+
+/* Étiquettes et zones */
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{min-height:44px;padding:.3em .95em;border-radius:999px;border:2px dashed rgba(207,221,242,.65);background:rgba(10,35,76,.65);font-weight:700;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip:hover:not(:disabled){background:rgba(30,70,130,.8)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:var(--orange);background:rgba(250,144,53,.25)}
+.chip .where{font-weight:400;color:var(--muted);font-size:.85em}
+.chip.dragging{opacity:.4}
+.chip:disabled{cursor:default;opacity:.75}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:.3em .9em;border-radius:999px;border:2px solid var(--orange);background:#16437f;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.zbtn,.hs,.dz{position:absolute;border-radius:14px;display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:44px}
+.zbtn{border:2px dashed rgba(207,221,242,.5);background:transparent;justify-content:flex-start;padding-top:.4em}
+.zbtn:hover:not(:disabled),.hs:hover:not(:disabled){background:rgba(85,194,251,.1)}
+.zbtn[aria-pressed="true"],.hs[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.13)}
+.hs{border:2px dashed rgba(207,221,242,.6);background:transparent;justify-content:flex-end;padding:.15em}
+.ztag{background:rgba(8,26,56,.9);border:1px solid var(--line);border-radius:999px;padding:.15em .75em;font-weight:700;font-size:.92em;display:inline-flex;gap:.35em;align-items:center;line-height:1.15;text-align:center}
+.hs .ztag{font-size:.86em;padding:.12em .55em}
+.selm{font-weight:400;color:var(--cyan)}
+.zbtn:disabled,.hs:disabled,.dz:disabled{cursor:default}
+.dz{border:2px dashed rgba(250,144,53,.8);background:rgba(8,26,56,.78);justify-content:center;text-align:center;padding:.15em .3em;font-size:.92em;line-height:1.1}
+.dz .zn{font-size:.78em;color:var(--muted);font-weight:700;text-transform:uppercase;display:inline-flex;gap:.3em;align-items:center}
+.dz .zv{font-weight:700}
+.dz.filled{border-style:solid;border-color:var(--cyan)}
+.dz.hover{background:rgba(250,144,53,.3)}
+
+/* Retour pédagogique */
+.fb{border-radius:14px;padding:.55em .85em;border:1px solid;display:flex;flex-direction:column;gap:.28em}
+.fb.ok{border-color:rgba(94,224,160,.65);background:rgba(16,80,58,.5)}
+.fb.ko{border-color:rgba(255,154,140,.65);background:rgba(96,30,42,.5)}
+.fb-t{margin:0;font-weight:700;display:flex;align-items:center;gap:.4em;font-size:1.05em}
+.fb-x,.fb-k{margin:0;font-size:.95em}
+.fb-k .tag{display:inline-block;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(85,194,251,.22);border:1px solid rgba(85,194,251,.55);border-radius:6px;padding:0 .4em;margin-inline-end:.45em;vertical-align:1px}
+
+/* Résultat */
+.result{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(8px,1.4vw,18px);padding-bottom:2px}
+.rcard{padding:clamp(12px,1.6vw,24px);display:flex;flex-direction:column;gap:.6em;min-height:0}
+.rs-top{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap}
+.ring{width:clamp(90px,20vh,170px);height:auto;flex:none}
+.rnum{fill:#fff;font:700 28px Calibri,Arial,sans-serif}
+.kpis{display:flex;flex-direction:column;gap:.5em}
+.kpi{margin:0;display:flex;flex-direction:column}
+.kpi span{color:var(--muted);font-size:.85em}
+.kpi strong{font-size:1.6em;line-height:1.1}
+.lvl{margin:0;font-weight:700;font-size:1.25em;display:flex;align-items:center;gap:.45em}
+.lvl3{color:#A8F5CF}.lvl2{color:#FFD9A8}.lvl1{color:#FFC2B8}
+.lmsg{margin:0;color:var(--muted)}
+h3{font-size:.95em;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
+.rsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em}
+.rsteps li{display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.3em .1em;border-radius:10px;border:1px solid var(--line);font-size:.85em;font-weight:700}
+.rsteps li.ok{border-color:rgba(94,224,160,.55)}
+.rsteps li.ko{border-color:rgba(255,154,140,.55)}
+.notions{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em}
+.notions li{display:flex;gap:.55em;align-items:center}
+.nn{flex:none;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--ko);display:grid;place-items:center;font-size:.8em;font-weight:700}
+.none{margin:0;color:var(--muted)}
+.rbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6em;padding-top:.3em}
+
+/* Revoir mes réponses */
+.review{display:flex;flex-direction:column;gap:.55em;padding-bottom:2px}
+.rgrid{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.pp9 .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp6 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp3 .rgrid{grid-template-columns:minmax(0,1fr)}
+.rv{padding:.5em .75em;display:flex;flex-direction:column;gap:.22em;min-height:0;overflow:hidden;font-size:.86em}
+.rv p{margin:0}
+.rv.ok{border-color:rgba(94,224,160,.5)}
+.rv.ko{border-color:rgba(255,154,140,.5)}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.rv .st{display:inline-flex;align-items:center;gap:.3em;font-weight:700}
+.rv h3{font-size:1em;text-transform:none;letter-spacing:0;color:#fff}
+.lab2{font-weight:700;color:var(--cyan)}
+
+/* Navigation */
+.nav{display:flex;align-items:center;gap:10px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px);padding-bottom:max(clamp(6px,1.2vh,14px),env(safe-area-inset-bottom))}
+.nav .sp{flex:1;margin:0;font-size:.82em;color:var(--muted);text-align:center}
+
+/* SVG */
+.zonebg{fill:rgba(255,255,255,.035);stroke:rgba(207,221,242,.25);stroke-dasharray:5 6}
+.pipe{fill:none;stroke:#4A3020;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.pipe-in{fill:none;stroke:#C0835A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#8FE3FF;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 13;animation:flow 3.4s linear infinite;filter:url(#glow)}
+.flow.fast{animation-duration:2.4s}
+.flow.slow{stroke:#7EE8D2;stroke-width:7;stroke-dasharray:12 8;animation-duration:9s}
+.flow.weak{stroke-dasharray:3 17;animation-duration:6s}
+.flow.big{stroke-width:5}
+.flow.still{animation:pulse 5s ease-in-out infinite;stroke-dasharray:none;opacity:.55;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes pulse{50%{opacity:.95}}
+.spin{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 2.4s linear infinite;opacity:0}
+.drop.d2{animation-delay:-.8s}.drop.d3{animation-delay:-1.6s}
+@keyframes drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.lbl{fill:#EEF5FF;font:700 19px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px;stroke-linejoin:round}
+.tagt{fill:#fff;font:700 18px Calibri,Arial,sans-serif}
+.lett{fill:#0b1f3f;font:700 21px Calibri,Arial,sans-serif}
+
+@media (min-aspect-ratio:1/1) and (min-width:561px){.step.c2.answered .sit{display:none}}
+/* Écrans portrait / étroits : visuel au-dessus de la question */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+  .step{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,34%) minmax(0,1fr)}
+  .step.c1{grid-template-rows:minmax(0,25%) minmax(0,1fr)}
+  .step.c2.answered,.step.c3.answered{grid-template-rows:minmax(0,1fr)}
+  .step.c2.answered .visual,.step.c3.answered .visual{display:none}
+  .result{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .ring{width:clamp(80px,14vh,130px)}
+  .rsteps{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .mod{display:none}
+  .top{justify-content:flex-end}
+  .nav .btxt,.tbtn .btxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .sp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav{justify-content:space-between}
+  .ptxt{font-size:.85em}
+  .rsteps li{font-size:.75em}
+  .rsteps li .ic{width:1em;height:1em}
+  h1{font-size:1.7em}
+}
+@media (max-height:500px){
+  .top{padding-top:4px;padding-bottom:4px}
+  .prog{padding-bottom:4px}
+  .nav{padding-top:4px;padding-bottom:4px}
+  .icard img{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== Compléments moteur v2 ===== */
+.hero{width:100%;height:auto;max-height:30vh;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .hero{max-height:16vh}
+.intro.c2 .hero{display:none}
+.fx{white-space:nowrap;font-family:Calibri,Arial,sans-serif;font-weight:700;color:#FFE3B8}
+.fx sub{font-size:.72em;line-height:0}
+.opt.sm{min-height:44px;padding:.35em .7em;width:auto;flex:1 1 auto}
+.segs{display:flex;flex-wrap:wrap;gap:.4em}
+.grp{display:flex;flex-direction:column;gap:.3em;padding:.45em .6em;border:1px solid var(--line);border-radius:12px;background:rgba(6,24,56,.3)}
+.glab{margin:0;font-weight:700}
+.gsel{margin:0;color:var(--cyan);font-weight:700}
+.fxcard{border:1px solid rgba(85,194,251,.5);border-radius:14px;background:rgba(6,24,56,.45);padding:.6em .9em;display:flex;flex-direction:column;gap:.25em}
+.fxl{margin:0;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.fxm{margin:0;font-size:1.35em}
+.fxd{margin:0;color:#fff;font-weight:700}
+.checks{display:grid;grid-template-columns:1fr;gap:.35em}
+@container (min-width:520px){.checks{grid-template-columns:1fr 1fr}}
+.chk{display:flex;align-items:center;gap:.6em;text-align:start;min-height:44px;padding:.35em .65em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.15;font-size:.95em}
+.chk:hover:not([aria-disabled="true"]){background:rgba(255,255,255,.13)}
+.chk .box{flex:none;width:1.15em;height:1.15em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center}
+.chk[aria-checked="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.chk[aria-checked="true"] .box{background:var(--cyan);border-color:var(--cyan)}
+.chk[aria-checked="true"] .box::after{content:"";width:.32em;height:.6em;border:solid #0b2350;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk .otx{flex:1}.chk .mk{flex:none;display:flex}
+.chk[aria-disabled="true"]{cursor:default}
+.is-miss{border:2px dashed var(--ok)!important}
+.vbtn{position:absolute;display:flex;align-items:center;justify-content:center;gap:.35em;min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(207,221,242,.6);background:rgba(8,26,56,.85);font-weight:700;font-size:1em;padding:0 .4em}
+.vbtn:hover:not(:disabled){background:rgba(30,70,130,.9)}
+.vbtn[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.25)}
+.vbtn:disabled{cursor:default}
+.hs.gauge{justify-content:flex-start;padding-top:.2em}
+.dz .zn{text-transform:none;font-size:.82em;line-height:1.1}
+/* SVG moteur v2 */
+.lbl.sym{font-size:22px}
+.lbl.small{font-size:15px;fill:#CFDDF2}
+.sbs{font-size:70%}
+.fxbox{fill:rgba(6,24,56,.75);stroke:#55C2FB;stroke-width:1.5}
+.fxs{fill:#FFE3B8;font:700 21px Calibri,Arial,sans-serif}
+.sbox{fill:rgba(6,24,56,.6);stroke:rgba(170,210,255,.45);stroke-width:1.5}
+.sbox.empty{stroke-dasharray:6 5;stroke:#FA9035}
+.big1{fill:#fff;font:700 24px Calibri,Arial,sans-serif}
+.gnum{fill:#0B2350;font:700 15px Calibri,Arial,sans-serif}
+.gunit{fill:#36506F;font:700 14px Calibri,Arial,sans-serif}
+.lcd{fill:#8FE3FF;font:700 20px Calibri,Arial,sans-serif}
+.tagr{fill:rgba(8,26,56,.9);stroke:#55C2FB;stroke-width:1.5}
+.tagr.big{stroke:#FA9035;stroke-width:2.5}
+.tagr.q{stroke:#FA9035;stroke-dasharray:5 4}
+.flow.up{animation-duration:4.5s}
+.flow.slow2{animation-duration:6s}
+.bub{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-6px)}}
+.fill{transition:y .5s ease,height .5s ease}
+.rsteps.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp4 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp2 .rgrid{grid-template-columns:minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ===== Compléments moteur v3 ===== */
+.sy{white-space:nowrap}
+.sy sub{font-size:.72em;line-height:0}
+.dz .zv{font-size:1.15em}
+/* ===== Compléments moteur v4 ===== */
+.lbl.small2{font-size:17px;fill:#EEF5FF}
+.lbl.val{fill:#FFE3B8}
+.pline{fill:none;stroke:#FFD27A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.curve{fill:none;stroke:#55C2FB;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.curve.dash{stroke-dasharray:6 7;opacity:.8}
+.colr{fill:url(#gSteel);stroke:#5E7290;stroke-width:1.5}
+.hl{fill:none;stroke-width:24;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.hlA{stroke:#55C2FB}
+.hlB{stroke:#FFA24D;animation:hlp 2.4s ease-in-out infinite}
+@keyframes hlp{50%{opacity:.45}}
+.heat{animation:heat 2.6s ease-in-out infinite}
+@keyframes heat{50%{transform:translateY(-4px);opacity:.55}}
+.turb,.turb.d2,.turb.d3{animation:spin 2.8s linear infinite;transform-box:fill-box;transform-origin:center}
+.turb.d2{animation-duration:2.1s}.turb.d3{animation-duration:3.4s}
+/* Dernier palier d'ajustement : le visuel décoratif s'efface si l'interaction n'en dépend pas (évite un texte trop petit) */
+.step.c3:not(.needvis){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.step.c3:not(.needvis) .visual{display:none}
+/* Panneau large (paysage, grand écran) : lignes compactes */
+.arows{display:flex;flex-direction:column;gap:.42em}
+.step.c2 .inter .arow{flex-direction:row;align-items:center;gap:.6em}.step.c2 .inter .arow label{flex:0 0 38%}.step.c2 .inter .arow select{flex:1;min-width:0}
+@container (min-width:700px){
+ .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .grp{flex-direction:row;align-items:center;gap:.8em}.grp .glab{flex:0 0 34%}.grp .segs{flex:1}
+ .checks{grid-template-columns:1fr 1fr 1fr}
+ .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Paysage de faible hauteur (téléphone couché) : progression et outils sur une seule ligne */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #app{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  .prog{grid-column:1;grid-row:1;padding-top:4px;padding-bottom:4px}
+  .top{grid-column:2;grid-row:1}
+  .top .mod{display:none}
+  main,.nav{grid-column:1/-1}
+}
+/* Paliers compacts : mise en grille dès que le panneau le permet */
+@container (min-width:560px){
+ .step.c2 .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .step.c2 .grp{flex-direction:row;align-items:center;gap:.8em}.step.c2 .grp .glab{flex:0 0 34%}.step.c2 .grp .segs{flex:1}
+ .step.c2 .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+.step.c3 .checks{grid-template-columns:1fr 1fr}
+.step.c3.answered .q{display:none}
+.step.c3 .grp{padding:.2em .5em}.step.c3 .inter,.step.c3 .arows,.step.c3 .checks,.step.c3 .opts{gap:.28em}.step.c3 .qpanel{gap:.35em}
+@container (min-width:560px){.step.c2 .checks,.step.c3 .checks{grid-template-columns:1fr 1fr 1fr}}
+.dz .zn{font-size:1em;color:#fff}.dz .zv{font-size:1.05em;color:var(--cyan)}.dz.filled .zv{color:#fff}
+/* ===== Compléments moteur v7 ===== */
+.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-aspect-ratio:1/1),(max-width:560px){.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Zones de dépôt dans le panneau (lignes) */
+.dzrows{display:flex;flex-direction:column;gap:.38em}
+.dz.row{position:static;flex-direction:row;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:44px;padding:.3em .7em;text-align:start;border-radius:12px;font-size:1em}
+.dz.row .zn{flex:0 1 48%;font-size:.92em;color:#fff;text-transform:none}
+.dz.row .zv{flex:1 1 52%;text-align:end;font-size:.95em;color:var(--cyan)}
+.dz.row.filled .zv{color:#fff}
+@container (max-width:380px){.dz.row{flex-direction:column;align-items:flex-start;gap:.1em}.dz.row .zv{text-align:start}}
+/* Repères cliquables sur schéma (sélection multiple) */
+.hs.hm{justify-content:flex-start;align-items:flex-start;padding:.2em;border-color:rgba(207,221,242,.45)}
+.hs.hm .ztag{font-size:1em;min-width:1.9em;justify-content:center;background:rgba(8,26,56,.92)}
+.hs.hm[aria-pressed="true"]{border:3px solid var(--orange);background:rgba(250,144,53,.16)}
+.hs.hm[aria-pressed="true"] .ztag{background:var(--orange);color:#0b1f3f;border-color:#FFC896}
+.hs.hm.is-miss{background:rgba(94,224,160,.08)!important}
+.legend{display:flex;flex-direction:column;gap:.25em}
+.leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2em .8em;font-size:.92em}
+.leg li{display:flex;align-items:center;gap:.4em;color:var(--muted)}
+.leg li.on{color:#fff;font-weight:700}
+.lbox{flex:none;width:1.05em;height:1.05em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center;color:#0b2350}
+.leg li.on .lbox{background:var(--orange);border-color:var(--orange)}
+.lbox svg{width:90%;height:90%}
+/* Classement : lettres de repères */
+.ord .let{background:#FFD27A}
+/* SVG moteur v7 */
+.obsr{fill:rgba(8,26,56,.92);stroke:#55C2FB;stroke-width:1.5}
+.obsr.w{stroke:#FA9035;stroke-width:2.2}
+.obst{fill:#fff;font:700 15px Calibri,Arial,sans-serif}
+.lbl.hd{fill:#8FE3FF}
+.bub.mb{animation-duration:1.8s}
+/* Paliers compacts moteur v7 : zones de dépôt et classement en grille quand le panneau est large */
+@container (min-width:560px){
+ .step.c2 .dzrows,.step.c3 .dzrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+ .step.c2 .dz.row,.step.c3 .dz.row{flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+ .step.c2 .dz.row .zv,.step.c3 .dz.row .zv{text-align:start}
+ .step.c3 .ord{display:grid;grid-template-columns:1fr 1fr;gap:.3em .6em}
+}
+.dz.row .zn,.dz.row .zv{min-width:0;overflow-wrap:anywhere}
+/* Téléphone couché : après validation, le schéma s'efface au dernier palier pour laisser la place au retour */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .step.c3.answered{grid-template-columns:minmax(0,1fr)}
+ .step.c3.answered .visual{display:none}
+}
+.gsel{display:flex;align-items:center;gap:.35em}
+.gsel.exp{color:var(--ok)}
+.leg li .ic{width:1em;height:1em}
+.leg li.good{color:#fff}
+/* Observations de l'inspection reprises dans la légende quand le schéma est petit (portrait, téléphone couché) */
+.leg .lo{display:none;font-weight:400;color:#FFE3B8}
+@media (max-aspect-ratio:1/1),(max-height:500px){.leg .lo{display:inline}.leg{font-size:.86em}}
+
+/* ===== Compléments F01-ELEC-01 ===== */
+.wire{fill:none;stroke:#DCE6F2;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pm{fill:#F4F8FF;font:700 18px Calibri,Arial,sans-serif}
+.pm.dk{fill:#0b1f3f}.pm.sm{font-size:15px}
+.mtr{fill:#F4F8FF;font:700 19px Calibri,Arial,sans-serif}
+.mtr.lt{font-size:22px}
+.lcd{fill:#1B2A41;font:700 28px Calibri,Arial,sans-serif;letter-spacing:2px}
+.big{fill:#FFFFFF;font:700 44px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px}
+.lbl.fx{font-size:25px}
+
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="700" height="460"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E6"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F9"/><stop offset="1" stop-color="#94A7BF"/></linearGradient>
+  <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#55C2FB"/></linearGradient>
+ </defs>
+</svg>
+<div id="app">
+ <header class="top">
+  <p class="mod" id="mod"></p>
+  <div class="tools">
+   <button type="button" class="tbtn" id="pauseBtn"></button>
+   <div class="langbox"><label for="langSel" id="langLbl">Langue</label><select id="langSel"></select></div>
+  </div>
+ </header>
+ <div class="prog" id="prog" role="group" hidden></div>
+ <main id="main"></main>
+ <footer class="nav" id="nav" hidden></footer>
+</div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script>
+(function(){
+"use strict";
+/* TRADUCTIONS F01-ELEC-01 — un objet par langue (fr = langue source).
+   Aucun jeton de formule ; lettres de repères (A…F), nombres, symboles (U, I, R) et unités (V, A, Ω, Hz) inchangés. */
+const L = {
+fr: { name: "Français", ui: {
+  lang: "Langue", module: "F01-ELEC-01 | Comprendre les fondamentaux de l'électricité", start: "Commencer", prev: "Précédent", next: "Suivant",
+  validate: "Valider", result: "Voir mon résultat", pause: "Pause", resume: "Reprendre",
+  pauseAria: "Pause : mettre en pause les animations", resumeAria: "Reprendre les animations",
+  stepOf: "Étape {n} sur {t}", progress: "Progression du défi", stDone: "terminée", stCur: "en cours", stTodo: "à venir",
+  introTitle: "Relevez le défi de fin de module",
+  introLead: "Vous avez découvert les notions essentielles de ce module. À vous maintenant de les mettre en pratique !",
+  introCase: "Vous préparez des essais sur un petit circuit électrique : reconnaître le type de courant, lire la tension, l'intensité et la résistance avec leurs unités, brancher les appareils de mesure et appliquer la loi d'Ohm. Votre mission : justifier chaque valeur avant de la valider.",
+  introMeta: "7 étapes · 1 décision par étape · un circuit fil rouge",
+  introAlt: "Illustration : circuit électrique simple avec une pile, un interrupteur, une lampe et une résistance, un voltmètre branché aux bornes de la résistance et un ampèremètre dans la boucle, à côté de la formule de la loi d'Ohm, U = I × R, et des courbes d'un courant continu et d'un courant alternatif.",
+  situation: "Situation", ok: "Bonne réponse", ko: "Réponse incorrecte", remember: "À retenir",
+  needAnswer: "Répondez, puis validez pour continuer.", selected: "Sélectionné", notSel: "Non sélectionné",
+  hDrag: "Glissez une carte sur une zone, ou sélectionnez-la puis choisissez la zone.", hMulti: "Plusieurs réponses possibles.",
+  hOrder: "Utilisez les boutons Monter et Descendre pour classer les étapes.", hSpots: "Plusieurs repères possibles : sélectionnez-les sur le schéma.",
+  up: "Monter", down: "Descendre", moved: "« {l} » déplacée en position {n}.",
+  legend: "Repères", selNone: "Aucun repère sélectionné",
+  choose: "Choisir…", zoneEmpty: "Déposez une carte", data: "Données",
+  labelSel: "Carte « {l} » sélectionnée. Choisissez maintenant une zone.", placed: "« {l} » placée dans « {z} ».", removed: "Zone « {z} » vidée.",
+  finalTitle: "Votre résultat", score: "Score", rate: "Taux de réussite", passed: "Étapes réussies",
+  toReview: "Notions à revoir", noneReview: "Aucune : toutes les notions sont acquises.",
+  lvl3t: "Maîtrise solide", lvl3m: "Excellent travail : vous distinguez le courant continu et le courant alternatif, vous maîtrisez la tension, l'intensité, la résistance et leurs unités, et vous appliquez la loi d'Ohm avec méthode.",
+  lvl2t: "Acquis satisfaisants, quelques notions à consolider", lvl2m: "Bonne base. Revoyez les notions signalées avant de poursuivre le parcours.",
+  lvl1t: "Révision recommandée", lvl1m: "Reprenez les séquences liées aux notions à revoir, puis relevez à nouveau le défi.",
+  review: "Revoir mes réponses", restart: "Recommencer le défi", back: "Retour au résultat", reviewTitle: "Synthèse de vos réponses",
+  success: "Réussie", fail: "À revoir", yours: "Votre réponse", expected: "Réponse attendue", noAnswer: "Sans réponse",
+  step: "Étape", page: "Page {n} sur {t}", prevPage: "Page précédente", nextPage: "Page suivante",
+  scoreAria: "Score : {s} sur {t}", multiAns: "{c} bonne(s) réponse(s) sur {n} · {w} erreur(s)"
+  }, steps: [
+ { title: "Courant continu ou courant alternatif ?",
+   sit: "Avant les essais, vous recensez les sources d'énergie électrique présentes sur le poste de travail.",
+   q: "Indiquez pour chaque source le type de courant qu'elle fournit.",
+   items: ["1 · Prise secteur 230 V~ 50 Hz", "2 · Pile 1,5 V", "3 · Panneau solaire", "4 · Alternateur de centrale", "5 · Batterie 12 V", "6 · Chargeur USB, sortie 5 V"],
+   choices: ["Courant continu (DC)", "Courant alternatif (AC)"],
+   svg: { l1: "Prise 230 V~", l2: "Pile 1,5 V", l3: "Panneau solaire", l4: "Alternateur", l5: "Batterie 12 V", l6: "Chargeur USB 5 V" },
+   ok: "Alternatif (AC) pour la prise secteur et l'alternateur ; continu (DC) pour la pile, la batterie, le panneau solaire et la sortie du chargeur USB. Le courant continu circule toujours dans le même sens ; le courant alternatif change de sens périodiquement.",
+   ko: "Repérez le symbole ~ et les bornes + et − : la prise secteur 230 V~ 50 Hz et l'alternateur fournissent du courant alternatif (AC) ; la pile, la batterie, le panneau solaire et la sortie 5 V du chargeur USB, qui convertit l'alternatif du secteur en continu, fournissent du courant continu (DC).",
+   key: "DC : le courant circule toujours dans le même sens, entre une borne + et une borne −. AC : son sens s'inverse périodiquement, 50 cycles par seconde sur le réseau 230 V~ 50 Hz.",
+   notion: "Courant continu et alternatif",
+   alt: "Six sources numérotées : 1, prise secteur 230 V~ ; 2, pile 1,5 V ; 3, panneau solaire ; 4, alternateur dont le rotor tourne ; 5, batterie 12 V avec bornes + et − ; 6, chargeur USB 5 V branché sur une prise." },
+ { title: "Grandeurs, unités et symboles",
+   sit: "Sur la fiche d'essai, trois grandeurs sont notées U, I et R. Avant de relever les mesures au multimètre, vous vérifiez leurs unités.",
+   q: "Placez sur chaque grandeur son unité et son symbole. Une carte est un piège.",
+   zones: ["1 · Tension U", "2 · Intensité I", "3 · Résistance R"],
+   labels: ["Volt (V)", "Ampère (A)", "Ohm (Ω)", "Hertz (Hz)"],
+   svg: { mm: "Multimètre", com: "COM", sheet: "Fiche d'essai", u: "Tension U", i: "Intensité I", r: "Résistance R" },
+   ok: "Tension U en volts (V), intensité I en ampères (A), résistance R en ohms (Ω). Le hertz (Hz) mesure la fréquence d'un courant alternatif, par exemple 50 Hz sur le réseau : ce n'est l'unité d'aucune de ces trois grandeurs.",
+   ko: "Le hertz (Hz) est le piège : il mesure la fréquence d'un courant alternatif, pas une tension, une intensité ou une résistance. La tension U s'exprime en volts (V), l'intensité I en ampères (A) et la résistance R en ohms (Ω).",
+   key: "U en volts (V), I en ampères (A), R en ohms (Ω) : écrivez toujours l'unité à côté de chaque valeur, avant et après un calcul.",
+   notion: "Grandeurs et unités",
+   alt: "Fiche d'essai avec trois grandeurs : tension U, intensité I et résistance R, sans unité. À côté, un multimètre dont le sélecteur propose les positions V, A, Ω et Hz, avec deux cordons de mesure." },
+ { title: "Rôle de la tension et de la résistance",
+   sit: "Un générateur alimente une résistance. Un collègue débutant vous demande ce qui fait circuler le courant et ce qui le limite.",
+   q: "Sélectionnez toutes les affirmations exactes.",
+   items: ["La tension pousse les électrons dans le circuit, comme une «\u00a0pression\u00a0» électrique", "La résistance s'oppose au passage du courant", "À tension égale, plus la résistance est grande, plus l'intensité est faible", "Sans tension aux bornes d'une résistance, aucun courant ne la traverse", "La résistance augmente l'intensité du courant", "La tension se mesure en ampères", "L'intensité reste la même, quelle que soit la résistance du circuit"],
+   svg: { u: "Tension U", i: "Intensité I", r: "Résistance R", e: "Électrons", gen: "Générateur" },
+   ok: "La tension pousse les électrons, la résistance s'oppose au passage du courant ; à tension égale, une résistance plus grande donne une intensité plus faible, et sans tension aucun courant ne circule. La tension s'exprime en volts, pas en ampères.",
+   ko: "Quatre affirmations sont exactes. La tension pousse les électrons ; la résistance s'oppose au passage du courant, donc à tension égale I baisse quand R augmente ; sans tension, I = 0. Une résistance n'augmente jamais l'intensité et la tension s'exprime en volts.",
+   key: "La tension (V) met les électrons en mouvement, la résistance (Ω) s'oppose à ce mouvement, l'intensité (A) en résulte : I = U / R.",
+   notion: "Rôle de U et de R",
+   alt: "Circuit fermé : un générateur, à gauche, marqué tension U ; des électrons circulent dans les fils, flèche intensité I ; à droite, une résistance marquée résistance R, où le passage se resserre." },
+ { title: "Brancher le voltmètre et l'ampèremètre",
+   sit: "Six montages d'essai identiques : une pile, un interrupteur fermé et une lampe. Seul le branchement de l'appareil de mesure change.",
+   q: "Sélectionnez sur le schéma tous les montages où l'appareil de mesure est correctement branché.",
+   items: ["A · Voltmètre", "B · Ampèremètre", "C · Voltmètre", "D · Ampèremètre", "E · Ampèremètre", "F · Voltmètre"],
+   spots: ["Montage A : voltmètre branché en parallèle, aux bornes de la lampe.", "Montage B : ampèremètre branché en parallèle, aux bornes de la lampe.", "Montage C : voltmètre branché en série, dans la boucle.", "Montage D : ampèremètre branché en série, dans la boucle.", "Montage E : ampèremètre branché en parallèle, aux bornes de la pile.", "Montage F : voltmètre branché en parallèle, aux bornes de la pile."],
+   svg: {},
+   ok: "Trois montages corrects : A, D et F. Le voltmètre se branche en parallèle, aux bornes de l'élément mesuré : la lampe en A, la pile en F. L'ampèremètre se branche en série pour être traversé par le courant, comme en D.",
+   ko: "Les montages corrects sont A, D et F : voltmètre en parallèle, aux bornes de la lampe (A) ou de la pile (F) ; ampèremètre en série (D). Un ampèremètre en parallèle (B, E) crée un court-circuit ; un voltmètre en série (C) bloque presque tout le courant.",
+   key: "Voltmètre en parallèle, aux bornes de l'élément ; ampèremètre en série, dans la boucle. Ne branchez jamais un ampèremètre directement aux bornes d'une source.",
+   notion: "Mesure de U et de I",
+   alt: "Six petits circuits A à F, chacun avec une pile, un interrupteur fermé et une lampe. A : voltmètre aux bornes de la lampe. B : ampèremètre aux bornes de la lampe. C : voltmètre inséré dans la boucle. D : ampèremètre inséré dans la boucle. E : ampèremètre aux bornes de la pile. F : voltmètre aux bornes de la pile." },
+ { title: "Appliquer la loi d'Ohm : U = I × R",
+   sit: "Vous contrôlez trois récepteurs. Pour chacun, deux grandeurs sont connues : vous calculez la troisième.",
+   q: "Choisissez la valeur exacte pour chaque cas.",
+   groups: [{ label: "1. Résistance de 115 Ω parcourue par 2 A : U = ?" }, { label: "2. Lampe de 6 Ω alimentée sous 12 V : I = ?" }, { label: "3. Résistance sous 24 V parcourue par 0,5 A : R = ?" }],
+   svg: { tri: "Loi d'Ohm", hide: "Masquez la grandeur cherchée" },
+   ok: "U = 2 A × 115 Ω = 230 V ; I = 12 V ÷ 6 Ω = 2 A ; R = 24 V ÷ 0,5 A = 48 Ω. On isole toujours la grandeur cherchée avant de remplacer les valeurs.",
+   ko: "Isolez d'abord la grandeur cherchée : U = I × R = 2 × 115 = 230 V ; I = U ÷ R = 12 ÷ 6 = 2 A ; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Diviser dans le mauvais sens ou multiplier à la place de diviser fausse le résultat.",
+   key: "U = I × R, I = U ÷ R, R = U ÷ I, avec U en volts, I en ampères et R en ohms.",
+   notion: "Loi d'Ohm : calcul",
+   alt: "Triangle de la loi d'Ohm : U en haut, I et R en bas. À côté, les trois formules : U = I × R, I = U ÷ R et R = U ÷ I, et la correspondance des unités : V = A × Ω." },
+ { title: "Effet d'une variation de résistance",
+   sit: "Une résistance de 24 Ω est alimentée sous 12 V : l'ampèremètre indique 0,5 A. Vous la remplacez par une résistance de 48 Ω, sous la même tension.",
+   q: "Quelle intensité l'ampèremètre indique-t-il maintenant ?",
+   svg: { before: "Avant", after: "Après" },
+   ok: "À tension constante, I = U ÷ R : si R double, de 24 Ω à 48 Ω, l'intensité est divisée par 2, soit 12 V ÷ 48 Ω = 0,25 A.",
+   ko: "La tension reste 12 V et la résistance double : l'intensité est donc divisée par 2, et non multipliée. Calcul : I = 12 V ÷ 48 Ω = 0,25 A.",
+   key: "À tension constante, l'intensité varie en sens inverse de la résistance : R\u00a0×\u00a02 donne I\u00a0÷\u00a02.",
+   notion: "Effet d'une variation de R",
+   alt: "Deux circuits alimentés sous 12 V. Avant : résistance de 24 Ω, l'ampèremètre indique 0,5 A. Après : résistance de 48 Ω, l'ampèremètre indique une valeur inconnue." },
+ { title: "Démarche de calcul",
+   sit: "Un appareil de chauffage de 46 Ω est alimenté sous 230 V. Vous rédigez le calcul de l'intensité qui le traverse pour votre fiche d'essai.",
+   q: "Classez les étapes de la démarche de calcul.",
+   order: ["Relever les données et leurs unités : U = 230 V, R = 46 Ω", "Choisir la formule de la grandeur cherchée : I = U ÷ R", "Remplacer et calculer : 230 ÷ 46 = 5", "Écrire le résultat avec son unité : I = 5 A"],
+   svg: { calc: "Calcul", heater: "Appareil de chauffage" },
+   ok: "Données, formule, calcul, puis résultat avec unité : on relève U = 230 V et R = 46 Ω, on isole I = U ÷ R, on calcule 230 ÷ 46 = 5 et on conclut : I = 5 A.",
+   ko: "Ordre attendu : relever les données (C), choisir la formule (D), remplacer et calculer (B), puis écrire le résultat avec son unité (A). Sans données ni formule écrites, l'erreur d'unité ou de formule passe inaperçue.",
+   key: "Données → formule → calcul → résultat avec unité : cette démarche évite les erreurs de formule et d'unité.",
+   notion: "Démarche de calcul",
+   alt: "Circuit : une source 230 V alimente un appareil de chauffage de 46 Ω ; un ampèremètre indique une intensité inconnue. À droite, une feuille de calcul vierge." }
+ ]},
+en: {
+ "name": "English",
+ "ui": {
+  "lang": "Language",
+  "module": "F01-ELEC-01 | Understanding the fundamentals of electricity",
+  "start": "Start",
+  "prev": "Previous",
+  "next": "Next",
+  "validate": "Submit",
+  "result": "See my result",
+  "pause": "Pause",
+  "resume": "Resume",
+  "pauseAria": "Pause the animations",
+  "resumeAria": "Resume the animations",
+  "stepOf": "Step {n} of {t}",
+  "progress": "Challenge progress",
+  "stDone": "completed",
+  "stCur": "current",
+  "stTodo": "upcoming",
+  "introTitle": "Take on the end-of-module challenge",
+  "introLead": "You have discovered the key concepts of this module. Now it's your turn to put them into practice!",
+  "introCase": "You are preparing tests on a small electric circuit: recognising the type of current, reading voltage, current and resistance with their units, connecting measuring instruments and applying Ohm's law. Your mission: justify each value before you confirm it.",
+  "introMeta": "7 steps · 1 decision per step · one common circuit",
+  "introAlt": "Illustration: a simple electric circuit with a battery, a switch, a lamp and a resistor, a voltmeter connected across the resistor and an ammeter in the loop, next to Ohm's law formula, U = I × R, and the waveforms of direct current and alternating current.",
+  "situation": "Situation",
+  "ok": "Correct answer",
+  "ko": "Incorrect answer",
+  "remember": "Key point",
+  "needAnswer": "Answer, then submit to continue.",
+  "selected": "Selected",
+  "notSel": "Not selected",
+  "hDrag": "Drag a card onto a zone, or select it and then choose the zone.",
+  "hMulti": "Several answers possible.",
+  "hOrder": "Use the Move up and Move down buttons to order the steps.",
+  "hSpots": "Several markers possible: select them on the diagram.",
+  "up": "Move up",
+  "down": "Move down",
+  "moved": "“{l}” moved to position {n}.",
+  "legend": "Markers",
+  "selNone": "No marker selected",
+  "choose": "Choose…",
+  "zoneEmpty": "Drop a card here",
+  "data": "Data",
+  "labelSel": "Card “{l}” selected. Now choose a zone.",
+  "placed": "“{l}” placed in “{z}”.",
+  "removed": "Zone “{z}” emptied.",
+  "finalTitle": "Your result",
+  "score": "Score",
+  "rate": "Success rate",
+  "passed": "Steps passed",
+  "toReview": "Concepts to review",
+  "noneReview": "None: all concepts are mastered.",
+  "lvl3t": "Solid mastery",
+  "lvl3m": "Excellent work: you tell direct current from alternating current, you master voltage, current, resistance and their units, and you apply Ohm's law methodically.",
+  "lvl2t": "Satisfactory knowledge, a few concepts to consolidate",
+  "lvl2m": "Good foundation. Review the flagged concepts before continuing the learning path.",
+  "lvl1t": "Review recommended",
+  "lvl1m": "Go back over the sequences linked to the concepts to review, then take the challenge again.",
+  "review": "Review my answers",
+  "restart": "Restart the challenge",
+  "back": "Back to result",
+  "reviewTitle": "Summary of your answers",
+  "success": "Passed",
+  "fail": "To review",
+  "yours": "Your answer",
+  "expected": "Expected answer",
+  "noAnswer": "No answer",
+  "step": "Step",
+  "page": "Page {n} of {t}",
+  "prevPage": "Previous page",
+  "nextPage": "Next page",
+  "scoreAria": "Score: {s} out of {t}",
+  "multiAns": "{c} correct answer(s) out of {n} · {w} error(s)"
+ },
+ "steps": [
+  {
+   "title": "Direct current or alternating current?",
+   "sit": "Before the tests, you list the sources of electrical power at the workstation.",
+   "q": "For each source, state the type of current it supplies.",
+   "items": [
+    "1 · Mains socket 230 V~ 50 Hz",
+    "2 · 1.5 V battery cell",
+    "3 · Solar panel",
+    "4 · Power-station alternator",
+    "5 · 12 V battery",
+    "6 · USB charger, 5 V output"
+   ],
+   "choices": [
+    "Direct current (DC)",
+    "Alternating current (AC)"
+   ],
+   "svg": {
+    "l1": "230 V~ socket",
+    "l2": "1.5 V cell",
+    "l3": "Solar panel",
+    "l4": "Alternator",
+    "l5": "12 V battery",
+    "l6": "5 V USB charger"
+   },
+   "ok": "Alternating (AC) for the mains socket and the alternator; direct (DC) for the cell, the battery, the solar panel and the USB charger output. Direct current always flows in the same direction; alternating current reverses direction periodically.",
+   "ko": "Look for the ~ symbol and the + and − terminals: the 230 V~ 50 Hz mains socket and the alternator supply alternating current (AC); the cell, the battery, the solar panel and the 5 V output of the USB charger, which converts mains AC to DC, supply direct current (DC).",
+   "key": "DC: the current always flows in the same direction, between a + terminal and a − terminal. AC: its direction reverses periodically, 50 cycles per second on the 230 V~ 50 Hz mains.",
+   "notion": "Direct and alternating current",
+   "alt": "Six numbered sources: 1, 230 V~ mains socket; 2, 1.5 V cell; 3, solar panel; 4, alternator with a rotating rotor; 5, 12 V battery with + and − terminals; 6, 5 V USB charger plugged into a socket."
+  },
+  {
+   "title": "Quantities, units and symbols",
+   "sit": "On the test sheet, three quantities are noted U, I and R. Before taking readings with the multimeter, you check their units.",
+   "q": "Place on each quantity its unit and symbol. One card is a trap.",
+   "zones": [
+    "1 · Voltage U",
+    "2 · Current I",
+    "3 · Resistance R"
+   ],
+   "labels": [
+    "Volt (V)",
+    "Ampere (A)",
+    "Ohm (Ω)",
+    "Hertz (Hz)"
+   ],
+   "svg": {
+    "mm": "Multimeter",
+    "com": "COM",
+    "sheet": "Test sheet",
+    "u": "Voltage U",
+    "i": "Current I",
+    "r": "Resistance R"
+   },
+   "ok": "Voltage U in volts (V), current I in amperes (A), resistance R in ohms (Ω). The hertz (Hz) measures the frequency of an alternating current, for example 50 Hz on the mains: it is not the unit of any of these three quantities.",
+   "ko": "The hertz (Hz) is the trap: it measures the frequency of an alternating current, not a voltage, a current or a resistance. Voltage U is expressed in volts (V), current I in amperes (A) and resistance R in ohms (Ω).",
+   "key": "U in volts (V), I in amperes (A), R in ohms (Ω): always write the unit next to each value, before and after a calculation.",
+   "notion": "Quantities and units",
+   "alt": "A test sheet with three quantities: voltage U, current I and resistance R, without units. Next to it, a multimeter whose selector offers the positions V, A, Ω and Hz, with two test leads."
+  },
+  {
+   "title": "Role of voltage and resistance",
+   "sit": "A generator supplies a resistor. A junior colleague asks you what makes the current flow and what limits it.",
+   "q": "Select all the correct statements.",
+   "items": [
+    "Voltage pushes the electrons around the circuit, like electrical “pressure”",
+    "Resistance opposes the flow of current",
+    "At the same voltage, the greater the resistance, the lower the current",
+    "With no voltage across a resistor, no current flows through it",
+    "Resistance increases the current",
+    "Voltage is measured in amperes",
+    "Current stays the same whatever the resistance of the circuit"
+   ],
+   "svg": {
+    "u": "Voltage U",
+    "i": "Current I",
+    "r": "Resistance R",
+    "e": "Electrons",
+    "gen": "Generator"
+   },
+   "ok": "Voltage pushes the electrons, resistance opposes the flow of current; at the same voltage, a greater resistance gives a lower current, and with no voltage no current flows. Voltage is expressed in volts, not amperes.",
+   "ko": "Four statements are correct. Voltage pushes the electrons; resistance opposes the flow of current, so at the same voltage I falls when R increases; with no voltage, I = 0. A resistance never increases the current, and voltage is expressed in volts.",
+   "key": "Voltage (V) sets the electrons in motion, resistance (Ω) opposes that motion, and current (A) is the result: I = U / R.",
+   "notion": "Role of U and R",
+   "alt": "Closed circuit: a generator on the left, marked voltage U; electrons flow through the wires, arrow current I; on the right, a resistor marked resistance R, where the path narrows."
+  },
+  {
+   "title": "Connecting the voltmeter and the ammeter",
+   "sit": "Six identical test circuits: a battery, a closed switch and a lamp. Only the connection of the measuring instrument changes.",
+   "q": "On the diagram, select all the circuits where the measuring instrument is connected correctly.",
+   "items": [
+    "A · Voltmeter",
+    "B · Ammeter",
+    "C · Voltmeter",
+    "D · Ammeter",
+    "E · Ammeter",
+    "F · Voltmeter"
+   ],
+   "spots": [
+    "Circuit A: voltmeter connected in parallel, across the lamp.",
+    "Circuit B: ammeter connected in parallel, across the lamp.",
+    "Circuit C: voltmeter connected in series, in the loop.",
+    "Circuit D: ammeter connected in series, in the loop.",
+    "Circuit E: ammeter connected in parallel, across the battery.",
+    "Circuit F: voltmeter connected in parallel, across the battery."
+   ],
+   "svg": {},
+   "ok": "Three circuits are correct: A, D and F. The voltmeter is connected in parallel, across the component being measured: the lamp in A, the battery in F. The ammeter is connected in series so that the current flows through it, as in D.",
+   "ko": "The correct circuits are A, D and F: voltmeter in parallel, across the lamp (A) or the battery (F); ammeter in series (D). An ammeter in parallel (B, E) creates a short circuit; a voltmeter in series (C) blocks almost all the current.",
+   "key": "Voltmeter in parallel, across the component; ammeter in series, in the loop. Never connect an ammeter directly across a source.",
+   "notion": "Measuring U and I",
+   "alt": "Six small circuits A to F, each with a battery, a closed switch and a lamp. A: voltmeter across the lamp. B: ammeter across the lamp. C: voltmeter inserted in the loop. D: ammeter inserted in the loop. E: ammeter across the battery. F: voltmeter across the battery."
+  },
+  {
+   "title": "Applying Ohm's law: U = I × R",
+   "sit": "You are checking three loads. For each one, two quantities are known: you calculate the third.",
+   "q": "Choose the correct value for each case.",
+   "groups": [
+    {
+     "label": "1. A 115 Ω resistor carrying 2 A: U = ?"
+    },
+    {
+     "label": "2. A 6 Ω lamp supplied at 12 V: I = ?"
+    },
+    {
+     "label": "3. A resistor at 24 V carrying 0.5 A: R = ?"
+    }
+   ],
+   "svg": {
+    "tri": "Ohm's law",
+    "hide": "Cover the unknown quantity"
+   },
+   "ok": "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0.5 A = 48 Ω. Always isolate the unknown quantity before substituting the values.",
+   "ko": "First isolate the unknown quantity: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0.5 = 48 Ω. Dividing the wrong way round or multiplying instead of dividing gives a wrong result.",
+   "key": "U = I × R, I = U ÷ R, R = U ÷ I, with U in volts, I in amperes and R in ohms.",
+   "notion": "Ohm's law: calculation",
+   "alt": "Ohm's law triangle: U at the top, I and R at the bottom. Beside it, the three formulas: U = I × R, I = U ÷ R and R = U ÷ I, and the matching of units: V = A × Ω."
+  },
+  {
+   "title": "Effect of a change in resistance",
+   "sit": "A 24 Ω resistor is supplied at 12 V: the ammeter reads 0.5 A. You replace it with a 48 Ω resistor, at the same voltage.",
+   "q": "What current does the ammeter read now?",
+   "svg": {
+    "before": "Before",
+    "after": "After"
+   },
+   "ok": "At constant voltage, I = U ÷ R: if R doubles, from 24 Ω to 48 Ω, the current is divided by 2, i.e. 12 V ÷ 48 Ω = 0.25 A.",
+   "ko": "The voltage stays at 12 V and the resistance doubles: the current is therefore divided by 2, not multiplied. Calculation: I = 12 V ÷ 48 Ω = 0.25 A.",
+   "key": "At constant voltage, current varies inversely with resistance: R\u00a0×\u00a02 gives I\u00a0÷\u00a02.",
+   "notion": "Effect of a change in R",
+   "alt": "Two circuits supplied at 12 V. Before: 24 Ω resistor, the ammeter reads 0.5 A. After: 48 Ω resistor, the ammeter shows an unknown value."
+  },
+  {
+   "title": "Calculation method",
+   "sit": "A 46 Ω heater is supplied at 230 V. You write out the calculation of the current through it for your test sheet.",
+   "q": "Put the steps of the calculation method in order.",
+   "order": [
+    "Note the data and their units: U = 230 V, R = 46 Ω",
+    "Choose the formula for the unknown quantity: I = U ÷ R",
+    "Substitute and calculate: 230 ÷ 46 = 5",
+    "Write the result with its unit: I = 5 A"
+   ],
+   "svg": {
+    "calc": "Calc.",
+    "heater": "Heater"
+   },
+   "ok": "Data, formula, calculation, then result with unit: note U = 230 V and R = 46 Ω, isolate I = U ÷ R, calculate 230 ÷ 46 = 5 and conclude: I = 5 A.",
+   "ko": "Expected order: note the data (C), choose the formula (D), substitute and calculate (B), then write the result with its unit (A). Without the data and formula written down, a unit or formula error goes unnoticed.",
+   "key": "Data → formula → calculation → result with unit: this method avoids formula and unit errors.",
+   "notion": "Calculation method",
+   "alt": "Circuit: a 230 V source supplies a 46 Ω heater; an ammeter shows an unknown current. On the right, a blank worksheet."
+  }
+ ]
+},
+es: {
+ "name": "Español",
+ "ui": {
+  "lang": "Idioma",
+  "module": "F01-ELEC-01 | Comprender los fundamentos de la electricidad",
+  "start": "Comenzar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "validate": "Validar",
+  "result": "Ver mi resultado",
+  "pause": "Pausa",
+  "resume": "Reanudar",
+  "pauseAria": "Pausa: detener las animaciones",
+  "resumeAria": "Reanudar las animaciones",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progreso del reto",
+  "stDone": "completada",
+  "stCur": "en curso",
+  "stTodo": "pendiente",
+  "introTitle": "Acepte el reto de fin de módulo",
+  "introLead": "Ha descubierto las nociones esenciales de este módulo. ¡Ahora le toca ponerlas en práctica!",
+  "introCase": "Está preparando ensayos en un pequeño circuito eléctrico: reconocer el tipo de corriente, leer la tensión, la intensidad y la resistencia con sus unidades, conectar los aparatos de medida y aplicar la ley de Ohm. Su misión: justificar cada valor antes de validarlo.",
+  "introMeta": "7 etapas · 1 decisión por etapa · un circuito común",
+  "introAlt": "Ilustración: un circuito eléctrico sencillo con una pila, un interruptor, una lámpara y una resistencia, un voltímetro conectado en los bornes de la resistencia y un amperímetro en el lazo, junto a la fórmula de la ley de Ohm, U = I × R, y las curvas de una corriente continua y de una corriente alterna.",
+  "situation": "Situación",
+  "ok": "Respuesta correcta",
+  "ko": "Respuesta incorrecta",
+  "remember": "Para recordar",
+  "needAnswer": "Responda y valide para continuar.",
+  "selected": "Seleccionado",
+  "notSel": "Sin seleccionar",
+  "hDrag": "Arrastre una tarjeta a una zona, o selecciónela y luego elija la zona.",
+  "hMulti": "Varias respuestas posibles.",
+  "hOrder": "Use los botones Subir y Bajar para ordenar las etapas.",
+  "hSpots": "Varios puntos posibles: selecciónelos en el esquema.",
+  "up": "Subir",
+  "down": "Bajar",
+  "moved": "«{l}» movida a la posición {n}.",
+  "legend": "Puntos",
+  "selNone": "Ningún punto seleccionado",
+  "choose": "Elegir…",
+  "zoneEmpty": "Suelte una tarjeta",
+  "data": "Datos",
+  "labelSel": "Tarjeta «{l}» seleccionada. Elija ahora una zona.",
+  "placed": "«{l}» colocada en «{z}».",
+  "removed": "Zona «{z}» vaciada.",
+  "finalTitle": "Su resultado",
+  "score": "Puntuación",
+  "rate": "Tasa de acierto",
+  "passed": "Etapas superadas",
+  "toReview": "Nociones a repasar",
+  "noneReview": "Ninguna: domina todas las nociones.",
+  "lvl3t": "Dominio sólido",
+  "lvl3m": "Excelente trabajo: distingue la corriente continua de la alterna, domina la tensión, la intensidad, la resistencia y sus unidades, y aplica la ley de Ohm con método.",
+  "lvl2t": "Conocimientos satisfactorios, algunas nociones por consolidar",
+  "lvl2m": "Buena base. Repase las nociones señaladas antes de continuar el itinerario.",
+  "lvl1t": "Repaso recomendado",
+  "lvl1m": "Vuelva a las secuencias de las nociones a repasar y luego intente de nuevo el reto.",
+  "review": "Revisar mis respuestas",
+  "restart": "Reiniciar el reto",
+  "back": "Volver al resultado",
+  "reviewTitle": "Resumen de sus respuestas",
+  "success": "Superada",
+  "fail": "A repasar",
+  "yours": "Su respuesta",
+  "expected": "Respuesta esperada",
+  "noAnswer": "Sin respuesta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página siguiente",
+  "scoreAria": "Puntuación: {s} de {t}",
+  "multiAns": "{c} respuesta(s) correcta(s) de {n} · {w} error(es)"
+ },
+ "steps": [
+  {
+   "title": "¿Corriente continua o corriente alterna?",
+   "sit": "Antes de los ensayos, hace el inventario de las fuentes de energía eléctrica presentes en el puesto de trabajo.",
+   "q": "Indique para cada fuente el tipo de corriente que suministra.",
+   "items": [
+    "1 · Toma de red 230 V~ 50 Hz",
+    "2 · Pila de 1,5 V",
+    "3 · Panel solar",
+    "4 · Alternador de central",
+    "5 · Batería de 12 V",
+    "6 · Cargador USB, salida de 5 V"
+   ],
+   "choices": [
+    "Corriente continua (DC)",
+    "Corriente alterna (AC)"
+   ],
+   "svg": {
+    "l1": "Toma 230 V~",
+    "l2": "Pila 1,5 V",
+    "l3": "Panel solar",
+    "l4": "Alternador",
+    "l5": "Batería 12 V",
+    "l6": "Cargador USB 5 V"
+   },
+   "ok": "Alterna (AC) para la toma de red y el alternador; continua (DC) para la pila, la batería, el panel solar y la salida del cargador USB. La corriente continua circula siempre en el mismo sentido; la corriente alterna cambia de sentido periódicamente.",
+   "ko": "Fíjese en el símbolo ~ y en los bornes + y −: la toma de red 230 V~ 50 Hz y el alternador suministran corriente alterna (AC); la pila, la batería, el panel solar y la salida de 5 V del cargador USB, que convierte la alterna de la red en continua, suministran corriente continua (DC).",
+   "key": "DC: la corriente circula siempre en el mismo sentido, entre un borne + y un borne −. AC: su sentido se invierte periódicamente, 50 ciclos por segundo en la red de 230 V~ 50 Hz.",
+   "notion": "Corriente continua y alterna",
+   "alt": "Seis fuentes numeradas: 1, toma de red 230 V~; 2, pila de 1,5 V; 3, panel solar; 4, alternador con el rotor girando; 5, batería de 12 V con bornes + y −; 6, cargador USB de 5 V enchufado a una toma."
+  },
+  {
+   "title": "Magnitudes, unidades y símbolos",
+   "sit": "En la hoja de ensayo, tres magnitudes se anotan U, I y R. Antes de tomar las medidas con el polímetro, comprueba sus unidades.",
+   "q": "Coloque en cada magnitud su unidad y su símbolo. Una tarjeta es una trampa.",
+   "zones": [
+    "1 · Tensión U",
+    "2 · Intensidad I",
+    "3 · Resistencia R"
+   ],
+   "labels": [
+    "Voltio (V)",
+    "Amperio (A)",
+    "Ohmio (Ω)",
+    "Hercio (Hz)"
+   ],
+   "svg": {
+    "mm": "Polímetro",
+    "com": "COM",
+    "sheet": "Hoja de ensayo",
+    "u": "Tensión U",
+    "i": "Intensidad I",
+    "r": "Resistencia R"
+   },
+   "ok": "Tensión U en voltios (V), intensidad I en amperios (A), resistencia R en ohmios (Ω). El hercio (Hz) mide la frecuencia de una corriente alterna, por ejemplo 50 Hz en la red: no es la unidad de ninguna de estas tres magnitudes.",
+   "ko": "El hercio (Hz) es la trampa: mide la frecuencia de una corriente alterna, no una tensión, una intensidad ni una resistencia. La tensión U se expresa en voltios (V), la intensidad I en amperios (A) y la resistencia R en ohmios (Ω).",
+   "key": "U en voltios (V), I en amperios (A), R en ohmios (Ω): escriba siempre la unidad junto a cada valor, antes y después de un cálculo.",
+   "notion": "Magnitudes y unidades",
+   "alt": "Hoja de ensayo con tres magnitudes: tensión U, intensidad I y resistencia R, sin unidad. Al lado, un polímetro cuyo selector ofrece las posiciones V, A, Ω y Hz, con dos cables de medida."
+  },
+  {
+   "title": "Papel de la tensión y de la resistencia",
+   "sit": "Un generador alimenta una resistencia. Un compañero novato le pregunta qué hace circular la corriente y qué la limita.",
+   "q": "Seleccione todas las afirmaciones correctas.",
+   "items": [
+    "La tensión empuja a los electrones por el circuito, como una «presión» eléctrica",
+    "La resistencia se opone al paso de la corriente",
+    "A igual tensión, cuanto mayor es la resistencia, menor es la intensidad",
+    "Sin tensión en los bornes de una resistencia, no pasa corriente por ella",
+    "La resistencia aumenta la intensidad de la corriente",
+    "La tensión se mide en amperios",
+    "La intensidad es la misma, sea cual sea la resistencia del circuito"
+   ],
+   "svg": {
+    "u": "Tensión U",
+    "i": "Intensidad I",
+    "r": "Resistencia R",
+    "e": "Electrones",
+    "gen": "Generador"
+   },
+   "ok": "La tensión empuja a los electrones, la resistencia se opone al paso de la corriente; a igual tensión, una resistencia mayor da una intensidad menor, y sin tensión no circula corriente. La tensión se expresa en voltios, no en amperios.",
+   "ko": "Cuatro afirmaciones son correctas. La tensión empuja a los electrones; la resistencia se opone al paso de la corriente, así que a igual tensión I baja cuando R aumenta; sin tensión, I = 0. Una resistencia nunca aumenta la intensidad y la tensión se expresa en voltios.",
+   "key": "La tensión (V) pone en movimiento a los electrones, la resistencia (Ω) se opone a ese movimiento y la intensidad (A) es el resultado: I = U / R.",
+   "notion": "Papel de U y de R",
+   "alt": "Circuito cerrado: un generador, a la izquierda, marcado tensión U; electrones circulan por los hilos, flecha intensidad I; a la derecha, una resistencia marcada resistencia R, donde el paso se estrecha."
+  },
+  {
+   "title": "Conectar el voltímetro y el amperímetro",
+   "sit": "Seis montajes de ensayo idénticos: una pila, un interruptor cerrado y una lámpara. Solo cambia la conexión del aparato de medida.",
+   "q": "Seleccione en el esquema todos los montajes en los que el aparato de medida está bien conectado.",
+   "items": [
+    "A · Voltímetro",
+    "B · Amperímetro",
+    "C · Voltímetro",
+    "D · Amperímetro",
+    "E · Amperímetro",
+    "F · Voltímetro"
+   ],
+   "spots": [
+    "Montaje A: voltímetro conectado en paralelo, en los bornes de la lámpara.",
+    "Montaje B: amperímetro conectado en paralelo, en los bornes de la lámpara.",
+    "Montaje C: voltímetro conectado en serie, en el lazo.",
+    "Montaje D: amperímetro conectado en serie, en el lazo.",
+    "Montaje E: amperímetro conectado en paralelo, en los bornes de la pila.",
+    "Montaje F: voltímetro conectado en paralelo, en los bornes de la pila."
+   ],
+   "svg": {},
+   "ok": "Tres montajes correctos: A, D y F. El voltímetro se conecta en paralelo, en los bornes del elemento medido: la lámpara en A, la pila en F. El amperímetro se conecta en serie para que lo atraviese la corriente, como en D.",
+   "ko": "Los montajes correctos son A, D y F: voltímetro en paralelo, en los bornes de la lámpara (A) o de la pila (F); amperímetro en serie (D). Un amperímetro en paralelo (B, E) provoca un cortocircuito; un voltímetro en serie (C) bloquea casi toda la corriente.",
+   "key": "Voltímetro en paralelo, en los bornes del elemento; amperímetro en serie, en el lazo. No conecte nunca un amperímetro directamente en los bornes de una fuente.",
+   "notion": "Medida de U y de I",
+   "alt": "Seis circuitos pequeños A a F, cada uno con una pila, un interruptor cerrado y una lámpara. A: voltímetro en los bornes de la lámpara. B: amperímetro en los bornes de la lámpara. C: voltímetro intercalado en el lazo. D: amperímetro intercalado en el lazo. E: amperímetro en los bornes de la pila. F: voltímetro en los bornes de la pila."
+  },
+  {
+   "title": "Aplicar la ley de Ohm: U = I × R",
+   "sit": "Está comprobando tres receptores. Para cada uno se conocen dos magnitudes: calcule la tercera.",
+   "q": "Elija el valor correcto para cada caso.",
+   "groups": [
+    {
+     "label": "1. Resistencia de 115 Ω recorrida por 2 A: U = ?"
+    },
+    {
+     "label": "2. Lámpara de 6 Ω alimentada a 12 V: I = ?"
+    },
+    {
+     "label": "3. Resistencia a 24 V recorrida por 0,5 A: R = ?"
+    }
+   ],
+   "svg": {
+    "tri": "Ley de Ohm",
+    "hide": "Tape la magnitud buscada"
+   },
+   "ok": "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Se despeja siempre la magnitud buscada antes de sustituir los valores.",
+   "ko": "Despeje primero la magnitud buscada: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Dividir en el sentido equivocado o multiplicar en lugar de dividir falsea el resultado.",
+   "key": "U = I × R, I = U ÷ R, R = U ÷ I, con U en voltios, I en amperios y R en ohmios.",
+   "notion": "Ley de Ohm: cálculo",
+   "alt": "Triángulo de la ley de Ohm: U arriba, I y R abajo. Al lado, las tres fórmulas: U = I × R, I = U ÷ R y R = U ÷ I, y la correspondencia de unidades: V = A × Ω."
+  },
+  {
+   "title": "Efecto de una variación de resistencia",
+   "sit": "Una resistencia de 24 Ω se alimenta a 12 V: el amperímetro indica 0,5 A. La sustituye por una resistencia de 48 Ω, a la misma tensión.",
+   "q": "¿Qué intensidad indica ahora el amperímetro?",
+   "svg": {
+    "before": "Antes",
+    "after": "Después"
+   },
+   "ok": "A tensión constante, I = U ÷ R: si R se duplica, de 24 Ω a 48 Ω, la intensidad se divide por 2, es decir, 12 V ÷ 48 Ω = 0,25 A.",
+   "ko": "La tensión sigue siendo 12 V y la resistencia se duplica: la intensidad se divide por 2, no se multiplica. Cálculo: I = 12 V ÷ 48 Ω = 0,25 A.",
+   "key": "A tensión constante, la intensidad varía en sentido inverso a la resistencia: R\u00a0×\u00a02 da I\u00a0÷\u00a02.",
+   "notion": "Efecto de una variación de R",
+   "alt": "Dos circuitos alimentados a 12 V. Antes: resistencia de 24 Ω, el amperímetro indica 0,5 A. Después: resistencia de 48 Ω, el amperímetro indica un valor desconocido."
+  },
+  {
+   "title": "Método de cálculo",
+   "sit": "Un calefactor de 46 Ω se alimenta a 230 V. Redacta el cálculo de la intensidad que lo atraviesa para su hoja de ensayo.",
+   "q": "Ordene los pasos del método de cálculo.",
+   "order": [
+    "Anotar los datos y sus unidades: U = 230 V, R = 46 Ω",
+    "Elegir la fórmula de la magnitud buscada: I = U ÷ R",
+    "Sustituir y calcular: 230 ÷ 46 = 5",
+    "Escribir el resultado con su unidad: I = 5 A"
+   ],
+   "svg": {
+    "calc": "Cálculo",
+    "heater": "Calefactor"
+   },
+   "ok": "Datos, fórmula, cálculo y luego resultado con unidad: se anotan U = 230 V y R = 46 Ω, se despeja I = U ÷ R, se calcula 230 ÷ 46 = 5 y se concluye: I = 5 A.",
+   "ko": "Orden esperado: anotar los datos (C), elegir la fórmula (D), sustituir y calcular (B) y, por último, escribir el resultado con su unidad (A). Sin datos ni fórmula escritos, el error de unidad o de fórmula pasa inadvertido.",
+   "key": "Datos → fórmula → cálculo → resultado con unidad: este método evita los errores de fórmula y de unidad.",
+   "notion": "Método de cálculo",
+   "alt": "Circuito: una fuente de 230 V alimenta un calefactor de 46 Ω; un amperímetro indica una intensidad desconocida. A la derecha, una hoja de cálculo en blanco."
+  }
+ ]
+},
+pt: { name: "Português", ui: {
+  lang: "Idioma", module: "F01-ELEC-01 | Compreender os fundamentos da eletricidade", start: "Começar", prev: "Anterior", next: "Seguinte",
+  validate: "Validar", result: "Ver o meu resultado", pause: "Pausa", resume: "Retomar",
+  pauseAria: "Pausa: parar as animações", resumeAria: "Retomar as animações",
+  stepOf: "Etapa {n} de {t}", progress: "Progresso do desafio", stDone: "concluída", stCur: "em curso", stTodo: "por fazer",
+  introTitle: "Aceite o desafio de fim de módulo",
+  introLead: "Descobriu as noções essenciais deste módulo. Agora é a sua vez de as pôr em prática!",
+  introCase: "Prepara ensaios num pequeno circuito elétrico: reconhecer o tipo de corrente, ler a tensão, a intensidade e a resistência com as suas unidades, ligar os aparelhos de medida e aplicar a lei de Ohm. A sua missão: justificar cada valor antes de o validar.",
+  introMeta: "7 etapas · 1 decisão por etapa · um circuito como fio condutor",
+  introAlt: "Ilustração: circuito elétrico simples com uma pilha, um interruptor, uma lâmpada e uma resistência, um voltímetro ligado aos terminais da resistência e um amperímetro no circuito, ao lado da fórmula da lei de Ohm, U = I × R, e das curvas de uma corrente contínua e de uma corrente alternada.",
+  situation: "Situação", ok: "Resposta correta", ko: "Resposta incorreta", remember: "A reter",
+  needAnswer: "Responda e valide para continuar.", selected: "Selecionado", notSel: "Não selecionado",
+  hDrag: "Arraste um cartão para uma zona, ou selecione-o e escolha depois a zona.", hMulti: "Várias respostas possíveis.",
+  hOrder: "Use os botões Subir e Descer para ordenar as etapas.", hSpots: "Vários pontos possíveis: selecione-os no esquema.",
+  up: "Subir", down: "Descer", moved: "«{l}» movida para a posição {n}.",
+  legend: "Pontos", selNone: "Nenhum ponto selecionado",
+  choose: "Escolher…", zoneEmpty: "Coloque um cartão", data: "Dados",
+  labelSel: "Cartão «{l}» selecionado. Escolha agora uma zona.", placed: "«{l}» colocado em «{z}».", removed: "Zona «{z}» esvaziada.",
+  finalTitle: "O seu resultado", score: "Pontuação", rate: "Taxa de sucesso", passed: "Etapas concluídas com sucesso",
+  toReview: "Noções a rever", noneReview: "Nenhuma: domina todas as noções.",
+  lvl3t: "Domínio sólido", lvl3m: "Excelente trabalho: distingue a corrente contínua da corrente alternada, domina a tensão, a intensidade, a resistência e as suas unidades, e aplica a lei de Ohm com método.",
+  lvl2t: "Conhecimentos satisfatórios, algumas noções a consolidar", lvl2m: "Boa base. Reveja as noções assinaladas antes de continuar o percurso.",
+  lvl1t: "Revisão recomendada", lvl1m: "Retome as sequências ligadas às noções a rever e volte a fazer o desafio.",
+  review: "Rever as minhas respostas", restart: "Recomeçar o desafio", back: "Voltar ao resultado", reviewTitle: "Síntese das suas respostas",
+  success: "Concluída", fail: "A rever", yours: "A sua resposta", expected: "Resposta esperada", noAnswer: "Sem resposta",
+  step: "Etapa", page: "Página {n} de {t}", prevPage: "Página anterior", nextPage: "Página seguinte",
+  scoreAria: "Pontuação: {s} em {t}", multiAns: "{c} resposta(s) correta(s) em {n} · {w} erro(s)"
+  }, steps: [
+ { title: "Corrente contínua ou corrente alternada?",
+   sit: "Antes dos ensaios, faz o levantamento das fontes de energia elétrica presentes no posto de trabalho.",
+   q: "Indique, para cada fonte, o tipo de corrente que fornece.",
+   items: ["1 · Tomada da rede 230 V~ 50 Hz", "2 · Pilha 1,5 V", "3 · Painel solar", "4 · Alternador de central", "5 · Bateria 12 V", "6 · Carregador USB, saída 5 V"],
+   choices: ["Corrente contínua (DC)", "Corrente alternada (AC)"],
+   svg: { l1: "Tomada 230 V~", l2: "Pilha 1,5 V", l3: "Painel solar", l4: "Alternador", l5: "Bateria 12 V", l6: "Carregador USB 5 V" },
+   ok: "Alternada (AC) na tomada da rede e no alternador; contínua (DC) na pilha, na bateria, no painel solar e na saída do carregador USB. A corrente contínua circula sempre no mesmo sentido; a corrente alternada muda de sentido periodicamente.",
+   ko: "Procure o símbolo ~ e os terminais + e −: a tomada da rede 230 V~ 50 Hz e o alternador fornecem corrente alternada (AC); a pilha, a bateria, o painel solar e a saída 5 V do carregador USB, que converte a alternada da rede em contínua, fornecem corrente contínua (DC).",
+   key: "DC: a corrente circula sempre no mesmo sentido, entre um terminal + e um terminal −. AC: o sentido inverte-se periodicamente, 50 ciclos por segundo na rede 230 V~ 50 Hz.",
+   notion: "Corrente contínua e alternada",
+   alt: "Seis fontes numeradas: 1, tomada da rede 230 V~; 2, pilha 1,5 V; 3, painel solar; 4, alternador com o rotor a rodar; 5, bateria 12 V com terminais + e −; 6, carregador USB 5 V ligado a uma tomada." },
+ { title: "Grandezas, unidades e símbolos",
+   sit: "Na ficha de ensaio, três grandezas estão indicadas como U, I e R. Antes de registar as medições com o multímetro, verifica as suas unidades.",
+   q: "Associe a cada grandeza a sua unidade e o seu símbolo. Um cartão é uma armadilha.",
+   zones: ["1 · Tensão U", "2 · Intensidade I", "3 · Resistência R"],
+   labels: ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Hertz (Hz)"],
+   svg: { mm: "Multímetro", com: "COM", sheet: "Ficha de ensaio", u: "Tensão U", i: "Intensidade I", r: "Resistência R" },
+   ok: "Tensão U em volts (V), intensidade I em amperes (A), resistência R em ohms (Ω). O hertz (Hz) mede a frequência de uma corrente alternada, por exemplo 50 Hz na rede: não é a unidade de nenhuma destas três grandezas.",
+   ko: "O hertz (Hz) é a armadilha: mede a frequência de uma corrente alternada, não uma tensão, uma intensidade ou uma resistência. A tensão U exprime-se em volts (V), a intensidade I em amperes (A) e a resistência R em ohms (Ω).",
+   key: "U em volts (V), I em amperes (A), R em ohms (Ω): escreva sempre a unidade ao lado de cada valor, antes e depois de um cálculo.",
+   notion: "Grandezas e unidades",
+   alt: "Ficha de ensaio com três grandezas: tensão U, intensidade I e resistência R, sem unidade. Ao lado, um multímetro cujo seletor tem as posições V, A, Ω e Hz, com dois cabos de medição." },
+ { title: "Papel da tensão e da resistência",
+   sit: "Um gerador alimenta uma resistência. Um colega principiante pergunta-lhe o que faz circular a corrente e o que a limita.",
+   q: "Selecione todas as afirmações corretas.",
+   items: ["A tensão empurra os eletrões no circuito, como uma «pressão» elétrica", "A resistência opõe-se à passagem da corrente", "Com a mesma tensão, quanto maior a resistência, menor a intensidade", "Sem tensão aos terminais de uma resistência, nenhuma corrente a atravessa", "A resistência aumenta a intensidade da corrente", "A tensão mede-se em amperes", "A intensidade mantém-se igual, qualquer que seja a resistência do circuito"],
+   svg: { u: "Tensão U", i: "Intensidade I", r: "Resistência R", e: "Eletrões", gen: "Gerador" },
+   ok: "A tensão empurra os eletrões, a resistência opõe-se à passagem da corrente; com a mesma tensão, uma resistência maior dá uma intensidade menor, e sem tensão não circula corrente. A tensão exprime-se em volts, não em amperes.",
+   ko: "Quatro afirmações estão corretas. A tensão empurra os eletrões; a resistência opõe-se à passagem da corrente, logo, com a mesma tensão, I diminui quando R aumenta; sem tensão, I = 0. Uma resistência nunca aumenta a intensidade e a tensão exprime-se em volts.",
+   key: "A tensão (V) põe os eletrões em movimento, a resistência (Ω) opõe-se a esse movimento, e a intensidade (A) resulta daí: I = U / R.",
+   notion: "Papel de U e de R",
+   alt: "Circuito fechado: um gerador, à esquerda, marcado tensão U; eletrões circulam nos fios, seta intensidade I; à direita, uma resistência marcada resistência R, onde a passagem se estreita." },
+ { title: "Ligar o voltímetro e o amperímetro",
+   sit: "Seis montagens de ensaio idênticas: uma pilha, um interruptor fechado e uma lâmpada. Só muda a ligação do aparelho de medida.",
+   q: "Selecione no esquema todas as montagens em que o aparelho de medida está corretamente ligado.",
+   items: ["A · Voltímetro", "B · Amperímetro", "C · Voltímetro", "D · Amperímetro", "E · Amperímetro", "F · Voltímetro"],
+   spots: ["Montagem A: voltímetro ligado em paralelo, aos terminais da lâmpada.", "Montagem B: amperímetro ligado em paralelo, aos terminais da lâmpada.", "Montagem C: voltímetro ligado em série, no circuito.", "Montagem D: amperímetro ligado em série, no circuito.", "Montagem E: amperímetro ligado em paralelo, aos terminais da pilha.", "Montagem F: voltímetro ligado em paralelo, aos terminais da pilha."],
+   svg: {},
+   ok: "Três montagens corretas: A, D e F. O voltímetro liga-se em paralelo, aos terminais do elemento medido: a lâmpada em A, a pilha em F. O amperímetro liga-se em série para ser atravessado pela corrente, como em D.",
+   ko: "As montagens corretas são A, D e F: voltímetro em paralelo, aos terminais da lâmpada (A) ou da pilha (F); amperímetro em série (D). Um amperímetro em paralelo (B, E) provoca um curto-circuito; um voltímetro em série (C) bloqueia quase toda a corrente.",
+   key: "Voltímetro em paralelo, aos terminais do elemento; amperímetro em série, no circuito. Nunca ligue um amperímetro diretamente aos terminais de uma fonte.",
+   notion: "Medição de U e de I",
+   alt: "Seis pequenos circuitos A a F, cada um com uma pilha, um interruptor fechado e uma lâmpada. A: voltímetro aos terminais da lâmpada. B: amperímetro aos terminais da lâmpada. C: voltímetro inserido no circuito. D: amperímetro inserido no circuito. E: amperímetro aos terminais da pilha. F: voltímetro aos terminais da pilha." },
+ { title: "Aplicar a lei de Ohm: U = I × R",
+   sit: "Controla três recetores. Para cada um, duas grandezas são conhecidas: calcula a terceira.",
+   q: "Escolha o valor correto para cada caso.",
+   groups: [{ label: "1. Resistência de 115 Ω percorrida por 2 A: U = ?" }, { label: "2. Lâmpada de 6 Ω alimentada a 12 V: I = ?" }, { label: "3. Resistência sob 24 V percorrida por 0,5 A: R = ?" }],
+   svg: { tri: "Lei de Ohm", hide: "Tape a grandeza procurada" },
+   ok: "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Isola-se sempre a grandeza procurada antes de substituir os valores.",
+   ko: "Isole primeiro a grandeza procurada: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Dividir no sentido errado ou multiplicar em vez de dividir falseia o resultado.",
+   key: "U = I × R, I = U ÷ R, R = U ÷ I, com U em volts, I em amperes e R em ohms.",
+   notion: "Lei de Ohm: cálculo",
+   alt: "Triângulo da lei de Ohm: U em cima, I e R em baixo. Ao lado, as três fórmulas: U = I × R, I = U ÷ R e R = U ÷ I, e a correspondência das unidades: V = A × Ω." },
+ { title: "Efeito de uma variação da resistência",
+   sit: "Uma resistência de 24 Ω é alimentada a 12 V: o amperímetro indica 0,5 A. Substitui-a por uma resistência de 48 Ω, com a mesma tensão.",
+   q: "Que intensidade indica agora o amperímetro?",
+   svg: { before: "Antes", after: "Depois" },
+   ok: "Com tensão constante, I = U ÷ R: se R duplica, de 24 Ω para 48 Ω, a intensidade é dividida por 2, ou seja, 12 V ÷ 48 Ω = 0,25 A.",
+   ko: "A tensão mantém-se em 12 V e a resistência duplica: a intensidade é portanto dividida por 2, e não multiplicada. Cálculo: I = 12 V ÷ 48 Ω = 0,25 A.",
+   key: "Com tensão constante, a intensidade varia em sentido inverso ao da resistência: R\u00a0×\u00a02 dá I\u00a0÷\u00a02.",
+   notion: "Efeito de uma variação de R",
+   alt: "Dois circuitos alimentados a 12 V. Antes: resistência de 24 Ω, o amperímetro indica 0,5 A. Depois: resistência de 48 Ω, o amperímetro indica um valor desconhecido." },
+ { title: "Método de cálculo",
+   sit: "Um aparelho de aquecimento de 46 Ω é alimentado a 230 V. Redige o cálculo da intensidade que o atravessa para a sua ficha de ensaio.",
+   q: "Ordene as etapas do método de cálculo.",
+   order: ["Registar os dados e as suas unidades: U = 230 V, R = 46 Ω", "Escolher a fórmula da grandeza procurada: I = U ÷ R", "Substituir e calcular: 230 ÷ 46 = 5", "Escrever o resultado com a unidade: I = 5 A"],
+   svg: { calc: "Cálculo", heater: "Aparelho de aquecimento" },
+   ok: "Dados, fórmula, cálculo e, por fim, resultado com unidade: registam-se U = 230 V e R = 46 Ω, isola-se I = U ÷ R, calcula-se 230 ÷ 46 = 5 e conclui-se: I = 5 A.",
+   ko: "Ordem esperada: registar os dados (C), escolher a fórmula (D), substituir e calcular (B) e, por fim, escrever o resultado com a unidade (A). Sem dados nem fórmula escritos, o erro de unidade ou de fórmula passa despercebido.",
+   key: "Dados → fórmula → cálculo → resultado com unidade: este método evita erros de fórmula e de unidade.",
+   notion: "Método de cálculo",
+   alt: "Circuito: uma fonte de 230 V alimenta um aparelho de aquecimento de 46 Ω; um amperímetro indica uma intensidade desconhecida. À direita, uma folha de cálculo em branco." }
+ ]},
+it: { name: "Italiano", ui: {
+  lang: "Lingua", module: "F01-ELEC-01 | Comprendere i fondamenti dell'elettricità", start: "Inizia", prev: "Indietro", next: "Avanti",
+  validate: "Conferma", result: "Vedi il mio risultato", pause: "Pausa", resume: "Riprendi",
+  pauseAria: "Pausa: ferma le animazioni", resumeAria: "Riprendi le animazioni",
+  stepOf: "Tappa {n} di {t}", progress: "Avanzamento della sfida", stDone: "completata", stCur: "in corso", stTodo: "da fare",
+  introTitle: "Accetta la sfida di fine modulo",
+  introLead: "Hai scoperto i concetti essenziali di questo modulo. Ora tocca a te metterli in pratica!",
+  introCase: "Prepari delle prove su un piccolo circuito elettrico: riconoscere il tipo di corrente, leggere tensione, intensità e resistenza con le loro unità, collegare gli strumenti di misura e applicare la legge di Ohm. La tua missione: giustificare ogni valore prima di confermarlo.",
+  introMeta: "7 tappe · 1 decisione per tappa · un circuito come filo conduttore",
+  introAlt: "Illustrazione: circuito elettrico semplice con una pila, un interruttore, una lampada e una resistenza, un voltmetro collegato ai capi della resistenza e un amperometro nell'anello, accanto alla formula della legge di Ohm, U = I × R, e alle curve di una corrente continua e di una corrente alternata.",
+  situation: "Situazione", ok: "Risposta corretta", ko: "Risposta errata", remember: "Da ricordare",
+  needAnswer: "Rispondi, poi conferma per continuare.", selected: "Selezionato", notSel: "Non selezionato",
+  hDrag: "Trascina una carta su una zona, oppure selezionala e scegli poi la zona.", hMulti: "Più risposte possibili.",
+  hOrder: "Usa i pulsanti Su e Giù per ordinare le fasi.", hSpots: "Più punti possibili: selezionali sullo schema.",
+  up: "Su", down: "Giù", moved: "«{l}» spostata in posizione {n}.",
+  legend: "Punti", selNone: "Nessun punto selezionato",
+  choose: "Scegli…", zoneEmpty: "Inserisci una carta", data: "Dati",
+  labelSel: "Carta «{l}» selezionata. Ora scegli una zona.", placed: "«{l}» inserita in «{z}».", removed: "Zona «{z}» svuotata.",
+  finalTitle: "Il tuo risultato", score: "Punteggio", rate: "Percentuale di successo", passed: "Tappe superate",
+  toReview: "Concetti da ripassare", noneReview: "Nessuno: padroneggi tutti i concetti.",
+  lvl3t: "Padronanza solida", lvl3m: "Ottimo lavoro: distingui la corrente continua dalla corrente alternata, padroneggi tensione, intensità, resistenza e le loro unità, e applichi la legge di Ohm con metodo.",
+  lvl2t: "Conoscenze soddisfacenti, alcuni concetti da consolidare", lvl2m: "Buona base. Ripassa i concetti segnalati prima di proseguire il percorso.",
+  lvl1t: "Ripasso consigliato", lvl1m: "Riprendi le sequenze legate ai concetti da ripassare, poi affronta di nuovo la sfida.",
+  review: "Rivedi le mie risposte", restart: "Ricomincia la sfida", back: "Torna al risultato", reviewTitle: "Sintesi delle tue risposte",
+  success: "Superata", fail: "Da ripassare", yours: "La tua risposta", expected: "Risposta attesa", noAnswer: "Nessuna risposta",
+  step: "Tappa", page: "Pagina {n} di {t}", prevPage: "Pagina precedente", nextPage: "Pagina successiva",
+  scoreAria: "Punteggio: {s} su {t}", multiAns: "{c} risposta/e corretta/e su {n} · {w} errore/i"
+  }, steps: [
+ { title: "Corrente continua o corrente alternata?",
+   sit: "Prima delle prove, fai il censimento delle fonti di energia elettrica presenti sulla postazione di lavoro.",
+   q: "Indica per ogni fonte il tipo di corrente che fornisce.",
+   items: ["1 · Presa di rete 230 V~ 50 Hz", "2 · Pila 1,5 V", "3 · Pannello solare", "4 · Alternatore di centrale", "5 · Batteria 12 V", "6 · Caricatore USB, uscita 5 V"],
+   choices: ["Corrente continua (DC)", "Corrente alternata (AC)"],
+   svg: { l1: "Presa 230 V~", l2: "Pila 1,5 V", l3: "Pannello solare", l4: "Alternatore", l5: "Batteria 12 V", l6: "Caricatore USB 5 V" },
+   ok: "Alternata (AC) per la presa di rete e l'alternatore; continua (DC) per la pila, la batteria, il pannello solare e l'uscita del caricatore USB. La corrente continua scorre sempre nello stesso verso; la corrente alternata cambia verso periodicamente.",
+   ko: "Cerca il simbolo ~ e i morsetti + e −: la presa di rete 230 V~ 50 Hz e l'alternatore forniscono corrente alternata (AC); la pila, la batteria, il pannello solare e l'uscita 5 V del caricatore USB, che converte l'alternata di rete in continua, forniscono corrente continua (DC).",
+   key: "DC: la corrente scorre sempre nello stesso verso, tra un morsetto + e un morsetto −. AC: il verso si inverte periodicamente, 50 cicli al secondo sulla rete 230 V~ 50 Hz.",
+   notion: "Corrente continua e alternata",
+   alt: "Sei fonti numerate: 1, presa di rete 230 V~; 2, pila 1,5 V; 3, pannello solare; 4, alternatore con il rotore in rotazione; 5, batteria 12 V con morsetti + e −; 6, caricatore USB 5 V collegato a una presa." },
+ { title: "Grandezze, unità e simboli",
+   sit: "Sulla scheda di prova, tre grandezze sono indicate con U, I e R. Prima di rilevare le misure con il multimetro, verifichi le loro unità.",
+   q: "Associa a ogni grandezza la sua unità e il suo simbolo. Una carta è una trappola.",
+   zones: ["1 · Tensione U", "2 · Intensità I", "3 · Resistenza R"],
+   labels: ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Hertz (Hz)"],
+   svg: { mm: "Multimetro", com: "COM", sheet: "Scheda di prova", u: "Tensione U", i: "Intensità I", r: "Resistenza R" },
+   ok: "Tensione U in volt (V), intensità I in ampere (A), resistenza R in ohm (Ω). L'hertz (Hz) misura la frequenza di una corrente alternata, per esempio 50 Hz sulla rete: non è l'unità di nessuna di queste tre grandezze.",
+   ko: "L'hertz (Hz) è la trappola: misura la frequenza di una corrente alternata, non una tensione, un'intensità o una resistenza. La tensione U si esprime in volt (V), l'intensità I in ampere (A) e la resistenza R in ohm (Ω).",
+   key: "U in volt (V), I in ampere (A), R in ohm (Ω): scrivi sempre l'unità accanto a ogni valore, prima e dopo un calcolo.",
+   notion: "Grandezze e unità",
+   alt: "Scheda di prova con tre grandezze: tensione U, intensità I e resistenza R, senza unità. Accanto, un multimetro il cui selettore ha le posizioni V, A, Ω e Hz, con due puntali di misura." },
+ { title: "Ruolo della tensione e della resistenza",
+   sit: "Un generatore alimenta una resistenza. Un collega alle prime armi ti chiede che cosa fa circolare la corrente e che cosa la limita.",
+   q: "Seleziona tutte le affermazioni corrette.",
+   items: ["La tensione spinge gli elettroni nel circuito, come una «pressione» elettrica", "La resistenza si oppone al passaggio della corrente", "A parità di tensione, più la resistenza è grande, più l'intensità è bassa", "Senza tensione ai capi di una resistenza, nessuna corrente la attraversa", "La resistenza aumenta l'intensità della corrente", "La tensione si misura in ampere", "L'intensità resta la stessa, qualunque sia la resistenza del circuito"],
+   svg: { u: "Tensione U", i: "Intensità I", r: "Resistenza R", e: "Elettroni", gen: "Generatore" },
+   ok: "La tensione spinge gli elettroni, la resistenza si oppone al passaggio della corrente; a parità di tensione, una resistenza maggiore dà un'intensità minore, e senza tensione non circola corrente. La tensione si esprime in volt, non in ampere.",
+   ko: "Quattro affermazioni sono corrette. La tensione spinge gli elettroni; la resistenza si oppone al passaggio della corrente, quindi a parità di tensione I diminuisce quando R aumenta; senza tensione, I = 0. Una resistenza non aumenta mai l'intensità e la tensione si esprime in volt.",
+   key: "La tensione (V) mette in moto gli elettroni, la resistenza (Ω) si oppone a questo moto, l'intensità (A) ne risulta: I = U / R.",
+   notion: "Ruolo di U e di R",
+   alt: "Circuito chiuso: un generatore, a sinistra, contrassegnato tensione U; gli elettroni circolano nei fili, freccia intensità I; a destra, una resistenza contrassegnata resistenza R, dove il passaggio si restringe." },
+ { title: "Collegare il voltmetro e l'amperometro",
+   sit: "Sei montaggi di prova identici: una pila, un interruttore chiuso e una lampada. Cambia solo il collegamento dello strumento di misura.",
+   q: "Seleziona sullo schema tutti i montaggi in cui lo strumento di misura è collegato correttamente.",
+   items: ["A · Voltmetro", "B · Amperometro", "C · Voltmetro", "D · Amperometro", "E · Amperometro", "F · Voltmetro"],
+   spots: ["Montaggio A: voltmetro collegato in parallelo, ai capi della lampada.", "Montaggio B: amperometro collegato in parallelo, ai capi della lampada.", "Montaggio C: voltmetro collegato in serie, nell'anello.", "Montaggio D: amperometro collegato in serie, nell'anello.", "Montaggio E: amperometro collegato in parallelo, ai capi della pila.", "Montaggio F: voltmetro collegato in parallelo, ai capi della pila."],
+   svg: {},
+   ok: "Tre montaggi corretti: A, D e F. Il voltmetro si collega in parallelo, ai capi dell'elemento misurato: la lampada in A, la pila in F. L'amperometro si collega in serie per essere attraversato dalla corrente, come in D.",
+   ko: "I montaggi corretti sono A, D e F: voltmetro in parallelo, ai capi della lampada (A) o della pila (F); amperometro in serie (D). Un amperometro in parallelo (B, E) crea un cortocircuito; un voltmetro in serie (C) blocca quasi tutta la corrente.",
+   key: "Voltmetro in parallelo, ai capi dell'elemento; amperometro in serie, nell'anello. Non collegare mai un amperometro direttamente ai capi di una sorgente.",
+   notion: "Misura di U e di I",
+   alt: "Sei piccoli circuiti da A a F, ciascuno con una pila, un interruttore chiuso e una lampada. A: voltmetro ai capi della lampada. B: amperometro ai capi della lampada. C: voltmetro inserito nell'anello. D: amperometro inserito nell'anello. E: amperometro ai capi della pila. F: voltmetro ai capi della pila." },
+ { title: "Applicare la legge di Ohm: U = I × R",
+   sit: "Controlli tre utilizzatori. Per ciascuno sono note due grandezze: calcoli la terza.",
+   q: "Scegli il valore esatto per ogni caso.",
+   groups: [{ label: "1. Resistenza di 115 Ω percorsa da 2 A: U = ?" }, { label: "2. Lampada da 6 Ω alimentata a 12 V: I = ?" }, { label: "3. Resistenza sotto 24 V percorsa da 0,5 A: R = ?" }],
+   svg: { tri: "Legge di Ohm", hide: "Copri la grandezza cercata" },
+   ok: "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Si isola sempre la grandezza cercata prima di sostituire i valori.",
+   ko: "Isola prima la grandezza cercata: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Dividere al contrario o moltiplicare invece di dividere falsa il risultato.",
+   key: "U = I × R, I = U ÷ R, R = U ÷ I, con U in volt, I in ampere e R in ohm.",
+   notion: "Legge di Ohm: calcolo",
+   alt: "Triangolo della legge di Ohm: U in alto, I e R in basso. Accanto, le tre formule: U = I × R, I = U ÷ R e R = U ÷ I, e la corrispondenza delle unità: V = A × Ω." },
+ { title: "Effetto di una variazione di resistenza",
+   sit: "Una resistenza di 24 Ω è alimentata a 12 V: l'amperometro indica 0,5 A. La sostituisci con una resistenza di 48 Ω, alla stessa tensione.",
+   q: "Quale intensità indica ora l'amperometro?",
+   svg: { before: "Prima", after: "Dopo" },
+   ok: "A tensione costante, I = U ÷ R: se R raddoppia, da 24 Ω a 48 Ω, l'intensità è divisa per 2, cioè 12 V ÷ 48 Ω = 0,25 A.",
+   ko: "La tensione resta 12 V e la resistenza raddoppia: l'intensità si divide quindi per 2, non si moltiplica. Calcolo: I = 12 V ÷ 48 Ω = 0,25 A.",
+   key: "A tensione costante, l'intensità varia in senso inverso alla resistenza: R\u00a0×\u00a02 dà I\u00a0÷\u00a02.",
+   notion: "Effetto di una variazione di R",
+   alt: "Due circuiti alimentati a 12 V. Prima: resistenza di 24 Ω, l'amperometro indica 0,5 A. Dopo: resistenza di 48 Ω, l'amperometro indica un valore sconosciuto." },
+ { title: "Procedura di calcolo",
+   sit: "Un apparecchio di riscaldamento da 46 Ω è alimentato a 230 V. Scrivi il calcolo dell'intensità che lo attraversa per la tua scheda di prova.",
+   q: "Metti in ordine le fasi della procedura di calcolo.",
+   order: ["Rilevare i dati e le loro unità: U = 230 V, R = 46 Ω", "Scegliere la formula della grandezza cercata: I = U ÷ R", "Sostituire e calcolare: 230 ÷ 46 = 5", "Scrivere il risultato con la sua unità: I = 5 A"],
+   svg: { calc: "Calcolo", heater: "Riscaldatore" },
+   ok: "Dati, formula, calcolo, poi risultato con unità: si rilevano U = 230 V e R = 46 Ω, si isola I = U ÷ R, si calcola 230 ÷ 46 = 5 e si conclude: I = 5 A.",
+   ko: "Ordine atteso: rilevare i dati (C), scegliere la formula (D), sostituire e calcolare (B), poi scrivere il risultato con la sua unità (A). Senza dati né formula scritti, l'errore di unità o di formula passa inosservato.",
+   key: "Dati → formula → calcolo → risultato con unità: questa procedura evita errori di formula e di unità.",
+   notion: "Procedura di calcolo",
+   alt: "Circuito: una sorgente da 230 V alimenta un apparecchio di riscaldamento da 46 Ω; un amperometro indica un'intensità sconosciuta. A destra, un foglio di calcolo vuoto." }
+ ]},
+ro: { name: "Română", ui: {
+ "lang": "Limbă",
+ "module": "F01-ELEC-01 | Înțelegerea noțiunilor fundamentale de electricitate",
+ "start": "Începe",
+ "prev": "Înapoi",
+ "next": "Următorul",
+ "validate": "Validează",
+ "result": "Vezi rezultatul meu",
+ "pause": "Pauză",
+ "resume": "Reia",
+ "pauseAria": "Pauză: oprește animațiile",
+ "resumeAria": "Reia animațiile",
+ "stepOf": "Etapa {n} din {t}",
+ "progress": "Progresul provocării",
+ "stDone": "finalizată",
+ "stCur": "în curs",
+ "stTodo": "urmează",
+ "introTitle": "Acceptă provocarea de final de modul",
+ "introLead": "Ai descoperit noțiunile esențiale ale acestui modul. Acum este rândul tău să le pui în practică!",
+ "introCase": "Pregătești încercări pe un mic circuit electric: recunoști tipul de curent, citești tensiunea, intensitatea și rezistența cu unitățile lor, conectezi aparatele de măsură și aplici legea lui Ohm. Misiunea ta: să justifici fiecare valoare înainte de a o valida.",
+ "introMeta": "7 etape · 1 decizie pe etapă · un circuit comun",
+ "introAlt": "Ilustrație: circuit electric simplu cu o baterie, un întrerupător, un bec și un rezistor, un voltmetru conectat la bornele rezistorului și un ampermetru în buclă, alături de formula legii lui Ohm, U = I × R, și de curbele unui curent continuu și ale unui curent alternativ.",
+ "situation": "Situație",
+ "ok": "Răspuns corect",
+ "ko": "Răspuns incorect",
+ "remember": "De reținut",
+ "needAnswer": "Răspunde, apoi validează pentru a continua.",
+ "selected": "Selectat",
+ "notSel": "Neselectat",
+ "hDrag": "Trage un card pe o zonă sau selectează-l și alege apoi zona.",
+ "hMulti": "Sunt posibile mai multe răspunsuri.",
+ "hOrder": "Folosește butoanele Sus și Jos pentru a ordona etapele.",
+ "hSpots": "Sunt posibile mai multe repere: selectează-le pe schemă.",
+ "up": "Sus",
+ "down": "Jos",
+ "moved": "„{l}” mutată pe poziția {n}.",
+ "legend": "Repere",
+ "selNone": "Niciun reper selectat",
+ "choose": "Alege…",
+ "zoneEmpty": "Plasează un card",
+ "data": "Date",
+ "labelSel": "Cardul „{l}” a fost selectat. Alege acum o zonă.",
+ "placed": "„{l}” plasat în „{z}”.",
+ "removed": "Zona „{z}” a fost golită.",
+ "finalTitle": "Rezultatul tău",
+ "score": "Scor",
+ "rate": "Rată de reușită",
+ "passed": "Etape reușite",
+ "toReview": "Noțiuni de recapitulat",
+ "noneReview": "Niciuna: stăpânești toate noțiunile.",
+ "lvl3t": "Stăpânire solidă",
+ "lvl3m": "Excelent: deosebești curentul continuu de cel alternativ, stăpânești tensiunea, intensitatea, rezistența și unitățile lor și aplici legea lui Ohm cu metodă.",
+ "lvl2t": "Cunoștințe satisfăcătoare, câteva noțiuni de consolidat",
+ "lvl2m": "Bază bună. Recapitulează noțiunile semnalate înainte de a continua parcursul.",
+ "lvl1t": "Recapitulare recomandată",
+ "lvl1m": "Reia secvențele legate de noțiunile de recapitulat, apoi încearcă din nou provocarea.",
+ "review": "Revezi răspunsurile",
+ "restart": "Reia provocarea",
+ "back": "Înapoi la rezultat",
+ "reviewTitle": "Sinteza răspunsurilor tale",
+ "success": "Reușită",
+ "fail": "De recapitulat",
+ "yours": "Răspunsul tău",
+ "expected": "Răspuns așteptat",
+ "noAnswer": "Fără răspuns",
+ "step": "Etapa",
+ "page": "Pagina {n} din {t}",
+ "prevPage": "Pagina anterioară",
+ "nextPage": "Pagina următoare",
+ "scoreAria": "Scor: {s} din {t}",
+ "multiAns": "{c} răspunsuri corecte din {n} · {w} erori"
+}, steps: [
+ {
+  "title": "Curent continuu sau curent alternativ?",
+  "sit": "Înainte de încercări, inventariezi sursele de energie electrică de la postul de lucru.",
+  "q": "Indică pentru fiecare sursă tipul de curent pe care îl furnizează.",
+  "items": [
+   "1 · Priză de rețea 230 V~ 50 Hz",
+   "2 · Baterie 1,5 V",
+   "3 · Panou solar",
+   "4 · Alternator de centrală",
+   "5 · Acumulator 12 V",
+   "6 · Încărcător USB, ieșire 5 V"
+  ],
+  "choices": [
+   "Curent continuu (DC)",
+   "Curent alternativ (AC)"
+  ],
+  "svg": {
+   "l1": "Priză 230 V~",
+   "l2": "Baterie 1,5 V",
+   "l3": "Panou solar",
+   "l4": "Alternator",
+   "l5": "Acumulator 12 V",
+   "l6": "Încărcător USB 5 V"
+  },
+  "ok": "Alternativ (AC) pentru priza de rețea și alternator; continuu (DC) pentru baterie, acumulator, panoul solar și ieșirea încărcătorului USB. Curentul continuu circulă mereu în același sens; curentul alternativ își schimbă periodic sensul.",
+  "ko": "Observă simbolul ~ și bornele + și −: priza de rețea 230 V~ 50 Hz și alternatorul furnizează curent alternativ (AC); bateria, acumulatorul, panoul solar și ieșirea de 5 V a încărcătorului USB, care transformă alternativul din rețea în continuu, furnizează curent continuu (DC).",
+  "key": "DC: curentul circulă mereu în același sens, între o bornă + și o bornă −. AC: sensul său se inversează periodic, de 50 de ori pe secundă în rețeaua de 230 V~ 50 Hz.",
+  "notion": "Curent continuu și alternativ",
+  "alt": "Șase surse numerotate: 1, priză de rețea 230 V~; 2, baterie 1,5 V; 3, panou solar; 4, alternator cu rotorul în mișcare; 5, acumulator 12 V cu borne + și −; 6, încărcător USB 5 V conectat la o priză."
+ },
+ {
+  "title": "Mărimi, unități și simboluri",
+  "sit": "Pe fișa de încercare, trei mărimi sunt notate U, I și R. Înainte de a face măsurătorile cu multimetrul, verifici unitățile lor.",
+  "q": "Plasează pe fiecare mărime unitatea și simbolul ei. Un card este o capcană.",
+  "zones": [
+   "1 · Tensiune U",
+   "2 · Intensitate I",
+   "3 · Rezistență R"
+  ],
+  "labels": [
+   "Volt (V)",
+   "Amper (A)",
+   "Ohm (Ω)",
+   "Hertz (Hz)"
+  ],
+  "svg": {
+   "mm": "Multimetru",
+   "com": "COM",
+   "sheet": "Fișă de încercare",
+   "u": "Tensiune U",
+   "i": "Intensitate I",
+   "r": "Rezistență R"
+  },
+  "ok": "Tensiunea U în volți (V), intensitatea I în amperi (A), rezistența R în ohmi (Ω). Hertzul (Hz) măsoară frecvența unui curent alternativ, de exemplu 50 Hz în rețea: nu este unitatea niciuneia dintre aceste trei mărimi.",
+  "ko": "Hertzul (Hz) este capcana: măsoară frecvența unui curent alternativ, nu o tensiune, o intensitate sau o rezistență. Tensiunea U se exprimă în volți (V), intensitatea I în amperi (A), iar rezistența R în ohmi (Ω).",
+  "key": "U în volți (V), I în amperi (A), R în ohmi (Ω): scrie mereu unitatea lângă fiecare valoare, înainte și după un calcul.",
+  "notion": "Mărimi și unități",
+  "alt": "Fișă de încercare cu trei mărimi: tensiune U, intensitate I și rezistență R, fără unitate. Alături, un multimetru al cărui selector are pozițiile V, A, Ω și Hz, cu două cordoane de măsurare."
+ },
+ {
+  "title": "Rolul tensiunii și al rezistenței",
+  "sit": "Un generator alimentează un rezistor. Un coleg începător te întreabă ce face curentul să circule și ce îl limitează.",
+  "q": "Selectează toate afirmațiile corecte.",
+  "items": [
+   "Tensiunea împinge electronii prin circuit, ca o „presiune” electrică",
+   "Rezistența se opune trecerii curentului",
+   "La aceeași tensiune, cu cât rezistența este mai mare, cu atât intensitatea este mai mică",
+   "Fără tensiune la bornele unui rezistor, niciun curent nu îl străbate",
+   "Rezistența mărește intensitatea curentului",
+   "Tensiunea se măsoară în amperi",
+   "Intensitatea rămâne aceeași, oricare ar fi rezistența circuitului"
+  ],
+  "svg": {
+   "u": "Tensiune U",
+   "i": "Intensitate I",
+   "r": "Rezistență R",
+   "e": "Electroni",
+   "gen": "Generator"
+  },
+  "ok": "Tensiunea împinge electronii, rezistența se opune trecerii curentului; la aceeași tensiune, o rezistență mai mare dă o intensitate mai mică, iar fără tensiune nu circulă niciun curent. Tensiunea se exprimă în volți, nu în amperi.",
+  "ko": "Patru afirmații sunt corecte. Tensiunea împinge electronii; rezistența se opune trecerii curentului, deci la aceeași tensiune I scade când R crește; fără tensiune, I = 0. O rezistență nu mărește niciodată intensitatea, iar tensiunea se exprimă în volți.",
+  "key": "Tensiunea (V) pune electronii în mișcare, rezistența (Ω) se opune acestei mișcări, iar intensitatea (A) rezultă din ele: I = U / R.",
+  "notion": "Rolul lui U și al lui R",
+  "alt": "Circuit închis: un generator, în stânga, marcat tensiune U; electronii circulă prin fire, săgeată intensitate I; în dreapta, un rezistor marcat rezistență R, unde trecerea se îngustează."
+ },
+ {
+  "title": "Conectarea voltmetrului și a ampermetrului",
+  "sit": "Șase montaje de încercare identice: o baterie, un întrerupător închis și un bec. Doar conectarea aparatului de măsură se schimbă.",
+  "q": "Selectează pe schemă toate montajele în care aparatul de măsură este conectat corect.",
+  "items": [
+   "A · Voltmetru",
+   "B · Ampermetru",
+   "C · Voltmetru",
+   "D · Ampermetru",
+   "E · Ampermetru",
+   "F · Voltmetru"
+  ],
+  "spots": [
+   "Montajul A: voltmetru conectat în paralel, la bornele becului.",
+   "Montajul B: ampermetru conectat în paralel, la bornele becului.",
+   "Montajul C: voltmetru conectat în serie, în buclă.",
+   "Montajul D: ampermetru conectat în serie, în buclă.",
+   "Montajul E: ampermetru conectat în paralel, la bornele bateriei.",
+   "Montajul F: voltmetru conectat în paralel, la bornele bateriei."
+  ],
+  "svg": {},
+  "ok": "Trei montaje corecte: A, D și F. Voltmetrul se conectează în paralel, la bornele elementului măsurat: becul în A, bateria în F. Ampermetrul se conectează în serie, pentru a fi străbătut de curent, ca în D.",
+  "ko": "Montajele corecte sunt A, D și F: voltmetru în paralel, la bornele becului (A) sau ale bateriei (F); ampermetru în serie (D). Un ampermetru în paralel (B, E) provoacă un scurtcircuit; un voltmetru în serie (C) blochează aproape tot curentul.",
+  "key": "Voltmetrul în paralel, la bornele elementului; ampermetrul în serie, în buclă. Nu conecta niciodată un ampermetru direct la bornele unei surse.",
+  "notion": "Măsurarea lui U și I",
+  "alt": "Șase circuite mici, A–F, fiecare cu o baterie, un întrerupător închis și un bec. A: voltmetru la bornele becului. B: ampermetru la bornele becului. C: voltmetru inserat în buclă. D: ampermetru inserat în buclă. E: ampermetru la bornele bateriei. F: voltmetru la bornele bateriei."
+ },
+ {
+  "title": "Aplicarea legii lui Ohm: U = I × R",
+  "sit": "Verifici trei receptoare. Pentru fiecare, două mărimi sunt cunoscute: o calculezi pe a treia.",
+  "q": "Alege valoarea exactă pentru fiecare caz.",
+  "groups": [
+   {
+    "label": "1. Rezistor de 115 Ω parcurs de 2 A: U = ?"
+   },
+   {
+    "label": "2. Bec de 6 Ω alimentat la 12 V: I = ?"
+   },
+   {
+    "label": "3. Rezistor la 24 V parcurs de 0,5 A: R = ?"
+   }
+  ],
+  "svg": {
+   "tri": "Legea lui Ohm",
+   "hide": "Acoperă mărimea căutată"
+  },
+  "ok": "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Izolezi mereu mărimea căutată înainte de a înlocui valorile.",
+  "ko": "Izolează mai întâi mărimea căutată: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Împărțirea în sens greșit sau înmulțirea în loc de împărțire strică rezultatul.",
+  "key": "U = I × R, I = U ÷ R, R = U ÷ I, cu U în volți, I în amperi și R în ohmi.",
+  "notion": "Legea lui Ohm: calcul",
+  "alt": "Triunghiul legii lui Ohm: U sus, I și R jos. Alături, cele trei formule: U = I × R, I = U ÷ R și R = U ÷ I, și corespondența unităților: V = A × Ω."
+ },
+ {
+  "title": "Efectul variației rezistenței",
+  "sit": "Un rezistor de 24 Ω este alimentat la 12 V: ampermetrul indică 0,5 A. Îl înlocuiești cu un rezistor de 48 Ω, la aceeași tensiune.",
+  "q": "Ce intensitate indică acum ampermetrul?",
+  "svg": {
+   "before": "Înainte",
+   "after": "După"
+  },
+  "ok": "La tensiune constantă, I = U ÷ R: dacă R se dublează, de la 24 Ω la 48 Ω, intensitatea se împarte la 2, adică 12 V ÷ 48 Ω = 0,25 A.",
+  "ko": "Tensiunea rămâne 12 V, iar rezistența se dublează: intensitatea se împarte deci la 2, nu se înmulțește. Calcul: I = 12 V ÷ 48 Ω = 0,25 A.",
+  "key": "La tensiune constantă, intensitatea variază invers față de rezistență: R × 2 dă I ÷ 2.",
+  "notion": "Efectul variației lui R",
+  "alt": "Două circuite alimentate la 12 V. Înainte: rezistor de 24 Ω, ampermetrul indică 0,5 A. După: rezistor de 48 Ω, ampermetrul indică o valoare necunoscută."
+ },
+ {
+  "title": "Metoda de calcul",
+  "sit": "Un încălzitor de 46 Ω este alimentat la 230 V. Redactezi calculul intensității care îl străbate pentru fișa ta de încercare.",
+  "q": "Ordonează etapele metodei de calcul.",
+  "order": [
+   "Notează datele și unitățile lor: U = 230 V, R = 46 Ω",
+   "Alege formula mărimii căutate: I = U ÷ R",
+   "Înlocuiește și calculează: 230 ÷ 46 = 5",
+   "Scrie rezultatul cu unitatea: I = 5 A"
+  ],
+  "svg": {
+   "calc": "Calcul",
+   "heater": "Încălzitor"
+  },
+  "ok": "Date, formulă, calcul, apoi rezultat cu unitate: notezi U = 230 V și R = 46 Ω, izolezi I = U ÷ R, calculezi 230 ÷ 46 = 5 și concluzionezi: I = 5 A.",
+  "ko": "Ordinea corectă: notarea datelor (C), alegerea formulei (D), înlocuirea și calculul (B), apoi scrierea rezultatului cu unitatea (A). Fără date și formulă scrise, o eroare de unitate sau de formulă trece neobservată.",
+  "key": "Date → formulă → calcul → rezultat cu unitate: această metodă evită erorile de formulă și de unitate.",
+  "notion": "Metoda de calcul",
+  "alt": "Circuit: o sursă de 230 V alimentează un încălzitor de 46 Ω; un ampermetru indică o intensitate necunoscută. În dreapta, o foaie de calcul goală."
+ }
+]},
+pl: { name: "Polski", ui: {
+ "lang": "Język",
+ "module": "F01-ELEC-01 | Podstawy elektryczności",
+ "start": "Rozpocznij",
+ "prev": "Wstecz",
+ "next": "Dalej",
+ "validate": "Zatwierdź",
+ "result": "Zobacz mój wynik",
+ "pause": "Pauza",
+ "resume": "Wznów",
+ "pauseAria": "Pauza: wstrzymaj animacje",
+ "resumeAria": "Wznów animacje",
+ "stepOf": "Etap {n} z {t}",
+ "progress": "Postęp wyzwania",
+ "stDone": "ukończony",
+ "stCur": "bieżący",
+ "stTodo": "następny",
+ "introTitle": "Podejmij wyzwanie na zakończenie modułu",
+ "introLead": "Znasz już najważniejsze zagadnienia tego modułu. Teraz czas zastosować je w praktyce!",
+ "introCase": "Przygotowujesz próby na małym obwodzie elektrycznym: rozpoznajesz rodzaj prądu, odczytujesz napięcie, natężenie i rezystancję wraz z jednostkami, podłączasz mierniki i stosujesz prawo Ohma. Twoje zadanie: uzasadnić każdą wartość, zanim ją zatwierdzisz.",
+ "introMeta": "7 etapów · 1 decyzja na etap · jeden wspólny obwód",
+ "introAlt": "Ilustracja: prosty obwód elektryczny z baterią, wyłącznikiem, żarówką i rezystorem, woltomierz podłączony do zacisków rezystora i amperomierz w obwodzie, obok wzoru prawa Ohma, U = I × R, oraz przebiegów prądu stałego i przemiennego.",
+ "situation": "Sytuacja",
+ "ok": "Dobra odpowiedź",
+ "ko": "Błędna odpowiedź",
+ "remember": "Do zapamiętania",
+ "needAnswer": "Odpowiedz, a następnie zatwierdź, aby przejść dalej.",
+ "selected": "Wybrano",
+ "notSel": "Nie wybrano",
+ "hDrag": "Przeciągnij kartę na strefę albo wybierz ją, a potem wskaż strefę.",
+ "hMulti": "Możliwych jest kilka odpowiedzi.",
+ "hOrder": "Użyj przycisków W górę i W dół, aby uporządkować etapy.",
+ "hSpots": "Możliwych jest kilka punktów: zaznacz je na schemacie.",
+ "up": "W górę",
+ "down": "W dół",
+ "moved": "„{l}” przeniesiono na pozycję {n}.",
+ "legend": "Punkty",
+ "selNone": "Nie wybrano żadnego punktu",
+ "choose": "Wybierz…",
+ "zoneEmpty": "Upuść kartę",
+ "data": "Dane",
+ "labelSel": "Wybrano kartę „{l}”. Teraz wskaż strefę.",
+ "placed": "„{l}” umieszczono w strefie „{z}”.",
+ "removed": "Strefa „{z}” opróżniona.",
+ "finalTitle": "Twój wynik",
+ "score": "Wynik",
+ "rate": "Skuteczność",
+ "passed": "Zaliczone etapy",
+ "toReview": "Zagadnienia do powtórki",
+ "noneReview": "Brak: wszystkie zagadnienia opanowane.",
+ "lvl3t": "Solidne opanowanie",
+ "lvl3m": "Świetna robota: odróżniasz prąd stały od przemiennego, opanowałeś napięcie, natężenie, rezystancję i ich jednostki oraz metodycznie stosujesz prawo Ohma.",
+ "lvl2t": "Zadowalająca wiedza, kilka zagadnień do utrwalenia",
+ "lvl2m": "Dobra podstawa. Powtórz wskazane zagadnienia, zanim przejdziesz dalej.",
+ "lvl1t": "Zalecana powtórka",
+ "lvl1m": "Wróć do sekwencji związanych z zagadnieniami do powtórki, a potem ponownie podejmij wyzwanie.",
+ "review": "Przejrzyj odpowiedzi",
+ "restart": "Zacznij od nowa",
+ "back": "Powrót do wyniku",
+ "reviewTitle": "Podsumowanie odpowiedzi",
+ "success": "Zaliczony",
+ "fail": "Do powtórki",
+ "yours": "Twoja odpowiedź",
+ "expected": "Oczekiwana odpowiedź",
+ "noAnswer": "Brak odpowiedzi",
+ "step": "Etap",
+ "page": "Strona {n} z {t}",
+ "prevPage": "Poprzednia strona",
+ "nextPage": "Następna strona",
+ "scoreAria": "Wynik: {s} z {t}",
+ "multiAns": "Poprawne: {c} z {n} · błędy: {w}"
+}, steps: [
+ {
+  "title": "Prąd stały czy przemienny?",
+  "sit": "Przed próbami spisujesz źródła energii elektrycznej na stanowisku pracy.",
+  "q": "Wskaż dla każdego źródła rodzaj prądu, który dostarcza.",
+  "items": [
+   "1 · Gniazdko sieciowe 230 V~ 50 Hz",
+   "2 · Bateria 1,5 V",
+   "3 · Panel słoneczny",
+   "4 · Alternator elektrowni",
+   "5 · Akumulator 12 V",
+   "6 · Ładowarka USB, wyjście 5 V"
+  ],
+  "choices": [
+   "Prąd stały (DC)",
+   "Prąd przemienny (AC)"
+  ],
+  "svg": {
+   "l1": "Gniazdko 230 V~",
+   "l2": "Bateria 1,5 V",
+   "l3": "Panel słoneczny",
+   "l4": "Alternator",
+   "l5": "Akumulator 12 V",
+   "l6": "Ładowarka USB 5 V"
+  },
+  "ok": "Przemienny (AC) dla gniazdka i alternatora; stały (DC) dla baterii, akumulatora, panelu słonecznego i wyjścia ładowarki USB. Prąd stały płynie zawsze w jednym kierunku; prąd przemienny okresowo zmienia kierunek.",
+  "ko": "Szukaj symbolu ~ i zacisków + i −: gniazdko 230 V~ 50 Hz i alternator dają prąd przemienny (AC); bateria, akumulator, panel słoneczny i wyjście 5 V ładowarki USB, która zamienia prąd przemienny z sieci na stały, dają prąd stały (DC).",
+  "key": "DC: prąd płynie zawsze w jednym kierunku, od zacisku + do zacisku −. AC: kierunek zmienia się okresowo, 50 razy na sekundę w sieci 230 V~ 50 Hz.",
+  "notion": "Prąd stały i przemienny",
+  "alt": "Sześć ponumerowanych źródeł: 1, gniazdko 230 V~; 2, bateria 1,5 V; 3, panel słoneczny; 4, alternator z obracającym się wirnikiem; 5, akumulator 12 V z zaciskami + i −; 6, ładowarka USB 5 V wpięta do gniazdka."
+ },
+ {
+  "title": "Wielkości, jednostki i symbole",
+  "sit": "Na karcie prób trzy wielkości oznaczono U, I i R. Zanim wykonasz pomiary multimetrem, sprawdzasz ich jednostki.",
+  "q": "Przypisz każdej wielkości jednostkę i symbol. Jedna karta to pułapka.",
+  "zones": [
+   "1 · Napięcie U",
+   "2 · Natężenie I",
+   "3 · Rezystancja R"
+  ],
+  "labels": [
+   "Wolt (V)",
+   "Amper (A)",
+   "Om (Ω)",
+   "Herc (Hz)"
+  ],
+  "svg": {
+   "mm": "Multimetr",
+   "com": "COM",
+   "sheet": "Karta prób",
+   "u": "Napięcie U",
+   "i": "Natężenie I",
+   "r": "Rezystancja R"
+  },
+  "ok": "Napięcie U w woltach (V), natężenie I w amperach (A), rezystancja R w omach (Ω). Herc (Hz) mierzy częstotliwość prądu przemiennego, np. 50 Hz w sieci: nie jest jednostką żadnej z tych trzech wielkości.",
+  "ko": "Pułapką jest herc (Hz): mierzy częstotliwość prądu przemiennego, a nie napięcie, natężenie ani rezystancję. Napięcie U wyrażamy w woltach (V), natężenie I w amperach (A), a rezystancję R w omach (Ω).",
+  "key": "U w woltach (V), I w amperach (A), R w omach (Ω): zawsze pisz jednostkę przy każdej wartości, przed obliczeniem i po nim.",
+  "notion": "Wielkości i jednostki",
+  "alt": "Karta prób z trzema wielkościami: napięcie U, natężenie I i rezystancja R, bez jednostek. Obok multimetr, którego przełącznik ma pozycje V, A, Ω i Hz, z dwoma przewodami pomiarowymi."
+ },
+ {
+  "title": "Rola napięcia i rezystancji",
+  "sit": "Generator zasila rezystor. Początkujący kolega pyta, co wymusza przepływ prądu, a co go ogranicza.",
+  "q": "Zaznacz wszystkie prawdziwe stwierdzenia.",
+  "items": [
+   "Napięcie popycha elektrony w obwodzie, jak elektryczne „ciśnienie”",
+   "Rezystancja przeciwstawia się przepływowi prądu",
+   "Przy tym samym napięciu im większa rezystancja, tym mniejsze natężenie",
+   "Bez napięcia na zaciskach rezystora nie płynie przez niego żaden prąd",
+   "Rezystancja zwiększa natężenie prądu",
+   "Napięcie mierzy się w amperach",
+   "Natężenie jest zawsze takie samo, niezależnie od rezystancji obwodu"
+  ],
+  "svg": {
+   "u": "Napięcie U",
+   "i": "Natężenie I",
+   "r": "Rezystancja R",
+   "e": "Elektrony",
+   "gen": "Generator"
+  },
+  "ok": "Napięcie popycha elektrony, rezystancja przeciwstawia się przepływowi prądu; przy tym samym napięciu większa rezystancja daje mniejsze natężenie, a bez napięcia prąd nie płynie. Napięcie wyrażamy w woltach, nie w amperach.",
+  "ko": "Prawdziwe są cztery stwierdzenia. Napięcie popycha elektrony; rezystancja przeciwstawia się przepływowi prądu, więc przy tym samym napięciu I maleje, gdy R rośnie; bez napięcia I = 0. Rezystancja nigdy nie zwiększa natężenia, a napięcie wyrażamy w woltach.",
+  "key": "Napięcie (V) wprawia elektrony w ruch, rezystancja (Ω) się mu przeciwstawia, a natężenie (A) jest wynikiem: I = U / R.",
+  "notion": "Rola U i R",
+  "alt": "Obwód zamknięty: generator po lewej, oznaczony napięciem U; elektrony płyną w przewodach, strzałka natężenia I; po prawej rezystor oznaczony rezystancją R, w którym przepływ się zwęża."
+ },
+ {
+  "title": "Podłączanie woltomierza i amperomierza",
+  "sit": "Sześć identycznych układów prób: bateria, zamknięty wyłącznik i żarówka. Zmienia się tylko sposób podłączenia miernika.",
+  "q": "Zaznacz na schemacie wszystkie układy, w których miernik jest podłączony poprawnie.",
+  "items": [
+   "A · Woltomierz",
+   "B · Amperomierz",
+   "C · Woltomierz",
+   "D · Amperomierz",
+   "E · Amperomierz",
+   "F · Woltomierz"
+  ],
+  "spots": [
+   "Układ A: woltomierz podłączony równolegle, do zacisków żarówki.",
+   "Układ B: amperomierz podłączony równolegle, do zacisków żarówki.",
+   "Układ C: woltomierz podłączony szeregowo, w obwodzie.",
+   "Układ D: amperomierz podłączony szeregowo, w obwodzie.",
+   "Układ E: amperomierz podłączony równolegle, do zacisków baterii.",
+   "Układ F: woltomierz podłączony równolegle, do zacisków baterii."
+  ],
+  "svg": {},
+  "ok": "Poprawne są trzy układy: A, D i F. Woltomierz podłącza się równolegle, do zacisków mierzonego elementu: żarówki w A, baterii w F. Amperomierz podłącza się szeregowo, aby płynął przez niego prąd, jak w D.",
+  "ko": "Poprawne układy to A, D i F: woltomierz równolegle, do zacisków żarówki (A) lub baterii (F); amperomierz szeregowo (D). Amperomierz równolegle (B, E) powoduje zwarcie; woltomierz szeregowo (C) blokuje prawie cały prąd.",
+  "key": "Woltomierz równolegle, do zacisków elementu; amperomierz szeregowo, w obwodzie. Nigdy nie podłączaj amperomierza bezpośrednio do zacisków źródła.",
+  "notion": "Pomiar U i I",
+  "alt": "Sześć małych obwodów A–F, każdy z baterią, zamkniętym wyłącznikiem i żarówką. A: woltomierz na zaciskach żarówki. B: amperomierz na zaciskach żarówki. C: woltomierz w obwodzie. D: amperomierz w obwodzie. E: amperomierz na zaciskach baterii. F: woltomierz na zaciskach baterii."
+ },
+ {
+  "title": "Prawo Ohma w obliczeniach: U = I × R",
+  "sit": "Sprawdzasz trzy odbiorniki. Dla każdego znane są dwie wielkości: obliczasz trzecią.",
+  "q": "Wybierz dokładną wartość w każdym przypadku.",
+  "groups": [
+   {
+    "label": "1. Rezystor 115 Ω, przez który płynie 2 A: U = ?"
+   },
+   {
+    "label": "2. Żarówka 6 Ω zasilana napięciem 12 V: I = ?"
+   },
+   {
+    "label": "3. Rezystor pod napięciem 24 V, przez który płynie 0,5 A: R = ?"
+   }
+  ],
+  "svg": {
+   "tri": "Prawo Ohma",
+   "hide": "Zasłoń szukaną wielkość"
+  },
+  "ok": "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Zawsze wyznacz szukaną wielkość, zanim podstawisz wartości.",
+  "ko": "Najpierw wyznacz szukaną wielkość: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Dzielenie w złą stronę lub mnożenie zamiast dzielenia fałszuje wynik.",
+  "key": "U = I × R, I = U ÷ R, R = U ÷ I, gdzie U w woltach, I w amperach, a R w omach.",
+  "notion": "Prawo Ohma: obliczenia",
+  "alt": "Trójkąt prawa Ohma: U na górze, I i R na dole. Obok trzy wzory: U = I × R, I = U ÷ R i R = U ÷ I oraz zgodność jednostek: V = A × Ω."
+ },
+ {
+  "title": "Wpływ zmiany rezystancji",
+  "sit": "Rezystor 24 Ω jest zasilany napięciem 12 V: amperomierz wskazuje 0,5 A. Zastępujesz go rezystorem 48 Ω przy tym samym napięciu.",
+  "q": "Jakie natężenie wskazuje teraz amperomierz?",
+  "svg": {
+   "before": "Przed",
+   "after": "Po"
+  },
+  "ok": "Przy stałym napięciu I = U ÷ R: gdy R się podwaja, z 24 Ω do 48 Ω, natężenie maleje 2 razy, czyli 12 V ÷ 48 Ω = 0,25 A.",
+  "ko": "Napięcie pozostaje 12 V, a rezystancja się podwaja: natężenie maleje więc 2 razy, a nie rośnie. Obliczenie: I = 12 V ÷ 48 Ω = 0,25 A.",
+  "key": "Przy stałym napięciu natężenie zmienia się odwrotnie do rezystancji: R × 2 daje I ÷ 2.",
+  "notion": "Wpływ zmiany R",
+  "alt": "Dwa obwody zasilane napięciem 12 V. Przed: rezystor 24 Ω, amperomierz wskazuje 0,5 A. Po: rezystor 48 Ω, amperomierz wskazuje nieznaną wartość."
+ },
+ {
+  "title": "Tok obliczeń",
+  "sit": "Grzejnik 46 Ω jest zasilany napięciem 230 V. Zapisujesz obliczenie natężenia prądu w nim na swojej karcie prób.",
+  "q": "Uporządkuj etapy toku obliczeń.",
+  "order": [
+   "Zapisać dane i ich jednostki: U = 230 V, R = 46 Ω",
+   "Wybrać wzór na szukaną wielkość: I = U ÷ R",
+   "Podstawić i obliczyć: 230 ÷ 46 = 5",
+   "Zapisać wynik z jednostką: I = 5 A"
+  ],
+  "svg": {
+   "calc": "Obliczenie",
+   "heater": "Grzejnik"
+  },
+  "ok": "Dane, wzór, obliczenie, potem wynik z jednostką: zapisujesz U = 230 V i R = 46 Ω, wyznaczasz I = U ÷ R, liczysz 230 ÷ 46 = 5 i podajesz: I = 5 A.",
+  "ko": "Oczekiwana kolejność: zapisać dane (C), wybrać wzór (D), podstawić i obliczyć (B), na końcu zapisać wynik z jednostką (A). Bez zapisanych danych i wzoru błąd jednostki lub wzoru łatwo przeoczyć.",
+  "key": "Dane → wzór → obliczenie → wynik z jednostką: ten tok pozwala uniknąć błędów we wzorze i w jednostkach.",
+  "notion": "Tok obliczeń",
+  "alt": "Obwód: źródło 230 V zasila grzejnik 46 Ω; amperomierz wskazuje nieznane natężenie. Po prawej pusta kartka do obliczeń."
+ }
+]},
+nl: { name: "Nederlands", ui: {
+  lang: "Taal", module: "F01-ELEC-01 | De basisprincipes van elektriciteit begrijpen", start: "Beginnen", prev: "Vorige", next: "Volgende",
+  validate: "Bevestigen", result: "Bekijk mijn resultaat", pause: "Pauzeren", resume: "Hervatten",
+  pauseAria: "Pauzeren: animaties stoppen", resumeAria: "Animaties hervatten",
+  stepOf: "Stap {n} van {t}", progress: "Voortgang van de uitdaging", stDone: "voltooid", stCur: "bezig", stTodo: "nog te doen",
+  introTitle: "Ga de eindopdracht van de module aan",
+  introLead: "Je hebt de belangrijkste begrippen van deze module ontdekt. Nu is het jouw beurt om ze in de praktijk te brengen!",
+  introCase: "Je bereidt proeven voor op een klein elektrisch circuit: het type stroom herkennen, spanning, stroomsterkte en weerstand met hun eenheden aflezen, meettoestellen aansluiten en de wet van Ohm toepassen. Jouw opdracht: elke waarde onderbouwen voordat je ze bevestigt.",
+  introMeta: "7 stappen · 1 beslissing per stap · één doorlopend circuit",
+  introAlt: "Illustratie: eenvoudig elektrisch circuit met een batterij, een schakelaar, een lamp en een weerstand, een voltmeter over de weerstand en een amperemeter in de lus, naast de formule van de wet van Ohm, U = I × R, en de krommen van een gelijkstroom en een wisselstroom.",
+  situation: "Situatie", ok: "Juist antwoord", ko: "Onjuist antwoord", remember: "Om te onthouden",
+  needAnswer: "Beantwoord de vraag en bevestig om verder te gaan.", selected: "Geselecteerd", notSel: "Niet geselecteerd",
+  hDrag: "Sleep een kaart naar een zone, of selecteer ze en kies daarna de zone.", hMulti: "Meerdere antwoorden mogelijk.",
+  hOrder: "Gebruik de knoppen Omhoog en Omlaag om de stappen te ordenen.", hSpots: "Meerdere markeringen mogelijk: selecteer ze op het schema.",
+  up: "Omhoog", down: "Omlaag", moved: "‘{l}’ verplaatst naar positie {n}.",
+  legend: "Markeringen", selNone: "Geen markering geselecteerd",
+  choose: "Kiezen…", zoneEmpty: "Plaats een kaart", data: "Gegevens",
+  labelSel: "Kaart ‘{l}’ geselecteerd. Kies nu een zone.", placed: "‘{l}’ geplaatst in ‘{z}’.", removed: "Zone ‘{z}’ leeggemaakt.",
+  finalTitle: "Jouw resultaat", score: "Score", rate: "Slagingspercentage", passed: "Geslaagde stappen",
+  toReview: "Te herhalen begrippen", noneReview: "Geen: je beheerst alle begrippen.",
+  lvl3t: "Grondige beheersing", lvl3m: "Uitstekend werk: je onderscheidt gelijkstroom en wisselstroom, je beheerst spanning, stroomsterkte, weerstand en hun eenheden, en je past de wet van Ohm methodisch toe.",
+  lvl2t: "Voldoende kennis, enkele begrippen om te versterken", lvl2m: "Goede basis. Herhaal de aangegeven begrippen voordat je verdergaat met het traject.",
+  lvl1t: "Herhaling aanbevolen", lvl1m: "Neem de sequenties over de te herhalen begrippen opnieuw door en ga daarna de uitdaging opnieuw aan.",
+  review: "Mijn antwoorden bekijken", restart: "Uitdaging opnieuw starten", back: "Terug naar resultaat", reviewTitle: "Overzicht van je antwoorden",
+  success: "Geslaagd", fail: "Te herhalen", yours: "Jouw antwoord", expected: "Verwacht antwoord", noAnswer: "Geen antwoord",
+  step: "Stap", page: "Pagina {n} van {t}", prevPage: "Vorige pagina", nextPage: "Volgende pagina",
+  scoreAria: "Score: {s} van {t}", multiAns: "{c} juist(e) antwoord(en) van {n} · {w} fout(en)"
+  }, steps: [
+ { title: "Gelijkstroom of wisselstroom?",
+   sit: "Voor de proeven inventariseer je de elektrische energiebronnen op de werkplek.",
+   q: "Geef voor elke bron aan welk type stroom ze levert.",
+   items: ["1 · Stopcontact 230 V~ 50 Hz", "2 · Batterij 1,5 V", "3 · Zonnepaneel", "4 · Generator van een centrale", "5 · Accu 12 V", "6 · USB-lader, uitgang 5 V"],
+   choices: ["Gelijkstroom (DC)", "Wisselstroom (AC)"],
+   svg: { l1: "Net 230 V~", l2: "Batterij 1,5 V", l3: "Zonnepaneel", l4: "Generator", l5: "Accu 12 V", l6: "USB-lader 5 V" },
+   ok: "Wisselstroom (AC) voor het stopcontact en de generator; gelijkstroom (DC) voor de batterij, de accu, het zonnepaneel en de uitgang van de USB-lader. Gelijkstroom loopt steeds in dezelfde richting; wisselstroom wisselt periodiek van richting.",
+   ko: "Let op het symbool ~ en de polen + en −: het stopcontact 230 V~ 50 Hz en de generator leveren wisselstroom (AC); de batterij, de accu, het zonnepaneel en de 5 V-uitgang van de USB-lader, die de wisselspanning van het net omzet in gelijkspanning, leveren gelijkstroom (DC).",
+   key: "DC: de stroom loopt steeds in dezelfde richting, van een pluspool naar een minpool. AC: de richting wisselt periodiek, 50 perioden per seconde op het net van 230 V~ 50 Hz.",
+   notion: "Gelijk- en wisselstroom",
+   alt: "Zes genummerde bronnen: 1, stopcontact 230 V~; 2, batterij 1,5 V; 3, zonnepaneel; 4, generator met draaiende rotor; 5, accu 12 V met polen + en −; 6, USB-lader 5 V in een stopcontact." },
+ { title: "Grootheden, eenheden en symbolen",
+   sit: "Op het proefformulier staan drie grootheden: U, I en R. Voordat je de metingen met de multimeter afleest, controleer je hun eenheden.",
+   q: "Plaats bij elke grootheid de eenheid en het symbool. Eén kaart is een valstrik.",
+   zones: ["1 · Spanning U", "2 · Stroomsterkte I", "3 · Weerstand R"],
+   labels: ["Volt (V)", "Ampère (A)", "Ohm (Ω)", "Hertz (Hz)"],
+   svg: { mm: "Multimeter", com: "COM", sheet: "Proefformulier", u: "Spanning U", i: "Stroomsterkte I", r: "Weerstand R" },
+   ok: "Spanning U in volt (V), stroomsterkte I in ampère (A), weerstand R in ohm (Ω). De hertz (Hz) meet de frequentie van een wisselstroom, bijvoorbeeld 50 Hz op het net: het is de eenheid van geen van deze drie grootheden.",
+   ko: "De hertz (Hz) is de valstrik: die meet de frequentie van een wisselstroom, geen spanning, stroomsterkte of weerstand. De spanning U wordt uitgedrukt in volt (V), de stroomsterkte I in ampère (A) en de weerstand R in ohm (Ω).",
+   key: "U in volt (V), I in ampère (A), R in ohm (Ω): schrijf de eenheid altijd bij elke waarde, voor en na een berekening.",
+   notion: "Grootheden en eenheden",
+   alt: "Proefformulier met drie grootheden: spanning U, stroomsterkte I en weerstand R, zonder eenheid. Ernaast een multimeter met een keuzeschakelaar met de standen V, A, Ω en Hz, en twee meetsnoeren." },
+ { title: "Rol van spanning en weerstand",
+   sit: "Een spanningsbron voedt een weerstand. Een beginnende collega vraagt wat de stroom laat lopen en wat hem beperkt.",
+   q: "Selecteer alle juiste uitspraken.",
+   items: ["De spanning duwt de elektronen door het circuit, als een elektrische ‘druk’", "De weerstand belemmert de doorgang van de stroom", "Bij gelijke spanning is de stroomsterkte kleiner naarmate de weerstand groter is", "Zonder spanning over een weerstand loopt er geen stroom doorheen", "De weerstand verhoogt de stroomsterkte", "De spanning wordt gemeten in ampère", "De stroomsterkte blijft gelijk, welke weerstand het circuit ook heeft"],
+   svg: { u: "Spanning U", i: "Stroomsterkte I", r: "Weerstand R", e: "Elektronen", gen: "Spanningsbron" },
+   ok: "De spanning duwt de elektronen, de weerstand belemmert de doorgang van de stroom; bij gelijke spanning geeft een grotere weerstand een kleinere stroomsterkte, en zonder spanning loopt er geen stroom. De spanning wordt uitgedrukt in volt, niet in ampère.",
+   ko: "Vier uitspraken zijn juist. De spanning duwt de elektronen; de weerstand belemmert de doorgang van de stroom, dus bij gelijke spanning daalt I als R toeneemt; zonder spanning is I = 0. Een weerstand verhoogt de stroomsterkte nooit en de spanning wordt uitgedrukt in volt.",
+   key: "De spanning (V) zet de elektronen in beweging, de weerstand (Ω) belemmert die beweging, de stroomsterkte (A) is het gevolg: I = U / R.",
+   notion: "Rol van U en R",
+   alt: "Gesloten circuit: links een spanningsbron met spanning U; elektronen stromen door de draden, pijl stroomsterkte I; rechts een weerstand met weerstand R, waar de doorgang smaller wordt." },
+ { title: "Voltmeter en amperemeter aansluiten",
+   sit: "Zes identieke proefopstellingen: een batterij, een gesloten schakelaar en een lamp. Alleen de aansluiting van het meettoestel verschilt.",
+   q: "Selecteer op het schema alle opstellingen waarin het meettoestel correct is aangesloten.",
+   items: ["A · Voltmeter", "B · Amperemeter", "C · Voltmeter", "D · Amperemeter", "E · Amperemeter", "F · Voltmeter"],
+   spots: ["Opstelling A: voltmeter parallel aangesloten, over de lamp.", "Opstelling B: amperemeter parallel aangesloten, over de lamp.", "Opstelling C: voltmeter in serie aangesloten, in de lus.", "Opstelling D: amperemeter in serie aangesloten, in de lus.", "Opstelling E: amperemeter parallel aangesloten, over de batterij.", "Opstelling F: voltmeter parallel aangesloten, over de batterij."],
+   svg: {},
+   ok: "Drie correcte opstellingen: A, D en F. De voltmeter wordt parallel aangesloten, over het gemeten element: de lamp in A, de batterij in F. De amperemeter wordt in serie aangesloten, zodat de stroom erdoorheen loopt, zoals in D.",
+   ko: "De juiste opstellingen zijn A, D en F: voltmeter parallel, over de lamp (A) of de batterij (F); amperemeter in serie (D). Een amperemeter parallel (B, E) veroorzaakt kortsluiting; een voltmeter in serie (C) blokkeert bijna de hele stroom.",
+   key: "Voltmeter parallel, over het element; amperemeter in serie, in de lus. Sluit een amperemeter nooit rechtstreeks over een bron aan.",
+   notion: "Meting van U en I",
+   alt: "Zes kleine circuits A tot F, elk met een batterij, een gesloten schakelaar en een lamp. A: voltmeter over de lamp. B: amperemeter over de lamp. C: voltmeter in de lus. D: amperemeter in de lus. E: amperemeter over de batterij. F: voltmeter over de batterij." },
+ { title: "De wet van Ohm toepassen: U = I × R",
+   sit: "Je controleert drie verbruikers. Van elk zijn twee grootheden bekend: je berekent de derde.",
+   q: "Kies de juiste waarde voor elk geval.",
+   groups: [{ label: "1. Weerstand van 115 Ω met 2 A erdoor: U = ?" }, { label: "2. Lamp van 6 Ω op 12 V: I = ?" }, { label: "3. Weerstand op 24 V met 0,5 A erdoor: R = ?" }],
+   svg: { tri: "Wet van Ohm", hide: "Dek de gezochte grootheid af" },
+   ok: "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Je isoleert altijd eerst de gezochte grootheid voordat je de waarden invult.",
+   ko: "Isoleer eerst de gezochte grootheid: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Aan de verkeerde kant delen of vermenigvuldigen in plaats van delen geeft een fout resultaat.",
+   key: "U = I × R, I = U ÷ R, R = U ÷ I, met U in volt, I in ampère en R in ohm.",
+   notion: "Wet van Ohm: berekening",
+   alt: "Driehoek van de wet van Ohm: U bovenaan, I en R onderaan. Ernaast de drie formules: U = I × R, I = U ÷ R en R = U ÷ I, en de eenhedenrelatie: V = A × Ω." },
+ { title: "Effect van een weerstandsverandering",
+   sit: "Een weerstand van 24 Ω staat onder 12 V: de amperemeter geeft 0,5 A aan. Je vervangt hem door een weerstand van 48 Ω, bij dezelfde spanning.",
+   q: "Welke stroomsterkte geeft de amperemeter nu aan?",
+   svg: { before: "Voor", after: "Na" },
+   ok: "Bij constante spanning geldt I = U ÷ R: als R verdubbelt, van 24 Ω naar 48 Ω, wordt de stroomsterkte gedeeld door 2, dus 12 V ÷ 48 Ω = 0,25 A.",
+   ko: "De spanning blijft 12 V en de weerstand verdubbelt: de stroomsterkte wordt dus gedeeld door 2, niet vermenigvuldigd. Berekening: I = 12 V ÷ 48 Ω = 0,25 A.",
+   key: "Bij constante spanning verandert de stroomsterkte omgekeerd evenredig met de weerstand: R\u00a0×\u00a02 geeft I\u00a0÷\u00a02.",
+   notion: "Effect van een verandering van R",
+   alt: "Twee circuits op 12 V. Voor: weerstand van 24 Ω, de amperemeter geeft 0,5 A aan. Na: weerstand van 48 Ω, de amperemeter geeft een onbekende waarde aan." },
+ { title: "Rekenmethode",
+   sit: "Een verwarmingstoestel van 46 Ω staat onder 230 V. Je werkt de berekening van de stroomsterkte erdoor uit voor je proefformulier.",
+   q: "Zet de stappen van de rekenmethode in volgorde.",
+   order: ["Gegevens en eenheden noteren: U = 230 V, R = 46 Ω", "De formule voor de gezochte grootheid kiezen: I = U ÷ R", "Invullen en berekenen: 230 ÷ 46 = 5", "Het resultaat met eenheid noteren: I = 5 A"],
+   svg: { calc: "Berekening", heater: "Verwarmingstoestel" },
+   ok: "Gegevens, formule, berekening, dan resultaat met eenheid: je noteert U = 230 V en R = 46 Ω, je isoleert I = U ÷ R, je berekent 230 ÷ 46 = 5 en je besluit: I = 5 A.",
+   ko: "Verwachte volgorde: gegevens noteren (C), formule kiezen (D), invullen en berekenen (B), dan het resultaat met eenheid noteren (A). Zonder genoteerde gegevens en formule blijft een fout in eenheid of formule onopgemerkt.",
+   key: "Gegevens → formule → berekening → resultaat met eenheid: deze methode voorkomt fouten in formule en eenheid.",
+   notion: "Rekenmethode",
+   alt: "Circuit: een bron van 230 V voedt een verwarmingstoestel van 46 Ω; een amperemeter geeft een onbekende stroomsterkte aan. Rechts een blanco rekenblad." }
+ ]},
+de: { name: "Deutsch", ui: {
+  lang: "Sprache", module: "F01-ELEC-01 | Die Grundlagen der Elektrizität verstehen", start: "Starten", prev: "Zurück", next: "Weiter",
+  validate: "Bestätigen", result: "Mein Ergebnis anzeigen", pause: "Pause", resume: "Fortsetzen",
+  pauseAria: "Pause: Animationen anhalten", resumeAria: "Animationen fortsetzen",
+  stepOf: "Schritt {n} von {t}", progress: "Fortschritt der Aufgabe", stDone: "abgeschlossen", stCur: "aktuell", stTodo: "ausstehend",
+  introTitle: "Stellen Sie sich der Abschlussaufgabe des Moduls",
+  introLead: "Sie haben die wesentlichen Inhalte dieses Moduls kennengelernt. Jetzt sind Sie an der Reihe, sie in die Praxis umzusetzen!",
+  introCase: "Sie bereiten Versuche an einem kleinen Stromkreis vor: die Stromart erkennen, Spannung, Stromstärke und Widerstand mit ihren Einheiten ablesen, Messgeräte anschließen und das Ohmsche Gesetz anwenden. Ihre Aufgabe: jeden Wert begründen, bevor Sie ihn bestätigen.",
+  introMeta: "7 Schritte · 1 Entscheidung pro Schritt · ein durchgehender Stromkreis",
+  introAlt: "Illustration: einfacher Stromkreis mit Batterie, Schalter, Lampe und Widerstand, einem Voltmeter am Widerstand und einem Amperemeter im Stromkreis, daneben die Formel des Ohmschen Gesetzes, U = I × R, und die Kurven eines Gleich- und eines Wechselstroms.",
+  situation: "Situation", ok: "Richtige Antwort", ko: "Falsche Antwort", remember: "Merke",
+  needAnswer: "Antworten Sie und bestätigen Sie, um fortzufahren.", selected: "Ausgewählt", notSel: "Nicht ausgewählt",
+  hDrag: "Ziehen Sie eine Karte auf eine Zone, oder wählen Sie sie aus und wählen Sie dann die Zone.", hMulti: "Mehrere Antworten möglich.",
+  hOrder: "Ordnen Sie die Schritte mit den Schaltflächen Nach oben und Nach unten.", hSpots: "Mehrere Punkte möglich: Wählen Sie sie im Schema aus.",
+  up: "Nach oben", down: "Nach unten", moved: "„{l}“ an Position {n} verschoben.",
+  legend: "Prüfpunkte", selNone: "Kein Punkt ausgewählt",
+  choose: "Auswählen…", zoneEmpty: "Karte hier ablegen", data: "Daten",
+  labelSel: "Karte „{l}“ ausgewählt. Wählen Sie jetzt eine Zone.", placed: "„{l}“ in „{z}“ abgelegt.", removed: "Zone „{z}“ geleert.",
+  finalTitle: "Ihr Ergebnis", score: "Punktzahl", rate: "Erfolgsquote", passed: "Bestandene Schritte",
+  toReview: "Zu wiederholende Inhalte", noneReview: "Keine: Sie beherrschen alle Inhalte.",
+  lvl3t: "Sichere Beherrschung", lvl3m: "Hervorragende Arbeit: Sie unterscheiden Gleich- und Wechselstrom, beherrschen Spannung, Stromstärke, Widerstand und ihre Einheiten und wenden das Ohmsche Gesetz methodisch an.",
+  lvl2t: "Zufriedenstellende Kenntnisse, einige Inhalte zu festigen", lvl2m: "Gute Grundlage. Wiederholen Sie die markierten Inhalte, bevor Sie den Lernpfad fortsetzen.",
+  lvl1t: "Wiederholung empfohlen", lvl1m: "Bearbeiten Sie die Sequenzen zu den markierten Inhalten erneut und stellen Sie sich dann noch einmal der Aufgabe.",
+  review: "Meine Antworten ansehen", restart: "Aufgabe neu starten", back: "Zurück zum Ergebnis", reviewTitle: "Übersicht Ihrer Antworten",
+  success: "Bestanden", fail: "Wiederholen", yours: "Ihre Antwort", expected: "Erwartete Antwort", noAnswer: "Keine Antwort",
+  step: "Schritt", page: "Seite {n} von {t}", prevPage: "Vorherige Seite", nextPage: "Nächste Seite",
+  scoreAria: "Punktzahl: {s} von {t}", multiAns: "{c} richtige Antwort(en) von {n} · {w} Fehler"
+  }, steps: [
+ { title: "Gleichstrom oder Wechselstrom?",
+   sit: "Vor den Versuchen erfassen Sie die elektrischen Energiequellen am Arbeitsplatz.",
+   q: "Geben Sie für jede Quelle die Stromart an, die sie liefert.",
+   items: ["1 · Steckdose 230 V~ 50 Hz", "2 · Batterie 1,5 V", "3 · Solarmodul", "4 · Kraftwerksgenerator", "5 · Akku 12 V", "6 · USB-Ladegerät, Ausgang 5 V"],
+   choices: ["Gleichstrom (DC)", "Wechselstrom (AC)"],
+   svg: { l1: "Steckdose 230 V~", l2: "Batterie 1,5 V", l3: "Solarmodul", l4: "Generator", l5: "Akku 12 V", l6: "USB-Lader 5 V" },
+   ok: "Wechselstrom (AC) bei Steckdose und Generator; Gleichstrom (DC) bei Batterie, Akku, Solarmodul und USB-Ladegerät-Ausgang. Gleichstrom fließt immer in dieselbe Richtung; Wechselstrom wechselt periodisch die Richtung.",
+   ko: "Achten Sie auf das Symbol ~ und die Pole + und −: Steckdose 230 V~ 50 Hz und Generator liefern Wechselstrom (AC); Batterie, Akku, Solarmodul und der 5-V-Ausgang des USB-Ladegeräts, das den Netz-Wechselstrom in Gleichstrom umwandelt, liefern Gleichstrom (DC).",
+   key: "DC: Der Strom fließt immer in dieselbe Richtung, von einem Pluspol zu einem Minuspol. AC: Die Richtung kehrt sich periodisch um, im 230-V~-50-Hz-Netz 50 Perioden pro Sekunde.",
+   notion: "Gleich- und Wechselstrom",
+   alt: "Sechs nummerierte Quellen: 1, Steckdose 230 V~; 2, Batterie 1,5 V; 3, Solarmodul; 4, Generator mit drehendem Läufer; 5, Akku 12 V mit Polen + und −; 6, USB-Ladegerät 5 V in einer Steckdose." },
+ { title: "Größen, Einheiten und Symbole",
+   sit: "Auf dem Versuchsblatt stehen drei Größen: U, I und R. Bevor Sie die Messwerte mit dem Multimeter ablesen, prüfen Sie deren Einheiten.",
+   q: "Ordnen Sie jeder Größe ihre Einheit und ihr Symbol zu. Eine Karte ist eine Falle.",
+   zones: ["1 · Spannung U", "2 · Stromstärke I", "3 · Widerstand R"],
+   labels: ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Hertz (Hz)"],
+   svg: { mm: "Multimeter", com: "COM", sheet: "Versuchsblatt", u: "Spannung U", i: "Stromstärke I", r: "Widerstand R" },
+   ok: "Spannung U in Volt (V), Stromstärke I in Ampere (A), Widerstand R in Ohm (Ω). Das Hertz (Hz) misst die Frequenz eines Wechselstroms, z. B. 50 Hz im Netz: Es ist die Einheit keiner dieser drei Größen.",
+   ko: "Das Hertz (Hz) ist die Falle: Es misst die Frequenz eines Wechselstroms, nicht Spannung, Stromstärke oder Widerstand. Die Spannung U wird in Volt (V) angegeben, die Stromstärke I in Ampere (A) und der Widerstand R in Ohm (Ω).",
+   key: "U in Volt (V), I in Ampere (A), R in Ohm (Ω): Schreiben Sie die Einheit immer zu jedem Wert, vor und nach einer Rechnung.",
+   notion: "Größen und Einheiten",
+   alt: "Versuchsblatt mit drei Größen: Spannung U, Stromstärke I und Widerstand R, ohne Einheit. Daneben ein Multimeter, dessen Wahlschalter die Stellungen V, A, Ω und Hz bietet, mit zwei Messleitungen." },
+ { title: "Rolle von Spannung und Widerstand",
+   sit: "Eine Spannungsquelle speist einen Widerstand. Ein Kollege am Anfang seiner Ausbildung fragt, was den Strom fließen lässt und was ihn begrenzt.",
+   q: "Wählen Sie alle richtigen Aussagen aus.",
+   items: ["Die Spannung treibt die Elektronen durch den Stromkreis, wie ein elektrischer „Druck“", "Der Widerstand behindert den Stromfluss", "Bei gleicher Spannung ist die Stromstärke umso kleiner, je größer der Widerstand ist", "Ohne Spannung an einem Widerstand fließt kein Strom hindurch", "Der Widerstand erhöht die Stromstärke", "Die Spannung wird in Ampere gemessen", "Die Stromstärke bleibt gleich, egal welchen Widerstand der Stromkreis hat"],
+   svg: { u: "Spannung U", i: "Stromstärke I", r: "Widerstand R", e: "Elektronen", gen: "Quelle" },
+   ok: "Die Spannung treibt die Elektronen, der Widerstand behindert den Stromfluss; bei gleicher Spannung ergibt ein größerer Widerstand eine kleinere Stromstärke, und ohne Spannung fließt kein Strom. Die Spannung wird in Volt angegeben, nicht in Ampere.",
+   ko: "Vier Aussagen sind richtig. Die Spannung treibt die Elektronen; der Widerstand behindert den Stromfluss, also sinkt bei gleicher Spannung I, wenn R steigt; ohne Spannung ist I = 0. Ein Widerstand erhöht nie die Stromstärke, und die Spannung wird in Volt angegeben.",
+   key: "Die Spannung (V) setzt die Elektronen in Bewegung, der Widerstand (Ω) behindert diese Bewegung, die Stromstärke (A) ergibt sich daraus: I = U / R.",
+   notion: "Rolle von U und R",
+   alt: "Geschlossener Stromkreis: links eine Spannungsquelle mit Spannung U; Elektronen fließen in den Leitungen, Pfeil Stromstärke I; rechts ein Widerstand R, an dem sich der Durchgang verengt." },
+ { title: "Voltmeter und Amperemeter anschließen",
+   sit: "Sechs identische Versuchsschaltungen: eine Batterie, ein geschlossener Schalter und eine Lampe. Nur der Anschluss des Messgeräts ist verschieden.",
+   q: "Wählen Sie im Schema alle Schaltungen aus, in denen das Messgerät richtig angeschlossen ist.",
+   items: ["A · Voltmeter", "B · Amperemeter", "C · Voltmeter", "D · Amperemeter", "E · Amperemeter", "F · Voltmeter"],
+   spots: ["Schaltung A: Voltmeter parallel an der Lampe angeschlossen.", "Schaltung B: Amperemeter parallel an der Lampe angeschlossen.", "Schaltung C: Voltmeter in Reihe im Stromkreis angeschlossen.", "Schaltung D: Amperemeter in Reihe im Stromkreis angeschlossen.", "Schaltung E: Amperemeter parallel an der Batterie angeschlossen.", "Schaltung F: Voltmeter parallel an der Batterie angeschlossen."],
+   svg: {},
+   ok: "Drei richtige Schaltungen: A, D und F. Das Voltmeter wird parallel zum gemessenen Bauteil angeschlossen: an der Lampe in A, an der Batterie in F. Das Amperemeter wird in Reihe angeschlossen, damit der Strom hindurchfließt, wie in D.",
+   ko: "Richtig sind A, D und F: Voltmeter parallel, an der Lampe (A) oder der Batterie (F); Amperemeter in Reihe (D). Ein parallel angeschlossenes Amperemeter (B, E) verursacht einen Kurzschluss; ein Voltmeter in Reihe (C) sperrt fast den ganzen Strom.",
+   key: "Voltmeter parallel zum Bauteil; Amperemeter in Reihe im Stromkreis. Schließen Sie ein Amperemeter nie direkt an eine Quelle an.",
+   notion: "Messung von U und I",
+   alt: "Sechs kleine Stromkreise A bis F, jeder mit Batterie, geschlossenem Schalter und Lampe. A: Voltmeter an der Lampe. B: Amperemeter an der Lampe. C: Voltmeter im Stromkreis. D: Amperemeter im Stromkreis. E: Amperemeter an der Batterie. F: Voltmeter an der Batterie." },
+ { title: "Das Ohmsche Gesetz anwenden: U = I × R",
+   sit: "Sie prüfen drei Verbraucher. Von jedem sind zwei Größen bekannt: Sie berechnen die dritte.",
+   q: "Wählen Sie für jeden Fall den richtigen Wert.",
+   groups: [{ label: "1. Widerstand 115 Ω, Strom 2 A: U = ?" }, { label: "2. Lampe 6 Ω an 12 V: I = ?" }, { label: "3. Widerstand an 24 V, Strom 0,5 A: R = ?" }],
+   svg: { tri: "Ohm-Gesetz", hide: "Gesuchte Größe abdecken" },
+   ok: "U = 2 A × 115 Ω = 230 V; I = 12 V ÷ 6 Ω = 2 A; R = 24 V ÷ 0,5 A = 48 Ω. Man stellt immer zuerst die gesuchte Größe frei, bevor man die Werte einsetzt.",
+   ko: "Stellen Sie zuerst die gesuchte Größe frei: U = I × R = 2 × 115 = 230 V; I = U ÷ R = 12 ÷ 6 = 2 A; R = U ÷ I = 24 ÷ 0,5 = 48 Ω. Falsch herum zu teilen oder zu multiplizieren statt zu teilen verfälscht das Ergebnis.",
+   key: "U = I × R, I = U ÷ R, R = U ÷ I, mit U in Volt, I in Ampere und R in Ohm.",
+   notion: "Ohmsches Gesetz: Berechnung",
+   alt: "Dreieck des Ohmschen Gesetzes: U oben, I und R unten. Daneben die drei Formeln: U = I × R, I = U ÷ R und R = U ÷ I, und die Einheitenbeziehung: V = A × Ω." },
+ { title: "Wirkung einer Widerstandsänderung",
+   sit: "Ein Widerstand von 24 Ω liegt an 12 V: Das Amperemeter zeigt 0,5 A. Sie ersetzen ihn durch einen Widerstand von 48 Ω bei gleicher Spannung.",
+   q: "Welche Stromstärke zeigt das Amperemeter jetzt an?",
+   svg: { before: "Vorher", after: "Nachher" },
+   ok: "Bei konstanter Spannung gilt I = U ÷ R: Verdoppelt sich R, von 24 Ω auf 48 Ω, wird die Stromstärke durch 2 geteilt, also 12 V ÷ 48 Ω = 0,25 A.",
+   ko: "Die Spannung bleibt 12 V und der Widerstand verdoppelt sich: Die Stromstärke wird also durch 2 geteilt, nicht multipliziert. Rechnung: I = 12 V ÷ 48 Ω = 0,25 A.",
+   key: "Bei konstanter Spannung ändert sich die Stromstärke gegenläufig zum Widerstand: R\u00a0×\u00a02 ergibt I\u00a0÷\u00a02.",
+   notion: "Wirkung einer Änderung von R",
+   alt: "Zwei Stromkreise an 12 V. Vorher: Widerstand 24 Ω, das Amperemeter zeigt 0,5 A. Nachher: Widerstand 48 Ω, das Amperemeter zeigt einen unbekannten Wert." },
+ { title: "Rechenweg",
+   sit: "Ein Heizgerät mit 46 Ω liegt an 230 V. Sie schreiben die Berechnung der Stromstärke für Ihr Versuchsblatt auf.",
+   q: "Bringen Sie die Schritte des Rechenwegs in die richtige Reihenfolge.",
+   order: ["Gegebene Werte und Einheiten notieren: U = 230 V, R = 46 Ω", "Formel für die gesuchte Größe wählen: I = U ÷ R", "Einsetzen und berechnen: 230 ÷ 46 = 5", "Ergebnis mit Einheit angeben: I = 5 A"],
+   svg: { calc: "Rechnung", heater: "Heizgerät" },
+   ok: "Gegebenes, Formel, Rechnung, dann Ergebnis mit Einheit: Man notiert U = 230 V und R = 46 Ω, stellt I = U ÷ R frei, rechnet 230 ÷ 46 = 5 und schließt: I = 5 A.",
+   ko: "Erwartete Reihenfolge: gegebene Werte notieren (C), Formel wählen (D), einsetzen und berechnen (B), dann das Ergebnis mit Einheit angeben (A). Ohne notierte Werte und Formel bleibt ein Einheiten- oder Formelfehler unbemerkt.",
+   key: "Gegeben → Formel → Rechnung → Ergebnis mit Einheit: Dieser Rechenweg vermeidet Formel- und Einheitenfehler.",
+   notion: "Rechenweg",
+   alt: "Stromkreis: Eine 230-V-Quelle speist ein Heizgerät mit 46 Ω; ein Amperemeter zeigt eine unbekannte Stromstärke. Rechts ein leeres Rechenblatt." }
+ ]}
+};
+
+/* ==========================================================
+   LOGIQUE DE L'ACTIVITÉ F01-ELEC-01 | Comprendre les fondamentaux de l'électricité
+   ========================================================== */
+const LANGS = Object.keys(L);
+const N = 7;
+const NB = "\u00a0";
+/* Bonnes réponses (indépendantes de la langue) */
+const CFG = [
+  /* 1 — source → DC (0) ou AC (1) : prise et alternateur en AC */
+  { type: "assoc", correct: [1, 0, 0, 1, 0, 0], order: [0, 1] },
+  /* 2 — grandeur → unité et symbole ; étiquette 3 (hertz) = piège */
+  { type: "drag", correct: [0, 1, 2] },
+  /* 3 — rôle de U et de R : 0…3 exactes, 4…6 distracteurs */
+  { type: "multi", correct: [0, 1, 2, 3], order: [4, 0, 2, 5, 1, 6, 3] },
+  /* 4 — branchement des appareils de mesure : A (V parallèle lampe), D (A série), F (V parallèle pile) */
+  { type: "hsmulti", correct: [0, 3, 5], letters: ["A", "B", "C", "D", "E", "F"], obs: [null, null, null, null, null, null],
+    spots: [[6, 6, 192, 170], [204, 6, 192, 170], [402, 6, 192, 170], [6, 184, 192, 170], [204, 184, 192, 170], [402, 184, 192, 170]] },
+  /* 5 — loi d'Ohm : U = 2 × 115 = 230 V ; I = 12 / 6 = 2 A ; R = 24 / 0,5 = 48 Ω (distracteurs : opération inversée ou mauvaise opération) */
+  { type: "groups", groups: [{ vals: ["57,5 V", "117 V", "230 V"], correct: 2 }, { vals: ["0,5 A", "2 A", "72 A"], correct: 1 }, { vals: ["48 Ω", "12 Ω", "23,5 Ω"], correct: 0 }] },
+  /* 6 — R double à U constante : 12 / 48 = 0,25 A (choix unique, valeurs non traduites) */
+  { type: "single", correct: 2, vals: ["1 A", "0,5 A", "0,25 A"] },
+  /* 7 — démarche : données, formule, calcul, résultat (I = 230 / 46 = 5 A) */
+  { type: "order", correct: [0, 1, 2, 3], init: [3, 1, 2, 0], letters: ["C", "D", "B", "A"] }
+];
+const S = { lang: "fr", view: "intro", i: 0, resp: [], done: [], ok: [], paused: false, sel: null, page: 0 };
+
+function initResp() {
+  S.resp = CFG.map(c => c.type === "drag" ? c.correct.map(() => null) : c.type === "assoc" ? c.correct.map(() => "") :
+    c.type === "groups" ? c.groups.map(() => null) : (c.type === "multi" || c.type === "hsmulti") ? [] : c.type === "order" ? c.init.slice() : null);
+  S.done = Array(N).fill(false); S.ok = Array(N).fill(false); S.sel = null; S.page = 0;
+}
+initResp();
+
+const U = k => L[S.lang].ui[k];
+const ST = i => L[S.lang].steps[i];
+const fmtT = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nv = s => (S.lang === "en" ? s.replace(/(\d),(\d)/g, "$1.$2") : s);
+const pctTxt = p => (["fr", "es", "de", "pt"].indexOf(S.lang) >= 0 ? p + NB + "%" : p + "%");
+/* Aucun jeton de formule : symboles (U, I, R) et unités (V, A, Ω, Hz) restent écrits tels quels dans les textes */
+const tx = s => esc(s);
+const plain = s => String(s);
+
+function complete(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": return r.every(v => v !== null);
+    case "assoc": return r.every(v => v !== "");
+    case "groups": return r.every(v => v !== null);
+    case "multi": case "hsmulti": return r.length > 0;
+    case "order": return true;
+    default: return r !== null;
+  }
+}
+function check(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": case "order": return r.join() === c.correct.join();
+    case "assoc": return r.every((v, k) => Number(v) === c.correct[k]);
+    case "groups": return r.every((v, k) => v === c.groups[k].correct);
+    case "multi": case "hsmulti": return r.length === c.correct.length && c.correct.every(x => r.indexOf(x) >= 0);
+    default: return r === c.correct;
+  }
+}
+function groupOpts(i, g) {
+  const c = CFG[i], st = ST(i);
+  if (st.groups[g].opts) return st.groups[g].opts;
+  return c.groups[g].vals.map(nv);
+}
+function singleOpts(i) { const c = CFG[i]; return c.vals ? c.vals.map(v => (c.pre || "") + nv(v)) : ST(i).opts; }
+function ansText(i, r, isCorrect) {
+  const c = CFG[i], st = ST(i);
+  switch (c.type) {
+    case "single": return r == null ? null : singleOpts(i)[r];
+    case "valpick": return r == null ? null : (c.pre || "") + nv(c.vals[r]);
+    case "assoc": return r.every(v => v === "") ? null : r.map((v, k) => st.items[k] + " → " + (v === "" ? "—" : st.choices[+v])).join(" · ");
+    case "groups": return r.every(v => v == null) ? null : r.map((v, g) => (v == null ? "—" : groupOpts(i, g)[v])).join(" · ");
+    case "drag": return r.every(v => v == null) ? null : r.map((l, z) => st.zones[z] + " = " + (l == null ? "—" : st.labels[l])).join(" · ");
+    case "order": return r.map((k, p) => (p + 1) + ". " + st.order[k] + " (" + c.letters[k] + ")").join(" → ");
+    case "hsmulti": return r.length ? r.slice().sort((a, b) => a - b).map(k => st.items[k]).join(" ; ") : null;
+    case "multi": {
+      if (isCorrect) return c.correct.map(k => st.items[k]).join(" ; ");
+      if (!r.length) return null;
+      const good = r.filter(x => c.correct.indexOf(x) >= 0).length, bad = r.length - good + (c.correct.length - good);
+      return fmtT(U("multiAns"), { c: good, n: c.correct.length, w: bad });
+    }
+  }
+  return null;
+}
+function corrText(i) {
+  const c = CFG[i];
+  if (c.type === "drag" || c.type === "assoc" || c.type === "order") return ansText(i, c.correct.map(x => c.type === "assoc" ? String(x) : x));
+  if (c.type === "groups") return ansText(i, c.groups.map(g => g.correct));
+  if (c.type === "multi") return ansText(i, c.correct, true);
+  return ansText(i, c.correct);
+}
+
+/* ---------- Icônes ---------- */
+const IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#5EE0A0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#06331F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_KO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#FF9A8C"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4A0E08" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_R = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_U = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_D = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+const IC_PLAY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+
+/* ---------- Dessins SVG ---------- */
+const BG = "#0E2C5A";
+const G = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const T = (x, y, t, a = "middle", cls = "lbl") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const NT = (x, y, t, a = "middle", cls = "lbl val") => T(x, y, nv(t), a, cls);
+function tag(x, y, t, cls = "") { const w = Math.max(70, t.length * 9.2 + 28); return G(x, y, `<rect class="tagr ${cls}" x="${-w / 2}" y="-17" width="${w}" height="34" rx="17"/><text class="tagt" y="6" text-anchor="middle">${esc(t)}</text>`); }
+const vtag = (x, y, t, cls = "") => tag(x, y, nv(t), cls);
+const mkL = (x, y, l) => G(x, y, `<circle r="16" fill="#FFD27A" stroke="#0b2350" stroke-width="2.5"/><text class="lett" y="7" text-anchor="middle">${l}</text>`);
+/* fils et circulation des électrons (animation pausable) */
+const W = d => `<path class="wire" d="${d}"/>`;
+const EF = d => `<path class="flow" d="${d}"/>`;
+const bgr = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BG}"/>`;
+/* pile / générateur continu : o = "v" (fil vertical) ou "h" ; borne + = grande plaque, côté haut (v) ou gauche (h) */
+function bat(x, y, o = "v", k = 1) {
+  const a = 18 * k, b = 9 * k, g = 5 * k;
+  if (o === "v") return `${bgr(x - a - 2, y - g - 3, 2 * a + 4, 2 * g + 6)}<path d="M${x - a} ${y - g}H${x + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - b} ${y + g}H${x + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x + a + 4}" y="${y - g - 2}">+</text><text class="pm" x="${x + b + 6}" y="${y + g + 14}">−</text>`;
+  return `${bgr(x - g - 3, y - a - 2, 2 * g + 6, 2 * a + 4)}<path d="M${x - g} ${y - a}V${y + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x + g} ${y - b}V${y + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x - g - 14}" y="${y - a + 4}">+</text><text class="pm" x="${x + g + 4}" y="${y - b - 2}">−</text>`;
+}
+/* lampe (cercle + croix) */
+const lamp = (x, y, on = true, r = 13) => `${on ? `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFD27A" opacity=".28" class="glow"/>` : ""}<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? "#FFE9A8" : BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x + r * 0.7} ${y - r * 0.7}L${x - r * 0.7} ${y + r * 0.7}" stroke="#0b2350" stroke-width="2.4"/>`;
+/* résistance (rectangle) */
+const res = (x, y, o = "v", L = 40, w = 16) => o === "v" ? `<rect x="${x - w / 2}" y="${y - L / 2}" width="${w}" height="${L}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>` : `<rect x="${x - L / 2}" y="${y - w / 2}" width="${L}" height="${w}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>`;
+/* interrupteur fermé, sur fil horizontal */
+const sw = (x, y) => `${bgr(x - 16, y - 10, 32, 14)}<circle cx="${x - 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><circle cx="${x + 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><path d="M${x - 13} ${y}L${x + 13} ${y - 3}" stroke="#F4F8FF" stroke-width="3" stroke-linecap="round"/>`;
+/* appareil de mesure : V, A ou Ω */
+const meter = (x, y, l, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/><text class="mtr" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${(r * 1.25).toFixed(0)}px">${l}</text>`;
+/* source alternative (cercle + ~) */
+const acSrc = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.55} ${y}q${r * 0.275} ${-r * 0.5} ${r * 0.55} 0t${r * 0.55} 0" fill="none" stroke="#FFD27A" stroke-width="3"/>`;
+const sine = (x, y, w, a, n = 2) => { let d = `M${x} ${y}`; const q = w / (n * 2); for (let k = 0; k < n * 2; k++) d += `q${q / 2} ${(k % 2 ? a : -a) * 1.3} ${q} 0`; return `<path d="${d}" fill="none" stroke="#FFD27A" stroke-width="3"/>`; };
+const panelR = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${BG}" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/>`;
+
+/* montage d'essai de l'étape 4 : pile (gauche), interrupteur (haut), lampe (droite) ; m = position de l'appareil */
+function testRig(x0, y0, m) {
+  const L = x0 + 52, R = x0 + 138, Tp = y0 + 22, B = y0 + 106, mid = (Tp + B) / 2, cx = (L + R) / 2;
+  let s = panelR(x0, y0, 192, 170) + W(`M${L} ${Tp}H${R}V${B}H${L}Z`);
+  if (m === "lampV" || m === "lampA") s += W(`M${R} ${mid - 30}H${R + 34}V${mid + 30}H${R}`);
+  if (m === "batV" || m === "batA") s += W(`M${L} ${mid - 30}H${L - 34}V${mid + 30}H${L}`);
+  s += bat(L, mid, "v") + sw(cx, B) + lamp(R, mid, m !== "serV" && m !== "batA" && m !== "lampA");
+  if (m === "lampV") s += meter(R + 34, mid, "V");
+  if (m === "lampA") s += meter(R + 34, mid, "A");
+  if (m === "batV") s += meter(L - 34, mid, "V");
+  if (m === "batA") s += meter(L - 34, mid, "A");
+  if (m === "serV") s += meter(cx, Tp, "V");
+  if (m === "serA") s += meter(cx, Tp, "A");
+  return s;
+}
+
+const VIS = [
+  /* 1 — six sources : prise, pile, panneau solaire, alternateur, batterie, chargeur USB */
+  s => {
+    const tiles = [
+      /* prise 230 V~ */ (x, y) => `<rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="14" fill="url(#gWhite)" stroke="#8FA3BD" stroke-width="2"/><circle cx="${x}" cy="${y}" r="24" fill="#DCE6F2" stroke="#8FA3BD"/><circle cx="${x - 9}" cy="${y}" r="4.5" fill="#1B2A41"/><circle cx="${x + 9}" cy="${y}" r="4.5" fill="#1B2A41"/>`,
+      /* pile */ (x, y) => `<rect x="${x - 42}" y="${y - 17}" width="78" height="34" rx="6" fill="url(#gSteel)" stroke="#5E7290" stroke-width="2"/><rect x="${x - 42}" y="${y - 17}" width="30" height="34" rx="6" fill="#FA9035"/><rect x="${x + 36}" y="${y - 7}" width="8" height="14" rx="2" fill="#C9D6E6" stroke="#5E7290"/><text class="pm dk" x="${x + 24}" y="${y + 6}" text-anchor="middle">+</text>`,
+      /* panneau solaire */ (x, y) => `<circle cx="${x + 36}" cy="${y - 30}" r="11" fill="#FFD27A"/><path d="M${x - 48} ${y + 26}L${x - 30} ${y - 22}H${x + 30}L${x + 48} ${y + 26}Z" fill="#1E4E8C" stroke="#BFD6EE" stroke-width="2"/><path d="M${x - 39} ${y + 2}H${x + 39}M${x - 10} ${y - 22}L${x - 16} ${y + 26}M${x + 10} ${y - 22}L${x + 16} ${y + 26}" stroke="#BFD6EE" stroke-width="1.5"/><path d="M${x} ${y + 26}V${y + 36}" stroke="#94A7BF" stroke-width="5"/>`,
+      /* alternateur : stator + rotor tournant */ (x, y) => `<circle cx="${x}" cy="${y}" r="34" fill="url(#gSteel)" stroke="#5E7290" stroke-width="2"/><circle cx="${x}" cy="${y}" r="25" fill="#33557F"/><g class="turb" ><rect x="${x - 8}" y="${y - 21}" width="16" height="21" fill="#E5262E"/><rect x="${x - 8}" y="${y}" width="16" height="21" fill="#2F7FD0"/></g><circle cx="${x}" cy="${y}" r="3" fill="#F4F8FF"/>`,
+      /* batterie */ (x, y) => `<rect x="${x - 26}" y="${y - 30}" width="14" height="9" rx="2" fill="#E5262E"/><rect x="${x + 12}" y="${y - 30}" width="14" height="9" rx="2" fill="#94A7BF"/><rect x="${x - 44}" y="${y - 22}" width="88" height="54" rx="7" fill="#2A3B52" stroke="#94A7BF" stroke-width="2"/><text class="pm" x="${x - 19}" y="${y - 2}" text-anchor="middle">+</text><text class="pm" x="${x + 19}" y="${y - 2}" text-anchor="middle">−</text>`,
+      /* chargeur USB */ (x, y) => `<rect x="${x - 46}" y="${y - 22}" width="36" height="44" rx="7" fill="url(#gWhite)" stroke="#8FA3BD" stroke-width="2"/><path d="M${x - 10} ${y}C${x + 8} ${y} ${x + 6} ${y + 22} ${x + 24} ${y + 22}" fill="none" stroke="#DCE6F2" stroke-width="4"/><rect x="${x + 22}" y="${y + 14}" width="24" height="16" rx="2" fill="url(#gSteel)" stroke="#5E7290"/><rect x="${x + 46}" y="${y + 17}" width="8" height="10" fill="#C9D6E6"/>`
+    ];
+    return tiles.map((f, k) => { const col = k % 3, row = Math.floor(k / 3), x0 = 6 + col * 198, y0 = 8 + row * 176;
+      return `${panelR(x0, y0, 192, 166)}${f(x0 + 96, y0 + 76)}${mkL(x0 + 22, y0 + 22, k + 1)}${T(x0 + 96, y0 + 152, s["l" + (k + 1)], "middle", "lbl small2")}`; }).join("");
+  },
+  /* 2 — fiche d'essai U, I, R + multimètre */
+  s => `<rect x="14" y="20" width="270" height="320" rx="14" fill="rgba(240,246,255,.10)" stroke="#BFD6EE" stroke-width="2"/><rect x="99" y="8" width="100" height="24" rx="8" fill="url(#gSteel)" stroke="#5E7290"/>
+    ${T(149, 66, s.sheet)}
+    ${[["u", "U"], ["i", "I"], ["r", "R"]].map((g, k) => `<rect x="34" y="${92 + k * 80}" width="230" height="62" rx="10" class="sbox"/>${T(50, 130 + k * 80, s[g[0]], "start", "lbl small2")}<rect x="196" y="${106 + k * 80}" width="54" height="34" rx="8" fill="none" stroke="#FA9035" stroke-width="2" stroke-dasharray="5 4"/>${T(223, 130 + k * 80, "?", "middle", "lbl")}`).join("")}
+    <rect x="340" y="22" width="220" height="296" rx="26" fill="#F4951E" stroke="#8A4E08" stroke-width="2"/><rect x="356" y="38" width="188" height="264" rx="18" fill="#22344E"/>
+    <rect x="374" y="54" width="152" height="54" rx="8" fill="#B8D4B0" stroke="#5E7290"/><text class="lcd" x="450" y="92" text-anchor="middle">- - - -</text>
+    <circle cx="450" cy="196" r="46" fill="#3B4F6B" stroke="#94A7BF" stroke-width="3"/><path d="M450 196L450 158" stroke="#F4F8FF" stroke-width="7" stroke-linecap="round"/>
+    ${[["V", -90], ["A", 0], ["Ω", 180], ["Hz", 90]].map(p => { const a = p[1] * Math.PI / 180, x = 450 + 66 * Math.cos(a), y = 196 + 66 * Math.sin(a); return `<text class="mtr lt" x="${x.toFixed(1)}" y="${(y + 7).toFixed(1)}" text-anchor="middle">${p[0]}</text>`; }).join("")}
+    <circle cx="410" cy="282" r="9" fill="#11161F" stroke="#E5262E" stroke-width="3"/><circle cx="490" cy="282" r="9" fill="#11161F" stroke="#94A7BF" stroke-width="3"/>
+    <path d="M410 291C410 330 380 336 330 340" fill="none" stroke="#E5262E" stroke-width="5"/><path d="M490 291C490 330 540 336 590 346" fill="none" stroke="#1B2A41" stroke-width="5"/>${T(490, 266, s.com, "middle", "lbl small")}
+    ${T(450, 344, s.mm, "middle", "lbl small2")}`,
+  /* 3 — générateur, électrons en circulation, résistance */
+  s => `${W("M90 70H510V290H90Z")}${EF("M90 205V290H510V70H90V155")}
+    ${bat(90, 180, "v", 1.5)}${T(150, 176, s.gen, "start", "lbl small2")}${T(150, 204, s.u, "start", "lbl")}
+    <path d="M60 230V130" stroke="#FA9035" stroke-width="5"/><path d="M60 118l-9 16h18z" fill="#FA9035"/>
+    ${res(510, 180, "v", 96, 34)}${T(486, 176, s.r, "end", "lbl")}
+    ${T(300, 54, s.i, "middle", "lbl")}<path d="M250 98H350" stroke="#55C2FB" stroke-width="4"/><path d="M362 98l-14 -8v16z" fill="#55C2FB"/>
+    ${[160, 230, 300, 370, 440].map((x, k) => `<circle class="bub" style="animation-delay:${(-k * 0.4).toFixed(1)}s" cx="${x}" cy="290" r="7" fill="#8FE3FF" stroke="#0b2350"/><text class="pm dk sm" x="${x}" y="294" text-anchor="middle">−</text>`).join("")}
+    ${T(300, 326, s.e, "middle", "lbl small2")}`,
+  /* 4 — six montages A…F */
+  () => [["lampV", 6, 6], ["lampA", 204, 6], ["serV", 402, 6], ["serA", 6, 184], ["batA", 204, 184], ["batV", 402, 184]].map(p => testRig(p[1], p[2], p[0])).join(""),
+  /* 5 — triangle de la loi d'Ohm et formules */
+  s => `<path d="M160 34L36 276H284Z" fill="rgba(85,194,251,.14)" stroke="#55C2FB" stroke-width="3" stroke-linejoin="round"/><path d="M92 168H228M160 168V276" stroke="#55C2FB" stroke-width="3"/>
+    <text class="big" x="160" y="140" text-anchor="middle">U</text><text class="big" x="116" y="244" text-anchor="middle">I</text><text class="big" x="204" y="244" text-anchor="middle">R</text>
+    ${T(160, 318, s.tri)}${T(160, 344, s.hide, "middle", "lbl small")}
+    ${["U = I × R", "I = U ÷ R", "R = U ÷ I"].map((f, k) => `<rect x="330" y="${34 + k * 76}" width="240" height="58" rx="12" class="sbox"/><text class="lbl fx" x="450" y="${72 + k * 76}" text-anchor="middle">${f}</text>`).join("")}
+    <rect x="330" y="262" width="240" height="58" rx="12" fill="none" stroke="#FA9035" stroke-width="2" stroke-dasharray="6 5"/><text class="lbl fx" x="450" y="300" text-anchor="middle">V = A × Ω</text>`,
+  /* 6 — avant / après : R de 24 Ω à 48 Ω sous 12 V (schémas centrés) */
+  s => `<g transform="translate(92 0)">` + [[s.before, 8, "24 Ω", "0,5 A", ""], [s.after, 188, "48 Ω", "? A", "q"]].map(c => { const y = c[1], L = 76, R = 300, Tp = y + 46, B = y + 140, mid = (Tp + B) / 2;
+    return `${panelR(8, y, 400, 164)}${T(24, y + 30, c[0], "start", "lbl small2")}${W(`M${L} ${Tp}H${R}V${B}H${L}Z`)}${EF(`M${L} ${mid + 12}V${B}H${R}V${Tp}H${L}V${mid - 12}`)}
+      ${bat(L, mid, "v")}${NT(L - 26, mid + 7, "12 V", "end")}${res(R, mid, "v", 44, 18)}${NT(R + 18, mid + 7, c[2], "start")}
+      ${meter(188, Tp, "A")}${vtag(188, mid + 4, c[3], c[4])}`; }).join("") + `</g>`,
+  /* 7 — source 230 V, appareil de chauffage 46 Ω, ampèremètre ; feuille de calcul */
+  s => `${panelR(8, 8, 300, 344)}${W("M70 80H250V280H70Z")}${EF("M70 200V280H250V80H70V160")}
+    ${acSrc(70, 180)}${NT(102, 187, "230 V", "start")}${res(250, 180, "v", 60, 22)}${NT(236, 176, "46 Ω", "end")}${meter(160, 80, "A", 17)}${vtag(160, 130, "I = ?", "q")}
+    ${T(158, 330, s.heater, "middle", "lbl small2")}<path d="M262 150q8 -8 0 -16t0 -16M276 150q8 -8 0 -16t0 -16" fill="none" stroke="#FA9035" stroke-width="2.6" class="heat"/>
+    <rect x="330" y="20" width="258" height="320" rx="12" fill="rgba(240,246,255,.10)" stroke="#BFD6EE" stroke-width="2"/>${T(459, 56, s.calc)}
+    ${[0, 1, 2, 3].map(k => `<path d="M350 ${108 + k * 62}H568" stroke="rgba(207,221,242,.45)" stroke-width="1.5"/><circle cx="364" cy="${92 + k * 62}" r="11" fill="none" stroke="#FA9035" stroke-width="2"/><text class="pm sm" x="364" y="${97 + k * 62}" text-anchor="middle">${k + 1}</text>`).join("")}`
+];
+
+/* ---------- Éléments de la page ---------- */
+const $ = s => document.querySelector(s);
+let main, nav, prog, live;
+let suppressClick = false, drag = null;
+function announce(msg) { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 60); }
+
+function render(focusSel) {
+  const u = L[S.lang].ui;
+  document.documentElement.lang = S.lang;
+  document.title = u.module + " – " + u.introTitle;
+  $("#mod").textContent = u.module;
+  $("#langLbl").textContent = u.lang;
+  $("#langSel").value = S.lang;
+  renderPause(); renderProg();
+  if (S.view === "intro") renderIntro();
+  else if (S.view === "step") renderStep();
+  else if (S.view === "result") renderResult();
+  else renderReview();
+  renderNav();
+  requestAnimationFrame(() => {
+    fit();
+    if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+  });
+}
+function renderPause() {
+  const b = $("#pauseBtn");
+  document.body.classList.toggle("paused", S.paused);
+  b.innerHTML = (S.paused ? IC_PLAY : IC_PAUSE) + '<span class="btxt">' + esc(S.paused ? U("resume") : U("pause")) + "</span>";
+  b.setAttribute("aria-label", S.paused ? U("resumeAria") : U("pauseAria"));
+}
+function renderProg() {
+  if (S.view === "intro") { prog.hidden = true; prog.innerHTML = ""; return; }
+  prog.hidden = false;
+  const cur = S.view === "step" ? S.i : -1, n = S.view === "step" ? S.i + 1 : N;
+  prog.setAttribute("aria-label", U("progress"));
+  let h = `<p class="ptxt">${esc(fmtT(U("stepOf"), { n: n, t: N }))}</p><ol class="dots">`;
+  for (let k = 0; k < N; k++) {
+    const st = k === cur ? "cur" : (S.done[k] ? "done" : "todo");
+    const t = k === cur ? U("stCur") : (S.done[k] ? U("stDone") : U("stTodo"));
+    h += `<li><span class="dot ${st}" aria-hidden="true">${S.done[k] && k !== cur ? CHK : (k + 1)}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(t)}</span>${k < N - 1 ? `<span class="seg${S.done[k] ? " done" : ""}" aria-hidden="true"></span>` : ""}</li>`;
+  }
+  prog.innerHTML = h + "</ol>";
+}
+function renderIntro() {
+  const hero = `<svg class="hero" viewBox="0 0 980 230" role="img" aria-label="${esc(U("introAlt"))}"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6CB8"/><stop offset="1" stop-color="#123F7C"/></linearGradient></defs>
+    <rect width="980" height="230" rx="14" fill="url(#hb)"/><rect x="30" y="18" width="560" height="194" rx="12" fill="${BG}" opacity=".55"/>
+    ${W("M110 60H470V180H110Z")}${EF("M110 140V180H470V60H110V100")}
+    ${bat(110, 120, "v", 1.3)}${sw(200, 60)}${lamp(280, 60)}${res(470, 120, "v", 50, 20)}${W("M470 92H530V148H470")}${meter(530, 120, "V", 17)}${meter(290, 180, "A", 17)}
+    <rect x="620" y="22" width="330" height="186" rx="12" fill="rgba(240,246,255,.12)" stroke="#BFD6EE" stroke-width="2"/>
+    <text class="big" x="785" y="88" text-anchor="middle">U = I × R</text><text class="lbl val" x="785" y="124" text-anchor="middle">V · A · Ω</text>
+    <path d="M650 176H760" stroke="#55C2FB" stroke-width="3"/><text class="lbl small2" x="705" y="160" text-anchor="middle">DC</text>
+    ${sine(810, 176, 110, 12)}<text class="lbl small2" x="865" y="150" text-anchor="middle">AC</text>
+    <circle cx="40" cy="24" r="3" fill="#FA9035"/><circle cx="950" cy="214" r="3" fill="#7EE8A8"/><circle cx="600" cy="24" r="2.5" fill="#FA9035"/></svg>`;
+  main.innerHTML = `<section class="intro" aria-labelledby="introTitle"><div class="icard card fit">${hero}
+    <h1 id="introTitle" tabindex="-1">${esc(U("introTitle"))}</h1>
+    <p class="lead">${esc(U("introLead"))}</p>
+    <p class="case">${esc(U("introCase"))}</p>
+    <p class="meta">${esc(U("introMeta"))}</p>
+    <button type="button" class="btn pri big" id="startBtn" data-act="start" data-key="start">${esc(U("start"))}${AR_R}</button>
+  </div></section>`;
+}
+function mark(isC, chosen) { return isC ? IC_OK : (chosen ? IC_KO : ""); }
+function stage(inner, ov) { return `<div class="stagewrap"><div class="stage"><svg viewBox="0 0 600 360" aria-hidden="true" focusable="false">${inner}</svg>${ov || ""}</div></div>`; }
+function box(x, y, w, h) { return `left:${(x / 6).toFixed(2)}%;top:${(y / 3.6).toFixed(2)}%;width:${(w / 6).toFixed(2)}%;height:${(h / 3.6).toFixed(2)}%`; }
+
+function renderStep() {
+  const i = S.i, c = CFG[i], st = ST(i), done = S.done[i], r = S.resp[i];
+  let vis = "", inter = "", hint = "", role = "img";
+  const cls = (isC, sel) => done ? (isC ? " is-ok" : (sel ? " is-ko" : "")) : "";
+  const seg = (g, opts, cur, corr, key) => opts.map((o, v) => { const sel = cur === v; return `<button type="button" class="opt sm${cls(v === corr, sel)}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="${key}-${g}-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === corr, sel)}</span>` : ""}</button>`; }).join("");
+  switch (c.type) {
+    case "assoc": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="arows">` + st.items.map((it, k) => { const v = r[k]; return `<div class="arow"><label for="as${k}">${done ? (Number(v) === c.correct[k] ? IC_OK : IC_KO) : ""}${tx(it)}</label><select id="as${k}" data-row="${k}" ${done ? "disabled" : ""}><option value="">${esc(U("choose"))}</option>${c.order.map(o => `<option value="${o}"${String(o) === v ? " selected" : ""}>${esc(st.choices[o])}</option>`).join("")}</select></div>`; }).join("") + `</div>`;
+      break;
+    }
+    case "single": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="opts" role="group" aria-labelledby="qText">` + singleOpts(i).map((o, v) => { const sel = r === v; return `<button type="button" class="opt${cls(v === c.correct, sel)}" data-act="pick" data-v="${v}" data-key="o-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === c.correct, sel)}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "valpick": {
+      role = "group";
+      const ov = c.vals.map((v, k) => { const sel = r === k; return `<button type="button" class="vbtn${cls(k === c.correct, sel)}" style="${box(452, 44 + k * 72, 136, 56)}" data-act="pick" data-v="${k}" data-key="v-${k}" aria-pressed="${sel}" ${done ? "disabled" : ""}>${done ? mark(k === c.correct, sel) : ""}<span>${esc((c.pre || "") + nv(v))}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = c.data ? `<div class="fxcard"><p class="fxl">${esc(U("data"))}</p><p class="fxm">${tx(c.data.m)}</p><p class="fxd">${esc(nv(c.data.d))}</p></div>` : "";
+      break;
+    }
+    case "groups": {
+      const show = g => !c.progressive || done || g === 0 || r[g - 1] != null;
+      let ov = "";
+      inter = c.groups.map((gr, g) => {
+        if (!show(g)) return "";
+        const lab = st.groups[g].label;
+        if (gr.visual) {
+          role = "group";
+          const names = st.groups[g].opts;
+          ov = names.map((nm, v) => { const sel = r[g] === v; const sp = gr.spots[v]; return `<button type="button" class="hs${cls(v === gr.correct, sel)}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="vg-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="ztag">${done ? mark(v === gr.correct, sel) : ""}${esc(nm)}</span></button>`; }).join("");
+          const okv = done && r[g] === gr.correct;
+          return `<div class="grp"><p class="glab">${tx(lab)}</p><p class="gsel">${done ? (okv ? IC_OK : IC_KO) : ""}${r[g] == null ? esc(U("notSel")) : esc(names[r[g]])}</p>${done && !okv ? `<p class="gsel exp">${IC_OK}<span class="sr">${esc(U("expected"))} : </span>${esc(names[gr.correct])}</p>` : ""}</div>`;
+        }
+        return `<div class="grp" role="group" aria-label="${esc(plain(lab))}"><p class="glab">${tx(lab)}</p><div class="segs">${seg(g, groupOpts(i, g), r[g], gr.correct, "g")}</div></div>`;
+      }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      break;
+    }
+    case "drag": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hDrag");
+      inter = `<div class="dzrows">` + st.zones.map((zn, z) => { const l = r[z]; const okz = done && l === c.correct[z]; return `<button type="button" class="dz row${l != null ? " filled" : ""}${done ? (okz ? " is-ok" : " is-ko") : ""}" data-act="dz" data-z="${z}" data-key="dz-${z}" ${done ? "disabled" : ""}><span class="zn">${done ? (okz ? IC_OK : IC_KO) : ""}${esc(zn)}</span><span class="zv">${l != null ? esc(st.labels[l]) : esc(U("zoneEmpty"))}</span></button>`; }).join("") + `</div>`;
+      inter += `<div class="chips" role="group" aria-labelledby="qText">` + st.labels.map((lab, l) => { const z = r.indexOf(l); return `<button type="button" class="chip" data-act="chip" data-l="${l}" data-key="chip-${l}" aria-pressed="${S.sel === l}" ${done ? "disabled" : ""}>${esc(lab)}${z >= 0 ? `<span class="where"> → ${z + 1}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "order": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hOrder");
+      inter = `<ol class="ord">` + r.map((item, p) => { const okp = done && item === c.correct[p]; const t = st.order[item];
+        return `<li class="${done ? (okp ? "is-ok" : "is-ko") : ""}"><span class="pos" aria-hidden="true">${p + 1}</span><span class="let" aria-hidden="true">${c.letters[item]}</span><span class="otx">${esc(t)}<span class="sr"> (${c.letters[item]})</span></span>${done ? `<span class="mk">${okp ? IC_OK : IC_KO}</span>` :
+        `<button type="button" class="mv" data-act="up" data-item="${item}" data-key="up-${item}" ${p === 0 ? "disabled" : ""} aria-label="${esc(U("up"))}, ${esc(t)}">${AR_U}</button><button type="button" class="mv" data-act="down" data-item="${item}" data-key="dn-${item}" ${p === r.length - 1 ? "disabled" : ""} aria-label="${esc(U("down"))}, ${esc(t)}">${AR_D}</button>`}</li>`; }).join("") + `</ol>`;
+      break;
+    }
+    case "hsmulti": {
+      role = "group"; hint = U("hSpots");
+      const ov = c.spots.map((sp, k) => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="hs hm${st2}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="htoggle" data-v="${k}" data-key="h-${k}" aria-pressed="${on}" aria-label="${esc(st.spots[k])}" ${done ? "disabled" : ""}><span class="ztag">${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}${c.letters[k]}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = `<div class="legend"><p class="glab">${esc(U("legend"))}</p><ul class="leg">` + st.items.map((it, k) => { const on = r.indexOf(k) >= 0; const good = c.correct.indexOf(k) >= 0;
+        return `<li class="${on ? "on" : ""}${done && good ? " good" : ""}"><span class="lbox" aria-hidden="true">${on ? CHK : ""}</span><span>${esc(it)}${c.obs[k] ? `<span class="lo"> : ${esc([].concat(c.obs[k]).map(o => st.svg[o]).join(" · "))}</span>` : ""}</span><span class="sr"> : ${esc(on ? U("selected") : U("notSel"))}</span>${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}</li>`; }).join("") + `</ul></div>`;
+      break;
+    }
+    case "multi": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hMulti");
+      inter = `<div class="checks" role="group" aria-labelledby="qText">` + c.order.map(k => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="chk${st2}" role="checkbox" aria-checked="${on}" data-act="toggle" data-v="${k}" data-key="c-${k}" ${done ? "aria-disabled=\"true\"" : ""}><span class="box" aria-hidden="true"></span><span class="otx">${tx(st.items[k])}</span>${done ? `<span class="mk">${good ? IC_OK : (on ? IC_KO : "")}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+  }
+  const fb = done ? `<div class="fb ${S.ok[i] ? "ok" : "ko"}" id="fb"><p class="fb-t">${S.ok[i] ? IC_OK : IC_KO}${esc(S.ok[i] ? U("ok") : U("ko"))}</p><p class="fb-x">${tx(S.ok[i] ? st.ok : st.ko)}</p><p class="fb-k"><span class="tag">${esc(U("remember"))}</span>${tx(st.key)}</p></div>` : "";
+  main.innerHTML = `<section class="step t-${c.type}${done ? " answered" : ""}${role === "group" ? " needvis" : ""}" aria-labelledby="stTitle">
+    <div class="qpanel card fit">
+      <div class="qhead"><span class="badge">${esc(U("step"))} ${i + 1}/${N}</span><h2 id="stTitle" tabindex="-1">${esc(st.title)}</h2></div>
+      <p class="sit"><span class="lab">${esc(U("situation"))}</span>${tx(st.sit)}</p>
+      <p class="q" id="qText">${tx(st.q)}</p>
+      ${hint && !done ? `<p class="hint">${esc(hint)}</p>` : ""}
+      <div class="inter">${inter}</div>
+      ${fb}
+    </div>
+    <div class="visual card fit" role="${role}" aria-label="${esc(st.alt)}">${vis}</div>
+  </section>`;
+}
+
+function notionsToReview() { const out = []; S.ok.forEach((o, k) => { if (!o) { const n = ST(k).notion; if (out.indexOf(n) < 0) out.push(n); } }); return out; }
+function renderResult() {
+  const s = S.ok.filter(Boolean).length, p = Math.round(s / N * 100);
+  const lvl = s >= 6 ? 3 : s >= 4 ? 2 : 1;
+  const C = 2 * Math.PI * 52, d = (C * s / N).toFixed(1);
+  const fails = notionsToReview();
+  main.innerHTML = `<section class="result" aria-labelledby="resTitle">
+    <div class="card rcard rsum fit">
+      <h2 id="resTitle" tabindex="-1">${esc(U("finalTitle"))}</h2>
+      <div class="rs-top">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(fmtT(U("scoreAria"), { s: s, t: N }))}"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>${s ? `<circle cx="60" cy="60" r="52" fill="none" stroke="url(#gRing)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${d} 400" transform="rotate(-90 60 60)"/>` : ""}<text x="60" y="66" text-anchor="middle" class="rnum">${s}/${N}</text></svg>
+        <div class="kpis"><p class="kpi"><span>${esc(U("score"))}</span><strong>${s} / ${N}</strong></p><p class="kpi"><span>${esc(U("rate"))}</span><strong>${pctTxt(p)}</strong></p></div>
+      </div>
+      <p class="lvl lvl${lvl}"><span class="lvlb" aria-hidden="true">${lvl > 1 ? IC_OK : IC_KO}</span>${esc(U("lvl" + lvl + "t"))}</p>
+      <p class="lmsg">${esc(U("lvl" + lvl + "m"))}</p>
+    </div>
+    <div class="card rcard rdet fit">
+      <h3>${esc(U("passed"))} (${s})</h3>
+      <ul class="rsteps n7">${S.ok.map((o, k) => `<li class="${o ? "ok" : "ko"}">${o ? IC_OK : IC_KO}<span>${k + 1}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(o ? U("success") : U("fail"))}</span></li>`).join("")}</ul>
+      <h3>${esc(U("toReview"))}</h3>
+      ${fails.length ? `<ul class="notions">${fails.map(n => `<li><span class="nn" aria-hidden="true">!</span><span>${esc(n)}</span></li>`).join("")}</ul>` : `<p class="none">${esc(U("noneReview"))}</p>`}
+      <div class="rbtns"><button type="button" class="btn pri" data-act="review" data-key="review">${esc(U("review"))}</button><button type="button" class="btn" data-act="restart" data-key="restart">${esc(U("restart"))}</button></div>
+    </div>
+  </section>`;
+}
+function perPage() {
+  if (window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 520px)").matches) return 8;
+  if (window.matchMedia("(min-width: 600px) and (min-height: 520px)").matches) return 4;
+  return 2;
+}
+function pageCount() { return Math.ceil(N / perPage()); }
+function renderReview() {
+  const pp = perPage(), pages = Math.ceil(N / pp);
+  if (S.page > pages - 1) S.page = pages - 1;
+  const ks = []; for (let k = S.page * pp; k < Math.min(N, (S.page + 1) * pp); k++) ks.push(k);
+  main.innerHTML = `<section class="review pp${pp}" aria-labelledby="rvTitle">
+    <h2 id="rvTitle" tabindex="-1">${esc(U("reviewTitle"))}</h2>
+    <div class="rgrid fit">${ks.map(k => { const o = S.ok[k], a = S.done[k] ? ansText(k, S.resp[k]) : null;
+      return `<article class="card rv fit ${o ? "ok" : "ko"}"><p class="rvh"><span class="badge">${esc(U("step"))} ${k + 1}</span><span class="st">${o ? IC_OK : IC_KO}${esc(o ? U("success") : U("fail"))}</span></p><h3>${esc(ST(k).title)}</h3><p><span class="lab2">${esc(U("yours"))}</span> ${esc(a == null ? U("noAnswer") : plain(a))}</p>${o ? "" : `<p><span class="lab2">${esc(U("expected"))}</span> ${esc(plain(corrText(k)))}</p>`}</article>`; }).join("")}</div>
+  </section>`;
+}
+function renderNav() {
+  if (S.view === "intro" || S.view === "result") { nav.hidden = true; nav.innerHTML = ""; return; }
+  nav.hidden = false;
+  if (S.view === "review") {
+    const pages = pageCount();
+    nav.innerHTML = `<button type="button" class="btn" data-act="back" data-key="back">${AR_L}<span class="btxt">${esc(U("back"))}</span></button>
+      <p class="sp">${pages > 1 ? esc(fmtT(U("page"), { n: S.page + 1, t: pages })) : ""}</p>
+      ${pages > 1 ? `<button type="button" class="btn" data-act="pgprev" data-key="pgprev" ${S.page === 0 ? "disabled" : ""} aria-label="${esc(U("prevPage"))}">${AR_L}</button><button type="button" class="btn" data-act="pgnext" data-key="pgnext" ${S.page >= pages - 1 ? "disabled" : ""} aria-label="${esc(U("nextPage"))}">${AR_R}</button>` : ""}
+      <button type="button" class="btn pri" data-act="restart" data-key="restart2">${esc(U("restart"))}</button>`;
+    return;
+  }
+  const i = S.i, done = S.done[i], last = i === N - 1;
+  nav.innerHTML = `<button type="button" class="btn" data-act="prev" data-key="prev" aria-label="${esc(U("prev"))}">${AR_L}<span class="btxt" aria-hidden="true">${esc(U("prev"))}</span></button>
+    <p class="sp" id="navHint">${done ? "" : esc(U("needAnswer"))}</p>
+    ${done ? "" : `<button type="button" class="btn pri" data-act="validate" data-key="validate" ${complete(i) ? "" : "disabled"} aria-describedby="navHint">${esc(U("validate"))}</button>`}
+    <button type="button" class="btn${done ? " pri" : ""}" data-act="next" data-key="next" ${done ? "" : "disabled"}>${esc(last ? U("result") : U("next"))}${AR_R}</button>`;
+}
+
+/* ---------- Ajustement automatique : aucun défilement ---------- */
+function setK(k) { document.documentElement.style.setProperty("--k", k.toFixed(2)); }
+function overflowing() {
+  const els = [main].concat(Array.prototype.slice.call(main.querySelectorAll(".fit")));
+  return els.some(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+}
+function fit() {
+  const root = main.firstElementChild; if (!root) return;
+  root.classList.remove("c1", "c2", "c3");
+  let k = 1; setK(k);
+  while (overflowing() && k > 0.8) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c1"); k = 1; setK(k);
+  while (overflowing() && k > 0.76) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c2"); k = 1; setK(k);
+  while (overflowing() && k > 0.72) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c3"); k = 1; setK(k);
+  while (overflowing() && k > 0.62) { k -= 0.04; setK(k); }
+}
+
+/* ---------- Actions ---------- */
+function validate() {
+  const i = S.i; if (S.done[i] || !complete(i)) return;
+  S.done[i] = true; S.ok[i] = check(i); S.sel = null;
+  render('[data-key="next"]');
+  const st = ST(i);
+  announce((S.ok[i] ? U("ok") : U("ko")) + ". " + plain(S.ok[i] ? st.ok : st.ko) + " " + U("remember") + " : " + plain(st.key));
+}
+function place(l, z) {
+  const arr = S.resp[S.i];
+  for (let k = 0; k < arr.length; k++) if (arr[k] === l) arr[k] = null;
+  arr[z] = l; S.sel = null;
+  render(`[data-key="dz-${z}"]`);
+  announce(fmtT(U("placed"), { l: ST(S.i).labels[l], z: ST(S.i).zones[z] }));
+}
+function act(a, b) {
+  const i = S.i;
+  switch (a) {
+    case "start": S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "prev": if (S.i > 0) { S.i--; render("#stTitle"); } else { S.view = "intro"; render("#startBtn"); } break;
+    case "next": if (!S.done[i]) return; if (i < N - 1) { S.i++; render("#stTitle"); } else { S.view = "result"; render("#resTitle"); } break;
+    case "validate": validate(); break;
+    case "pick": if (S.done[i]) return; S.resp[i] = parseInt(b.dataset.v, 10); render(`[data-key="${b.dataset.key}"]`); break;
+    case "gpick": {
+      if (S.done[i]) return;
+      const g = parseInt(b.dataset.g, 10); S.resp[i][g] = parseInt(b.dataset.v, 10);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "up": case "down": {
+      if (S.done[i]) return;
+      const arr = S.resp[i], item = parseInt(b.dataset.item, 10), p = arr.indexOf(item), q = a === "up" ? p - 1 : p + 1;
+      if (q < 0 || q >= arr.length) return;
+      arr[p] = arr[q]; arr[q] = item;
+      let key = (a === "up" ? "up-" : "dn-") + item;
+      if (a === "up" && q === 0) key = "dn-" + item;
+      if (a === "down" && q === arr.length - 1) key = "up-" + item;
+      render(`[data-key="${key}"]`);
+      announce(fmtT(U("moved"), { l: ST(i).order[item], n: q + 1 }));
+      break;
+    }
+    case "htoggle":
+    case "toggle": {
+      if (S.done[i]) return;
+      const v = parseInt(b.dataset.v, 10), arr = S.resp[i], p = arr.indexOf(v);
+      if (p >= 0) arr.splice(p, 1); else arr.push(v);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "chip": {
+      if (S.done[i]) return;
+      if (suppressClick) { suppressClick = false; return; }
+      const l = parseInt(b.dataset.l, 10); S.sel = S.sel === l ? null : l;
+      if (S.sel != null) { const arr = S.resp[i]; const z = Math.max(0, arr.indexOf(null)); render(`[data-key="dz-${z}"]`); announce(fmtT(U("labelSel"), { l: ST(i).labels[l] })); }
+      else render(`[data-key="chip-${l}"]`);
+      break;
+    }
+    case "dz": {
+      if (S.done[i]) return;
+      const z = parseInt(b.dataset.z, 10);
+      if (S.sel != null) place(S.sel, z);
+      else if (S.resp[i][z] != null) { S.resp[i][z] = null; render(`[data-key="dz-${z}"]`); announce(fmtT(U("removed"), { z: ST(i).zones[z] })); }
+      else announce(U("hDrag"));
+      break;
+    }
+    case "review": S.view = "review"; S.page = 0; render("#rvTitle"); break;
+    case "restart": initResp(); S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "back": S.view = "result"; render("#resTitle"); break;
+    case "pgprev": if (S.page > 0) { S.page--; render(S.page === 0 ? '[data-key="pgnext"]' : '[data-key="pgprev"]'); } break;
+    case "pgnext": if (S.page < pageCount() - 1) { S.page++; render(S.page >= pageCount() - 1 ? '[data-key="pgprev"]' : '[data-key="pgnext"]'); } break;
+    case "pause": S.paused = !S.paused; renderPause(); break;
+  }
+}
+
+/* ---------- Glisser-déposer (souris, stylet, tactile) ---------- */
+function onDown(e) { const c = e.target.closest(".chip"); if (!c || c.disabled || S.done[S.i]) return; drag = { l: parseInt(c.dataset.l, 10), x: e.clientX, y: e.clientY, el: c, moved: false, ghost: null }; }
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+    drag.moved = true; const g = document.createElement("div"); g.className = "ghost"; g.textContent = drag.el.firstChild.textContent;
+    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add("dragging");
+  }
+  if (drag.moved) {
+    e.preventDefault(); drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    document.querySelectorAll(".dz").forEach(z => z.classList.toggle("hover", !!under && z.contains(under)));
+  }
+}
+function onUp(e) {
+  if (!drag) return; const d = drag; drag = null; if (!d.moved) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 400);
+  if (d.ghost) d.ghost.remove(); d.el.classList.remove("dragging");
+  const under = document.elementFromPoint(e.clientX, e.clientY); const z = under ? under.closest(".dz") : null;
+  document.querySelectorAll(".dz").forEach(x => x.classList.remove("hover"));
+  if (z && !z.disabled) place(d.l, parseInt(z.dataset.z, 10));
+}
+function onCancel() { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.classList.remove("dragging"); drag = null; } }
+
+/* ---------- Démarrage ---------- */
+function init() {
+  main = $("#main"); nav = $("#nav"); prog = $("#prog"); live = $("#live");
+  $("#langSel").innerHTML = LANGS.map(l => `<option value="${l}" lang="${l}">${esc(L[l].name)}</option>`).join("");
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  S.paused = rm.matches;
+  if (rm.addEventListener) rm.addEventListener("change", e => { S.paused = e.matches; renderPause(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return; act(b.dataset.act, b); });
+  $("#pauseBtn").addEventListener("click", () => act("pause"));
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "langSel") { S.lang = t.value; render("#langSel"); announce(L[S.lang].name); }
+    else if (t.matches("select[data-row]")) { S.resp[S.i][parseInt(t.dataset.row, 10)] = t.value; render("#" + t.id); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel != null) { const l = S.sel; S.sel = null; render(`[data-key="chip-${l}"]`); } });
+  document.addEventListener("pointerdown", onDown);
+  document.addEventListener("pointermove", onMove, { passive: false });
+  document.addEventListener("pointerup", onUp);
+  document.addEventListener("pointercancel", onCancel);
+  let to = null;
+  window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { if (S.view === "review") render(); else fit(); }, 120); });
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById("app")) init();
+
+})();
+</script>
+</body>
+</html>
