@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>F01-ELEC-03 | Puissance et énergie électrique – Relevez le défi de fin de module</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+:root{--k:1;--fs:calc(var(--k) * clamp(14px, 0.55vw + 0.85vh + 3px, 19px));--cyan:#55C2FB;--orange:#FA9035;--ok:#5EE0A0;--ko:#FF9A8C;--line:rgba(170,210,255,.30);--muted:#CFDDF2}
+body{font-family:Calibri,Arial,sans-serif;color:#F4F8FF;background:#0b2350;font-size:var(--fs);line-height:1.3;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 55% at 50% -8%,rgba(103,164,225,.55),transparent 60%),radial-gradient(ellipse 60% 50% at 88% 110%,rgba(85,194,251,.16),transparent 60%),linear-gradient(180deg,#1d5296 0%,#164382 35%,#0f3268 70%,#0a234c 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* En-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px)}
+.mod{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tbtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.45em;padding:0 .9em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:.9em}
+.tbtn:hover{background:rgba(255,255,255,.15)}
+.langbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:0 0 0 12px;min-height:44px}
+.langbox label{font-weight:700;font-size:.9em}
+select{font:inherit;color:#fff;background:#12396f;border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 6px;max-width:100%}
+
+/* Progression */
+.prog{display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:0 clamp(10px,2vw,28px) clamp(6px,1.1vh,12px)}
+.prog[hidden],.nav[hidden]{display:none}
+.ptxt{margin:0;font-weight:700;white-space:nowrap;font-size:.95em}
+.dots{display:flex;list-style:none;margin:0;padding:0;flex:1;align-items:center;min-width:0}
+.dots li{flex:1;display:flex;align-items:center;min-width:0}
+.dots li:last-child{flex:0 0 auto}
+.dot{width:clamp(20px,2.3vw,28px);height:clamp(20px,2.3vw,28px);border-radius:50%;display:grid;place-items:center;font-size:.72em;font-weight:700;border:2px solid rgba(207,221,242,.45);color:rgba(235,243,255,.75);background:rgba(255,255,255,.05);flex:none;transition:transform .25s}
+.dot svg{width:70%;height:70%}
+.dot.done{background:var(--cyan);border-color:var(--cyan);color:#0b2350}
+.dot.cur{border-color:var(--orange);color:#fff;background:rgba(250,144,53,.28);transform:scale(1.2);box-shadow:0 0 0 4px rgba(250,144,53,.22)}
+.seg{flex:1;height:3px;margin:0 4px;border-radius:2px;background:rgba(207,221,242,.22)}
+.seg.done{background:var(--cyan)}
+
+/* Zone principale */
+main{min-height:0;overflow:hidden;padding:0 clamp(10px,2vw,28px);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+main>*{min-height:0;min-width:0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(0,12,45,.35),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fit{overflow:hidden}
+.btn{min-height:44px;min-width:44px;padding:.45em 1.1em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.09);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.1}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.17)}
+.btn.pri{background:linear-gradient(180deg,#FFB06A,#FA9035);color:#0b1f3f;border-color:#FFC896;box-shadow:0 6px 18px rgba(250,144,53,.35)}
+.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#FFC08A,#FF9C45)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.big{font-size:1.2em;padding:.6em 2.1em}
+h1,h2,h3{margin:0;line-height:1.15}
+
+/* Introduction */
+.intro{display:grid;place-items:center;min-height:0;padding-bottom:clamp(6px,1.4vh,16px)}
+.icard{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,1.5vh,16px);padding:clamp(12px,2.2vw,30px)}
+.icard img{width:100%;height:auto;max-height:30vh;object-fit:cover;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .icard img{max-height:16vh}
+.intro.c2 .icard img{display:none}
+h1{font-size:2.15em}
+.lead{margin:0;font-size:1.15em;font-weight:700}
+.case{margin:0;color:var(--muted);max-width:52em}
+.meta{margin:0;font-size:.85em;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;color:#E6F0FF}
+
+/* Étape */
+.step{display:grid;gap:clamp(8px,1.4vw,18px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:2px}
+.visual{order:-1;display:flex;flex-direction:column;padding:clamp(6px,1vw,14px);min-height:0;min-width:0}
+.qpanel{display:flex;flex-direction:column;gap:.5em;padding:clamp(10px,1.4vw,22px);min-height:0;min-width:0}
+.stagewrap{flex:1;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
+.stage{position:relative;width:min(100cqw,calc(100cqh * 5 / 3));height:min(100cqh,calc(100cqw * 3 / 5))}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.badge{background:var(--orange);color:#0b1f3f;font-weight:700;border-radius:999px;padding:.12em .7em;font-size:.8em;white-space:nowrap}
+h2{font-size:1.3em}
+.sit{margin:0;color:var(--muted)}
+.sit .lab{display:inline-block;font-weight:700;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.06em;margin-inline-end:.5em;border:1px solid var(--line);border-radius:6px;padding:0 .4em;vertical-align:1px}
+.q{margin:0;font-weight:700;font-size:1.08em;color:#fff}
+.hint{margin:0;font-size:.86em;color:var(--muted)}
+.inter{display:flex;flex-direction:column;gap:.42em}
+.qpanel>*{flex-shrink:0}
+.qpanel{container-type:inline-size}
+@container (min-width:440px){.inter .arow{flex-direction:row;align-items:center;gap:.6em}.inter .arow label{flex:0 0 36%}.inter .arow select{flex:1;min-width:0}}
+.step.c1 .hint{display:none}
+.step.c3.answered .sit{display:none}
+.opts{display:flex;flex-direction:column;gap:.42em}
+.opt{display:flex;align-items:center;gap:.7em;text-align:start;width:100%;min-height:44px;padding:.42em .8em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.2}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13)}
+.opt .rad{flex:none;width:1.15em;height:1.15em;border-radius:50%;border:2px solid #D7E8F8;display:grid;place-items:center}
+.opt[aria-pressed="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.opt[aria-pressed="true"] .rad::after{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--cyan)}
+.opt .otx{flex:1}
+.opt .mk{flex:none;display:flex}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.15em;font-weight:700;min-height:54px}
+.tf .opt .otx{flex:0 1 auto}
+.is-ok{border-color:var(--ok)!important;border-width:2px!important;background:rgba(94,224,160,.15)!important}
+.is-ko{border-color:var(--ko)!important;border-width:2px!important;background:rgba(255,154,140,.14)!important}
+
+/* Association */
+.arow{display:flex;flex-direction:column;gap:.2em}
+.arow label{font-weight:700;display:flex;align-items:center;gap:.4em}
+.arow select{width:100%;min-height:44px;font-size:.92em}
+.sheet{height:100%;display:flex;flex-direction:column;gap:.6em;justify-content:center;padding:.4em .6em}
+.sh-t{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.85em;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:.35em}
+.srow{display:grid;grid-template-columns:auto minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:.7em;padding:.5em .6em;border:1px dashed rgba(207,221,242,.4);border-radius:12px;background:rgba(6,24,56,.35)}
+.srow.filled{border-style:solid;border-color:rgba(85,194,251,.65)}
+.sic svg{width:clamp(28px,3.4vw,46px);height:auto;display:block}
+.sn{font-weight:700}
+.sv{color:var(--muted);font-size:.9em}
+.srow.filled .sv{color:#fff}
+
+/* Saisie numérique */
+.numl{font-weight:700}
+.numrow{display:flex;align-items:center;gap:.6em}
+.numrow input{font:inherit;font-size:1.25em;width:7em;min-height:48px;border-radius:10px;border:2px solid var(--line);background:rgba(4,20,48,.6);color:#fff;padding:0 .5em}
+.numrow input::placeholder{color:#9FB4D3}
+.unit{font-weight:700;font-size:1.1em}
+
+/* Classement */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.32em}
+.ord li{display:flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:.12em .25em .12em .6em;min-height:44px}
+.pos{font-weight:700;color:var(--muted);width:1.2em;flex:none}
+.let{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#0b1f3f;font-weight:700;display:grid;place-items:center;font-size:.85em}
+.ord .otx{flex:1;line-height:1.15}
+.mv{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.09);display:grid;place-items:center}
+.mv:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.mv:disabled{opacity:.3}
+.ord .mk{display:flex;padding:0 .4em}
+
+/* Étiquettes et zones */
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{min-height:44px;padding:.3em .95em;border-radius:999px;border:2px dashed rgba(207,221,242,.65);background:rgba(10,35,76,.65);font-weight:700;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip:hover:not(:disabled){background:rgba(30,70,130,.8)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:var(--orange);background:rgba(250,144,53,.25)}
+.chip .where{font-weight:400;color:var(--muted);font-size:.85em}
+.chip.dragging{opacity:.4}
+.chip:disabled{cursor:default;opacity:.75}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:.3em .9em;border-radius:999px;border:2px solid var(--orange);background:#16437f;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.zbtn,.hs,.dz{position:absolute;border-radius:14px;display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:44px}
+.zbtn{border:2px dashed rgba(207,221,242,.5);background:transparent;justify-content:flex-start;padding-top:.4em}
+.zbtn:hover:not(:disabled),.hs:hover:not(:disabled){background:rgba(85,194,251,.1)}
+.zbtn[aria-pressed="true"],.hs[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.13)}
+.hs{border:2px dashed rgba(207,221,242,.6);background:transparent;justify-content:flex-end;padding:.15em}
+.ztag{background:rgba(8,26,56,.9);border:1px solid var(--line);border-radius:999px;padding:.15em .75em;font-weight:700;font-size:.92em;display:inline-flex;gap:.35em;align-items:center;line-height:1.15;text-align:center}
+.hs .ztag{font-size:.86em;padding:.12em .55em}
+.selm{font-weight:400;color:var(--cyan)}
+.zbtn:disabled,.hs:disabled,.dz:disabled{cursor:default}
+.dz{border:2px dashed rgba(250,144,53,.8);background:rgba(8,26,56,.78);justify-content:center;text-align:center;padding:.15em .3em;font-size:.92em;line-height:1.1}
+.dz .zn{font-size:.78em;color:var(--muted);font-weight:700;text-transform:uppercase;display:inline-flex;gap:.3em;align-items:center}
+.dz .zv{font-weight:700}
+.dz.filled{border-style:solid;border-color:var(--cyan)}
+.dz.hover{background:rgba(250,144,53,.3)}
+
+/* Retour pédagogique */
+.fb{border-radius:14px;padding:.55em .85em;border:1px solid;display:flex;flex-direction:column;gap:.28em}
+.fb.ok{border-color:rgba(94,224,160,.65);background:rgba(16,80,58,.5)}
+.fb.ko{border-color:rgba(255,154,140,.65);background:rgba(96,30,42,.5)}
+.fb-t{margin:0;font-weight:700;display:flex;align-items:center;gap:.4em;font-size:1.05em}
+.fb-x,.fb-k{margin:0;font-size:.95em}
+.fb-k .tag{display:inline-block;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(85,194,251,.22);border:1px solid rgba(85,194,251,.55);border-radius:6px;padding:0 .4em;margin-inline-end:.45em;vertical-align:1px}
+
+/* Résultat */
+.result{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(8px,1.4vw,18px);padding-bottom:2px}
+.rcard{padding:clamp(12px,1.6vw,24px);display:flex;flex-direction:column;gap:.6em;min-height:0}
+.rs-top{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap}
+.ring{width:clamp(90px,20vh,170px);height:auto;flex:none}
+.rnum{fill:#fff;font:700 28px Calibri,Arial,sans-serif}
+.kpis{display:flex;flex-direction:column;gap:.5em}
+.kpi{margin:0;display:flex;flex-direction:column}
+.kpi span{color:var(--muted);font-size:.85em}
+.kpi strong{font-size:1.6em;line-height:1.1}
+.lvl{margin:0;font-weight:700;font-size:1.25em;display:flex;align-items:center;gap:.45em}
+.lvl3{color:#A8F5CF}.lvl2{color:#FFD9A8}.lvl1{color:#FFC2B8}
+.lmsg{margin:0;color:var(--muted)}
+h3{font-size:.95em;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
+.rsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em}
+.rsteps li{display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.3em .1em;border-radius:10px;border:1px solid var(--line);font-size:.85em;font-weight:700}
+.rsteps li.ok{border-color:rgba(94,224,160,.55)}
+.rsteps li.ko{border-color:rgba(255,154,140,.55)}
+.notions{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em}
+.notions li{display:flex;gap:.55em;align-items:center}
+.nn{flex:none;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--ko);display:grid;place-items:center;font-size:.8em;font-weight:700}
+.none{margin:0;color:var(--muted)}
+.rbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6em;padding-top:.3em}
+
+/* Revoir mes réponses */
+.review{display:flex;flex-direction:column;gap:.55em;padding-bottom:2px}
+.rgrid{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.pp9 .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp6 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp3 .rgrid{grid-template-columns:minmax(0,1fr)}
+.rv{padding:.5em .75em;display:flex;flex-direction:column;gap:.22em;min-height:0;overflow:hidden;font-size:.86em}
+.rv p{margin:0}
+.rv.ok{border-color:rgba(94,224,160,.5)}
+.rv.ko{border-color:rgba(255,154,140,.5)}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.rv .st{display:inline-flex;align-items:center;gap:.3em;font-weight:700}
+.rv h3{font-size:1em;text-transform:none;letter-spacing:0;color:#fff}
+.lab2{font-weight:700;color:var(--cyan)}
+
+/* Navigation */
+.nav{display:flex;align-items:center;gap:10px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px);padding-bottom:max(clamp(6px,1.2vh,14px),env(safe-area-inset-bottom))}
+.nav .sp{flex:1;margin:0;font-size:.82em;color:var(--muted);text-align:center}
+
+/* SVG */
+.zonebg{fill:rgba(255,255,255,.035);stroke:rgba(207,221,242,.25);stroke-dasharray:5 6}
+.pipe{fill:none;stroke:#4A3020;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.pipe-in{fill:none;stroke:#C0835A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#8FE3FF;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 13;animation:flow 3.4s linear infinite;filter:url(#glow)}
+.flow.fast{animation-duration:2.4s}
+.flow.slow{stroke:#7EE8D2;stroke-width:7;stroke-dasharray:12 8;animation-duration:9s}
+.flow.weak{stroke-dasharray:3 17;animation-duration:6s}
+.flow.big{stroke-width:5}
+.flow.still{animation:pulse 5s ease-in-out infinite;stroke-dasharray:none;opacity:.55;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes pulse{50%{opacity:.95}}
+.spin{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 2.4s linear infinite;opacity:0}
+.drop.d2{animation-delay:-.8s}.drop.d3{animation-delay:-1.6s}
+@keyframes drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.lbl{fill:#EEF5FF;font:700 19px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px;stroke-linejoin:round}
+.tagt{fill:#fff;font:700 18px Calibri,Arial,sans-serif}
+.lett{fill:#0b1f3f;font:700 21px Calibri,Arial,sans-serif}
+
+@media (min-aspect-ratio:1/1) and (min-width:561px){.step.c2.answered .sit{display:none}}
+/* Écrans portrait / étroits : visuel au-dessus de la question */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+  .step{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,34%) minmax(0,1fr)}
+  .step.c1{grid-template-rows:minmax(0,25%) minmax(0,1fr)}
+  .step.c2.answered,.step.c3.answered{grid-template-rows:minmax(0,1fr)}
+  .step.c2.answered .visual,.step.c3.answered .visual{display:none}
+  .result{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .ring{width:clamp(80px,14vh,130px)}
+  .rsteps{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .mod{display:none}
+  .top{justify-content:flex-end}
+  .nav .btxt,.tbtn .btxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .sp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav{justify-content:space-between}
+  .ptxt{font-size:.85em}
+  .rsteps li{font-size:.75em}
+  .rsteps li .ic{width:1em;height:1em}
+  h1{font-size:1.7em}
+}
+@media (max-height:500px){
+  .top{padding-top:4px;padding-bottom:4px}
+  .prog{padding-bottom:4px}
+  .nav{padding-top:4px;padding-bottom:4px}
+  .icard img{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== Compléments moteur v2 ===== */
+.hero{width:100%;height:auto;max-height:30vh;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .hero{max-height:16vh}
+.intro.c2 .hero{display:none}
+.fx{white-space:nowrap;font-family:Calibri,Arial,sans-serif;font-weight:700;color:#FFE3B8}
+.fx sub{font-size:.72em;line-height:0}
+.opt.sm{min-height:44px;padding:.35em .7em;width:auto;flex:1 1 auto}
+.segs{display:flex;flex-wrap:wrap;gap:.4em}
+.grp{display:flex;flex-direction:column;gap:.3em;padding:.45em .6em;border:1px solid var(--line);border-radius:12px;background:rgba(6,24,56,.3)}
+.glab{margin:0;font-weight:700}
+.gsel{margin:0;color:var(--cyan);font-weight:700}
+.fxcard{border:1px solid rgba(85,194,251,.5);border-radius:14px;background:rgba(6,24,56,.45);padding:.6em .9em;display:flex;flex-direction:column;gap:.25em}
+.fxl{margin:0;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.fxm{margin:0;font-size:1.35em}
+.fxd{margin:0;color:#fff;font-weight:700}
+.checks{display:grid;grid-template-columns:1fr;gap:.35em}
+@container (min-width:520px){.checks{grid-template-columns:1fr 1fr}}
+.chk{display:flex;align-items:center;gap:.6em;text-align:start;min-height:44px;padding:.35em .65em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.15;font-size:.95em}
+.chk:hover:not([aria-disabled="true"]){background:rgba(255,255,255,.13)}
+.chk .box{flex:none;width:1.15em;height:1.15em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center}
+.chk[aria-checked="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.chk[aria-checked="true"] .box{background:var(--cyan);border-color:var(--cyan)}
+.chk[aria-checked="true"] .box::after{content:"";width:.32em;height:.6em;border:solid #0b2350;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk .otx{flex:1}.chk .mk{flex:none;display:flex}
+.chk[aria-disabled="true"]{cursor:default}
+.is-miss{border:2px dashed var(--ok)!important}
+.vbtn{position:absolute;display:flex;align-items:center;justify-content:center;gap:.35em;min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(207,221,242,.6);background:rgba(8,26,56,.85);font-weight:700;font-size:1em;padding:0 .4em}
+.vbtn:hover:not(:disabled){background:rgba(30,70,130,.9)}
+.vbtn[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.25)}
+.vbtn:disabled{cursor:default}
+.hs.gauge{justify-content:flex-start;padding-top:.2em}
+.dz .zn{text-transform:none;font-size:.82em;line-height:1.1}
+/* SVG moteur v2 */
+.lbl.sym{font-size:22px}
+.lbl.small{font-size:15px;fill:#CFDDF2}
+.sbs{font-size:70%}
+.fxbox{fill:rgba(6,24,56,.75);stroke:#55C2FB;stroke-width:1.5}
+.fxs{fill:#FFE3B8;font:700 21px Calibri,Arial,sans-serif}
+.sbox{fill:rgba(6,24,56,.6);stroke:rgba(170,210,255,.45);stroke-width:1.5}
+.sbox.empty{stroke-dasharray:6 5;stroke:#FA9035}
+.big1{fill:#fff;font:700 24px Calibri,Arial,sans-serif}
+.gnum{fill:#0B2350;font:700 15px Calibri,Arial,sans-serif}
+.gunit{fill:#36506F;font:700 14px Calibri,Arial,sans-serif}
+.lcd{fill:#8FE3FF;font:700 20px Calibri,Arial,sans-serif}
+.tagr{fill:rgba(8,26,56,.9);stroke:#55C2FB;stroke-width:1.5}
+.tagr.big{stroke:#FA9035;stroke-width:2.5}
+.tagr.q{stroke:#FA9035;stroke-dasharray:5 4}
+.flow.up{animation-duration:4.5s}
+.flow.slow2{animation-duration:6s}
+.bub{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-6px)}}
+.fill{transition:y .5s ease,height .5s ease}
+.rsteps.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp4 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp2 .rgrid{grid-template-columns:minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ===== Compléments moteur v3 ===== */
+.sy{white-space:nowrap}
+.sy sub{font-size:.72em;line-height:0}
+.dz .zv{font-size:1.15em}
+/* ===== Compléments moteur v4 ===== */
+.lbl.small2{font-size:17px;fill:#EEF5FF}
+.lbl.val{fill:#FFE3B8}
+.pline{fill:none;stroke:#FFD27A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.curve{fill:none;stroke:#55C2FB;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.curve.dash{stroke-dasharray:6 7;opacity:.8}
+.colr{fill:url(#gSteel);stroke:#5E7290;stroke-width:1.5}
+.hl{fill:none;stroke-width:24;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.hlA{stroke:#55C2FB}
+.hlB{stroke:#FFA24D;animation:hlp 2.4s ease-in-out infinite}
+@keyframes hlp{50%{opacity:.45}}
+.heat{animation:heat 2.6s ease-in-out infinite}
+@keyframes heat{50%{transform:translateY(-4px);opacity:.55}}
+.turb,.turb.d2,.turb.d3{animation:spin 2.8s linear infinite;transform-box:fill-box;transform-origin:center}
+.turb.d2{animation-duration:2.1s}.turb.d3{animation-duration:3.4s}
+/* Dernier palier d'ajustement : le visuel décoratif s'efface si l'interaction n'en dépend pas (évite un texte trop petit) */
+.step.c3:not(.needvis){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.step.c3:not(.needvis) .visual{display:none}
+/* Panneau large (paysage, grand écran) : lignes compactes */
+.arows{display:flex;flex-direction:column;gap:.42em}
+.step.c2 .inter .arow{flex-direction:row;align-items:center;gap:.6em}.step.c2 .inter .arow label{flex:0 0 38%}.step.c2 .inter .arow select{flex:1;min-width:0}
+@container (min-width:700px){
+ .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .grp{flex-direction:row;align-items:center;gap:.8em}.grp .glab{flex:0 0 34%}.grp .segs{flex:1}
+ .checks{grid-template-columns:1fr 1fr 1fr}
+ .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Paysage de faible hauteur (téléphone couché) : progression et outils sur une seule ligne */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #app{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  .prog{grid-column:1;grid-row:1;padding-top:4px;padding-bottom:4px}
+  .top{grid-column:2;grid-row:1}
+  .top .mod{display:none}
+  main,.nav{grid-column:1/-1}
+}
+/* Paliers compacts : mise en grille dès que le panneau le permet */
+@container (min-width:560px){
+ .step.c2 .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .step.c2 .grp{flex-direction:row;align-items:center;gap:.8em}.step.c2 .grp .glab{flex:0 0 34%}.step.c2 .grp .segs{flex:1}
+ .step.c2 .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+.step.c3 .checks{grid-template-columns:1fr 1fr}
+.step.c3.answered .q{display:none}
+.step.c3 .grp{padding:.2em .5em}.step.c3 .inter,.step.c3 .arows,.step.c3 .checks,.step.c3 .opts{gap:.28em}.step.c3 .qpanel{gap:.35em}
+@container (min-width:560px){.step.c2 .checks,.step.c3 .checks{grid-template-columns:1fr 1fr 1fr}}
+.dz .zn{font-size:1em;color:#fff}.dz .zv{font-size:1.05em;color:var(--cyan)}.dz.filled .zv{color:#fff}
+/* ===== Compléments moteur v7 ===== */
+.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-aspect-ratio:1/1),(max-width:560px){.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Zones de dépôt dans le panneau (lignes) */
+.dzrows{display:flex;flex-direction:column;gap:.38em}
+.dz.row{position:static;flex-direction:row;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:44px;padding:.3em .7em;text-align:start;border-radius:12px;font-size:1em}
+.dz.row .zn{flex:0 1 48%;font-size:.92em;color:#fff;text-transform:none}
+.dz.row .zv{flex:1 1 52%;text-align:end;font-size:.95em;color:var(--cyan)}
+.dz.row.filled .zv{color:#fff}
+@container (max-width:380px){.dz.row{flex-direction:column;align-items:flex-start;gap:.1em}.dz.row .zv{text-align:start}}
+/* Repères cliquables sur schéma (sélection multiple) */
+.hs.hm{justify-content:flex-start;align-items:flex-start;padding:.2em;border-color:rgba(207,221,242,.45)}
+.hs.hm .ztag{font-size:1em;min-width:1.9em;justify-content:center;background:rgba(8,26,56,.92)}
+.hs.hm[aria-pressed="true"]{border:3px solid var(--orange);background:rgba(250,144,53,.16)}
+.hs.hm[aria-pressed="true"] .ztag{background:var(--orange);color:#0b1f3f;border-color:#FFC896}
+.hs.hm.is-miss{background:rgba(94,224,160,.08)!important}
+.legend{display:flex;flex-direction:column;gap:.25em}
+.leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2em .8em;font-size:.92em}
+.leg li{display:flex;align-items:center;gap:.4em;color:var(--muted)}
+.leg li.on{color:#fff;font-weight:700}
+.lbox{flex:none;width:1.05em;height:1.05em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center;color:#0b2350}
+.leg li.on .lbox{background:var(--orange);border-color:var(--orange)}
+.lbox svg{width:90%;height:90%}
+/* Classement : lettres de repères */
+.ord .let{background:#FFD27A}
+/* SVG moteur v7 */
+.obsr{fill:rgba(8,26,56,.92);stroke:#55C2FB;stroke-width:1.5}
+.obsr.w{stroke:#FA9035;stroke-width:2.2}
+.obst{fill:#fff;font:700 15px Calibri,Arial,sans-serif}
+.lbl.hd{fill:#8FE3FF}
+.bub.mb{animation-duration:1.8s}
+/* Paliers compacts moteur v7 : zones de dépôt et classement en grille quand le panneau est large */
+@container (min-width:560px){
+ .step.c2 .dzrows,.step.c3 .dzrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+ .step.c2 .dz.row,.step.c3 .dz.row{flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+ .step.c2 .dz.row .zv,.step.c3 .dz.row .zv{text-align:start}
+ .step.c3 .ord{display:grid;grid-template-columns:1fr 1fr;gap:.3em .6em}
+}
+.dz.row .zn,.dz.row .zv{min-width:0;overflow-wrap:anywhere}
+/* Téléphone couché : après validation, le schéma s'efface au dernier palier pour laisser la place au retour */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .step.c3.answered{grid-template-columns:minmax(0,1fr)}
+ .step.c3.answered .visual{display:none}
+}
+.gsel{display:flex;align-items:center;gap:.35em}
+.gsel.exp{color:var(--ok)}
+.leg li .ic{width:1em;height:1em}
+.leg li.good{color:#fff}
+/* Observations de l'inspection reprises dans la légende quand le schéma est petit (portrait, téléphone couché) */
+.leg .lo{display:none;font-weight:400;color:#FFE3B8}
+@media (max-aspect-ratio:1/1),(max-height:500px){.leg .lo{display:inline}.leg{font-size:.86em}}
+
+/* ===== Compléments F01-ELEC-03 ===== */
+.wire{fill:none;stroke:#DCE6F2;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pm{fill:#F4F8FF;font:700 18px Calibri,Arial,sans-serif}
+.pm.dk{fill:#0b1f3f}.pm.sm{font-size:15px}
+.mtr{fill:#F4F8FF;font:700 19px Calibri,Arial,sans-serif}
+.mtr.lt{font-size:22px}
+.lcd{fill:#1B2A41;font:700 28px Calibri,Arial,sans-serif;letter-spacing:2px}
+.big{fill:#FFFFFF;font:700 44px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px}
+.lbl.fx{font-size:25px}
+
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="700" height="460"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E6"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F9"/><stop offset="1" stop-color="#94A7BF"/></linearGradient>
+  <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#55C2FB"/></linearGradient>
+ </defs>
+</svg>
+<div id="app">
+ <header class="top">
+  <p class="mod" id="mod"></p>
+  <div class="tools">
+   <button type="button" class="tbtn" id="pauseBtn"></button>
+   <div class="langbox"><label for="langSel" id="langLbl">Langue</label><select id="langSel"></select></div>
+  </div>
+ </header>
+ <div class="prog" id="prog" role="group" hidden></div>
+ <main id="main"></main>
+ <footer class="nav" id="nav" hidden></footer>
+</div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script>
+(function(){
+"use strict";
+/* TRADUCTIONS F01-ELEC-03 — un objet par langue (fr = langue source).
+   Aucun jeton de formule ; lettres de repères (A…F), nombres, symboles (P, U, I, E, t) et unités (W, kW, Wh, kWh, V, A, h, min, €) inchangés. */
+const L = {
+fr: { name: "Français", ui: {
+  lang: "Langue", module: "F01-ELEC-03 | Puissance et énergie électrique", start: "Commencer", prev: "Précédent", next: "Suivant",
+  validate: "Valider", result: "Voir mon résultat", pause: "Pause", resume: "Reprendre",
+  pauseAria: "Pause : mettre en pause les animations", resumeAria: "Reprendre les animations",
+  stepOf: "Étape {n} sur {t}", progress: "Progression du défi", stDone: "terminée", stCur: "en cours", stTodo: "à venir",
+  introTitle: "Relevez le défi de fin de module",
+  introLead: "Vous avez découvert les notions essentielles de ce module. À vous maintenant de les mettre en pratique !",
+  introCase: "Vous préparez des fiches sur des appareils électriques : distinguer puissance et énergie, calculer une puissance avec P = U × I, calculer une énergie en kWh en convertissant les unités, estimer le coût d'une consommation et contrôler des calculs. Votre mission : justifier chaque valeur avant de la valider.",
+  introMeta: "5 étapes · 1 décision par étape · P = U × I et E = P × t au cœur de chaque calcul",
+  introAlt: "Illustration : une prise 230 V alimente une lampe et un radiateur, et un compteur affiche une consommation en kWh. À côté, les formules P = U × I, avec W = V × A, et E = P × t, avec kWh = kW × h.",
+  situation: "Situation", ok: "Bonne réponse", ko: "Réponse incorrecte", remember: "À retenir",
+  needAnswer: "Répondez, puis validez pour continuer.", selected: "Sélectionné", notSel: "Non sélectionné",
+  hDrag: "Glissez une carte sur une zone, ou sélectionnez-la puis choisissez la zone.", hMulti: "Plusieurs réponses possibles.",
+  hOrder: "Utilisez les boutons Monter et Descendre pour classer les étapes.", hSpots: "Plusieurs repères possibles : sélectionnez-les sur le schéma.",
+  up: "Monter", down: "Descendre", moved: "« {l} » déplacée en position {n}.",
+  legend: "Repères", selNone: "Aucun repère sélectionné",
+  choose: "Choisir…", zoneEmpty: "Déposez une carte", data: "Données",
+  labelSel: "Carte « {l} » sélectionnée. Choisissez maintenant une zone.", placed: "« {l} » placée dans « {z} ».", removed: "Zone « {z} » vidée.",
+  finalTitle: "Votre résultat", score: "Score", rate: "Taux de réussite", passed: "Étapes réussies",
+  toReview: "Notions à revoir", noneReview: "Aucune : toutes les notions sont acquises.",
+  lvl3t: "Maîtrise solide", lvl3m: "Excellent travail : vous distinguez puissance et énergie, vous calculez une puissance avec P = U × I et une énergie avec E = P × t en convertissant les unités, et vous estimez le coût d'une consommation.",
+  lvl2t: "Acquis satisfaisants, quelques notions à consolider", lvl2m: "Bonne base. Revoyez les notions signalées avant de poursuivre le parcours.",
+  lvl1t: "Révision recommandée", lvl1m: "Reprenez les séquences liées aux notions à revoir, puis relevez à nouveau le défi.",
+  review: "Revoir mes réponses", restart: "Recommencer le défi", back: "Retour au résultat", reviewTitle: "Synthèse de vos réponses",
+  success: "Réussie", fail: "À revoir", yours: "Votre réponse", expected: "Réponse attendue", noAnswer: "Sans réponse",
+  step: "Étape", page: "Page {n} sur {t}", prevPage: "Page précédente", nextPage: "Page suivante",
+  scoreAria: "Score : {s} sur {t}", multiAns: "{c} bonne(s) réponse(s) sur {n} · {w} erreur(s)"
+  }, steps: [
+ { title: "Puissance ou énergie ?",
+   sit: "Vous contrôlez les documents de deux radiateurs : la plaque signalétique du premier et la fiche de consommation du second, remplie par un collègue. Six valeurs y figurent.",
+   q: "Classez chaque valeur : puissance, énergie, ou ni l'un ni l'autre.",
+   items: ["1 · 230 V", "2 · 2\u00a0300 W", "3 · 10 A", "4 · 1,5 kW", "5 · 6 kWh", "6 · 1,5 kW/h"],
+   choices: ["Puissance (W, kW)", "Énergie (Wh, kWh)", "Ni l'un ni l'autre"],
+   svg: { c1: "Plaque signalétique", c2: "Fiche de consommation" },
+   ok: "Puissance : 2\u00a0300 W et 1,5 kW, en watts et en kilowatts. Énergie : 6 kWh, en kilowattheures. Ni l'un ni l'autre : 230 V est une tension, 10 A une intensité, et 1,5 kW/h n'est pas une unité : l'énergie s'écrit en kWh, des kilowatts multipliés par des heures.",
+   ko: "Fiez-vous à l'unité : W et kW indiquent une puissance, ici 2\u00a0300 W et 1,5 kW ; Wh et kWh une énergie, ici 6 kWh. 230 V est une tension et 10 A une intensité. 1,5 kW/h est le piège : cette unité n'existe pas, on écrit kWh, car l'énergie est une puissance multipliée par une durée.",
+   key: "W ou kW → puissance ; Wh ou kWh → énergie, c'est-à-dire puissance × durée. V → tension ; A → intensité. L'unité kW/h n'existe pas.",
+   notion: "Distinguer puissance et énergie",
+   alt: "Deux documents. À gauche, plaque signalétique d'un radiateur : 230 V, repère 1 ; 2\u00a0300 W, repère 2 ; 10 A, repère 3. À droite, fiche de consommation d'un second radiateur : 1,5 kW, repère 4 ; 6 kWh, repère 5 ; 1,5 kW/h, repère 6." },
+ { title: "Calculer une puissance avec P = U × I",
+   sit: "La puissance d'un appareil est égale à la tension multipliée par l'intensité : P = U × I, en watts, volts et ampères. Pour trouver l'intensité, on écrit I = P / U.",
+   q: "Placez sur chaque cas la valeur qui convient. Une carte est un piège.",
+   zones: ["1 · P pour 230 V et 10 A", "2 · P pour 12 V et 2,5 A", "3 · I pour 2\u00a0000 W sous 230 V"],
+   labels: ["2\u00a0300 W", "30 W", "8,7 A", "23 W"],
+   svg: { base: "Puissance", known: "Connues", sought: "Cherchée" },
+   ok: "P = 230 V × 10 A = 2\u00a0300 W ; P = 12 V × 2,5 A = 30 W ; I = 2\u00a0000 W / 230 V ≈ 8,7 A, arrondi au dixième. La carte 23 W est le piège : c'est 230 / 10, une division au lieu d'une multiplication.",
+   ko: "La puissance est le produit de la tension par l'intensité : 230 × 10 = 2\u00a0300 W et 12 × 2,5 = 30 W. Pour l'intensité, divisez la puissance par la tension : 2\u00a0000 / 230 ≈ 8,7 A. La carte 23 W vient de 230 / 10 : une division au lieu d'une multiplication.",
+   key: "P = U × I, soit W = V × A. Pour l'intensité : I = P / U. Arrondissez seulement le résultat final, par exemple au dixième : 8,7 A.",
+   notion: "Calcul de la puissance P = U × I",
+   alt: "À gauche, la formule de la puissance, P = U × I, ses unités, W = V × A, et sa forme I = P / U. À droite, trois cas numérotés : 1, 230 V et 10 A, P cherchée ; 2, 12 V et 2,5 A, P cherchée ; 3, 2\u00a0000 W et 230 V, I cherchée." },
+ { title: "Calculer une énergie consommée",
+   sit: "L'énergie consommée dépend de la puissance et de la durée de fonctionnement : E = P × t. Pour l'obtenir en kWh, exprimez la puissance en kW et la durée en heures.",
+   q: "Choisissez la valeur exacte pour chaque appareil.",
+   groups: [{ label: "1. Radiateur de 1\u00a0500 W pendant 4 h : E = ?" }, { label: "2. Bouilloire de 2\u00a0000 W pendant 6 min : E = ?" }, { label: "3. Lampe de 60 W pendant 5 h : E = ?" }],
+   svg: { conv: "Rappels", tip: "Convertir, puis calculer" },
+   ok: "Radiateur : 1,5 kW × 4 h = 6 kWh. Bouilloire : 6 min = 0,1 h, donc 2 kW × 0,1 h = 0,2 kWh. Lampe : 0,06 kW × 5 h = 0,3 kWh, soit 300 Wh. La puissance est convertie en kW et la durée en heures avant le calcul.",
+   ko: "Convertissez d'abord : 1\u00a0500 W = 1,5 kW, 2\u00a0000 W = 2 kW, 60 W = 0,06 kW et 6 min = 6 / 60 = 0,1 h. Puis : 1,5 × 4 = 6 kWh ; 2 × 0,1 = 0,2 kWh ; 0,06 × 5 = 0,3 kWh. Sans conversion des W en kW, le résultat est 1\u00a0000 fois trop grand ; et 6 min ne valent pas 0,06 h.",
+   key: "E (kWh) = P (kW) × t (h). 1 kW = 1\u00a0000 W. Pour passer des minutes aux heures, divisez par 60 : 6 min = 0,1 h.",
+   notion: "Calcul de l'énergie E = P × t",
+   alt: "À gauche, trois rappels : E = P × t ; 1 kW = 1\u00a0000 W ; 1 h = 60 min. À droite, trois cas : 1, 1\u00a0500 W pendant 4 h ; 2, 2\u00a0000 W pendant 6 min ; 3, 60 W pendant 5 h ; énergie E inconnue." },
+ { title: "Estimer le coût d'une consommation",
+   sit: "Un radiateur de 1\u00a0500 W fonctionne 4 h dans la soirée. Pour l'exercice, on utilise un prix fictif de 0,25 € par kWh : c'est un exemple, pas un tarif réel.",
+   q: "Sélectionnez sur le schéma le coût de cette consommation.",
+   svg: { dev: "Radiateur", pow: "Puissance", dur: "Durée", price: "Prix (exemple)", cost: "Coût" },
+   ok: "Énergie : 1,5 kW × 4 h = 6 kWh. Coût : 6 kWh × 0,25 €/kWh = 1,50 €, avec le prix fictif de l'exemple. On multiplie l'énergie consommée, et non la puissance, par le prix du kWh.",
+   ko: "Calculez d'abord l'énergie en kWh : 1\u00a0500 W = 1,5 kW, et 1,5 × 4 = 6 kWh. Multipliez ensuite par le prix de l'exemple : 6 × 0,25 = 1,50 €. 1\u00a0500 € vient de 6\u00a0000 Wh × 0,25, sans conversion en kWh ; 24 € vient d'une division, 6 / 0,25.",
+   key: "Coût = énergie consommée (kWh) × prix du kWh. On paie l'énergie, pas la puissance. Ici, le prix de 0,25 €/kWh n'est qu'un exemple.",
+   notion: "Consommation et coût",
+   alt: "Fiche de calcul : radiateur, puissance 1\u00a0500 W, durée 4 h, prix de l'exemple 0,25 € par kWh, coût inconnu. À droite, trois valeurs à choisir : 24 €, 1\u00a0500 € et 1,50 €." },
+ { title: "Repérer les erreurs de calcul",
+   sit: "Un collègue a rempli une fiche de six calculs de puissance et d'énergie. Certains sont faux : confusion entre puissance et énergie, ou conversion oubliée, des W en kW ou des minutes en heures.",
+   q: "Sélectionnez sur la fiche tous les calculs qui contiennent une erreur.",
+   items: ["A · Lampe de 100 W pendant 3 h : E = 100 × 3 = 300 W", "B · Appareil sous 230 V parcouru par 5 A : P = 230 × 5 = 1\u00a0150 W", "C · Four de 2,5 kW pendant 2 h : E = 2,5 × 2 = 5 kWh", "D · Sèche-cheveux de 1\u00a0800 W pendant 10 min : E = 1\u00a0800 × 10 = 18\u00a0000 Wh", "E · Radiateur de 2\u00a0000 W pendant 3 h : E = 2\u00a0000 × 3 = 6\u00a0000 kWh", "F · Bouilloire de 2 kW pendant 15 min : E = 2 × 0,25 = 0,5 kWh"],
+   spots: ["Calcul A : lampe de 100 W pendant 3 h, E = 100 × 3 = 300 W.", "Calcul B : 230 V et 5 A, P = 230 × 5 = 1\u00a0150 W.", "Calcul C : four de 2,5 kW pendant 2 h, E = 2,5 × 2 = 5 kWh.", "Calcul D : sèche-cheveux de 1\u00a0800 W pendant 10 min, E = 1\u00a0800 × 10 = 18\u00a0000 Wh.", "Calcul E : radiateur de 2\u00a0000 W pendant 3 h, E = 2\u00a0000 × 3 = 6\u00a0000 kWh.", "Calcul F : bouilloire de 2 kW pendant 15 min, E = 2 × 0,25 = 0,5 kWh."],
+   svg: {},
+   ok: "Trois calculs sont faux : A, D et E. En A, le résultat est une énergie : 300 Wh, et non 300 W. En D, les minutes n'ont pas été converties : E = 1\u00a0800 × 10 / 60 = 300 Wh. En E, les watts n'ont pas été convertis : 2 kW × 3 h = 6 kWh, et non 6\u00a0000 kWh.",
+   ko: "Les calculs faux sont A, D et E. A confond puissance et énergie : 300 Wh, et non 300 W. D oublie de convertir les minutes en heures : 1\u00a0800 × 10 / 60 = 300 Wh, soit 0,3 kWh. E oublie de convertir les watts : 6\u00a0000 Wh = 6 kWh. B, C et F sont exacts.",
+   key: "Avant de valider, vérifiez trois points : une énergie s'exprime en Wh ou en kWh ; la durée est en heures ; la puissance est en kW si vous voulez un résultat en kWh.",
+   notion: "Contrôle d'un calcul",
+   alt: "Fiche de six calculs, A à F. A : 100 W pendant 3 h, E = 100 × 3 = 300 W. B : 230 V et 5 A, P = 230 × 5 = 1\u00a0150 W. C : 2,5 kW pendant 2 h, E = 2,5 × 2 = 5 kWh. D : 1\u00a0800 W pendant 10 min, E = 1\u00a0800 × 10 = 18\u00a0000 Wh. E : 2\u00a0000 W pendant 3 h, E = 2\u00a0000 × 3 = 6\u00a0000 kWh. F : 2 kW pendant 15 min, E = 2 × 0,25 = 0,5 kWh." }
+ ]},
+en: {
+ "name": "English",
+ "ui": {
+  "lang": "Language",
+  "module": "F01-ELEC-03 | Electrical power and energy",
+  "start": "Start",
+  "prev": "Previous",
+  "next": "Next",
+  "validate": "Submit",
+  "result": "See my result",
+  "pause": "Pause",
+  "resume": "Resume",
+  "pauseAria": "Pause the animations",
+  "resumeAria": "Resume the animations",
+  "stepOf": "Step {n} of {t}",
+  "progress": "Challenge progress",
+  "stDone": "completed",
+  "stCur": "current",
+  "stTodo": "upcoming",
+  "introTitle": "Take on the end-of-module challenge",
+  "introLead": "You have discovered the key concepts of this module. Now it's your turn to put them into practice!",
+  "introCase": "You are preparing sheets on electrical appliances: telling power from energy, calculating a power with P = U × I, calculating an energy in kWh by converting units, estimating the cost of consumption and checking calculations. Your mission: justify each value before submitting it.",
+  "introMeta": "5 steps · 1 decision per step · P = U × I and E = P × t at the heart of every calculation",
+  "introAlt": "Illustration: a 230 V socket powers a lamp and a heater, and a meter shows consumption in kWh. Next to it, the formulas P = U × I, with W = V × A, and E = P × t, with kWh = kW × h.",
+  "situation": "Situation",
+  "ok": "Correct answer",
+  "ko": "Incorrect answer",
+  "remember": "Key point",
+  "needAnswer": "Answer, then submit to continue.",
+  "selected": "Selected",
+  "notSel": "Not selected",
+  "hDrag": "Drag a card onto a zone, or select it and then choose the zone.",
+  "hMulti": "Several answers possible.",
+  "hOrder": "Use the Move up and Move down buttons to order the steps.",
+  "hSpots": "Several markers possible: select them on the diagram.",
+  "up": "Move up",
+  "down": "Move down",
+  "moved": "“{l}” moved to position {n}.",
+  "legend": "Markers",
+  "selNone": "No marker selected",
+  "choose": "Choose…",
+  "zoneEmpty": "Drop a card here",
+  "data": "Data",
+  "labelSel": "Card “{l}” selected. Now choose a zone.",
+  "placed": "“{l}” placed in “{z}”.",
+  "removed": "Zone “{z}” emptied.",
+  "finalTitle": "Your result",
+  "score": "Score",
+  "rate": "Success rate",
+  "passed": "Steps passed",
+  "toReview": "Concepts to review",
+  "noneReview": "None: all concepts are mastered.",
+  "lvl3t": "Solid mastery",
+  "lvl3m": "Excellent work: you tell power from energy, you calculate a power with P = U × I and an energy with E = P × t by converting units, and you estimate the cost of consumption.",
+  "lvl2t": "Satisfactory knowledge, a few concepts to consolidate",
+  "lvl2m": "Good foundation. Review the flagged concepts before continuing the learning path.",
+  "lvl1t": "Review recommended",
+  "lvl1m": "Go back over the sequences linked to the concepts to review, then take the challenge again.",
+  "review": "Review my answers",
+  "restart": "Restart the challenge",
+  "back": "Back to result",
+  "reviewTitle": "Summary of your answers",
+  "success": "Passed",
+  "fail": "To review",
+  "yours": "Your answer",
+  "expected": "Expected answer",
+  "noAnswer": "No answer",
+  "step": "Step",
+  "page": "Page {n} of {t}",
+  "prevPage": "Previous page",
+  "nextPage": "Next page",
+  "scoreAria": "Score: {s} out of {t}",
+  "multiAns": "{c} correct answer(s) out of {n} · {w} error(s)"
+ },
+ "steps": [
+  {
+   "title": "Power or energy?",
+   "sit": "You are checking the documents of two heaters: the nameplate of the first and the consumption sheet of the second, filled in by a colleague. Six values appear on them.",
+   "q": "Sort each value: power, energy, or neither.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Power (W, kW)",
+    "Energy (Wh, kWh)",
+    "Neither"
+   ],
+   "svg": {
+    "c1": "Nameplate",
+    "c2": "Usage sheet"
+   },
+   "ok": "Power: 2 300 W and 1.5 kW, in watts and kilowatts. Energy: 6 kWh, in kilowatt-hours. Neither: 230 V is a voltage, 10 A a current, and 1.5 kW/h is not a unit: energy is written in kWh, kilowatts multiplied by hours.",
+   "ko": "Rely on the unit: W and kW indicate a power, here 2 300 W and 1.5 kW; Wh and kWh an energy, here 6 kWh. 230 V is a voltage and 10 A a current. 1.5 kW/h is the trap: this unit does not exist, we write kWh, because energy is a power multiplied by a duration.",
+   "key": "W or kW → power; Wh or kWh → energy, that is power × time. V → voltage; A → current. The unit kW/h does not exist.",
+   "notion": "Telling power from energy",
+   "alt": "Two documents. On the left, a heater nameplate: 230 V, marker 1; 2 300 W, marker 2; 10 A, marker 3. On the right, the consumption sheet of a second heater: 1.5 kW, marker 4; 6 kWh, marker 5; 1.5 kW/h, marker 6."
+  },
+  {
+   "title": "Calculating a power with P = U × I",
+   "sit": "The power of an appliance equals the voltage multiplied by the current: P = U × I, in watts, volts and amperes. To find the current, write I = P / U.",
+   "q": "Place the matching value on each case. One card is a trap.",
+   "zones": [
+    "1 · P for 230 V and 10 A",
+    "2 · P for 12 V and 2.5 A",
+    "3 · I for 2 000 W at 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Power",
+    "known": "Known",
+    "sought": "Sought"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2.5 A = 30 W; I = 2 000 W / 230 V ≈ 8.7 A, rounded to the tenth. The 23 W card is the trap: it is 230 / 10, a division instead of a multiplication.",
+   "ko": "Power is the product of voltage and current: 230 × 10 = 2 300 W and 12 × 2.5 = 30 W. For the current, divide the power by the voltage: 2 000 / 230 ≈ 8.7 A. The 23 W card comes from 230 / 10: a division instead of a multiplication.",
+   "key": "P = U × I, that is W = V × A. For the current: I = P / U. Round only the final result, for example to the tenth: 8.7 A.",
+   "notion": "Calculating power with P = U × I",
+   "alt": "On the left, the power formula, P = U × I, its units, W = V × A, and its form I = P / U. On the right, three numbered cases: 1, 230 V and 10 A, P sought; 2, 12 V and 2.5 A, P sought; 3, 2 000 W and 230 V, I sought."
+  },
+  {
+   "title": "Calculating the energy consumed",
+   "sit": "The energy consumed depends on the power and the running time: E = P × t. To get it in kWh, express the power in kW and the time in hours.",
+   "q": "Choose the exact value for each appliance.",
+   "groups": [
+    {
+     "label": "1. 1 500 W heater for 4 h: E = ?"
+    },
+    {
+     "label": "2. 2 000 W kettle for 6 min: E = ?"
+    },
+    {
+     "label": "3. 60 W lamp for 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Recall",
+    "tip": "Convert, then calculate"
+   },
+   "ok": "Heater: 1.5 kW × 4 h = 6 kWh. Kettle: 6 min = 0.1 h, so 2 kW × 0.1 h = 0.2 kWh. Lamp: 0.06 kW × 5 h = 0.3 kWh, or 300 Wh. The power is converted to kW and the time to hours before calculating.",
+   "ko": "Convert first: 1 500 W = 1.5 kW, 2 000 W = 2 kW, 60 W = 0.06 kW and 6 min = 6 / 60 = 0.1 h. Then: 1.5 × 4 = 6 kWh; 2 × 0.1 = 0.2 kWh; 0.06 × 5 = 0.3 kWh. Without converting W to kW, the result is 1 000 times too large; and 6 min is not 0.06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. To go from minutes to hours, divide by 60: 6 min = 0.1 h.",
+   "notion": "Calculating energy E = P × t",
+   "alt": "On the left, three reminders: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. On the right, three cases: 1, 1 500 W for 4 h; 2, 2 000 W for 6 min; 3, 60 W for 5 h; energy E unknown."
+  },
+  {
+   "title": "Estimating the cost of consumption",
+   "sit": "A 1 500 W heater runs for 4 h in the evening. For the exercise, we use a fictitious price of 0.25 € per kWh: it is an example, not a real tariff.",
+   "q": "Select the cost of this consumption on the diagram.",
+   "svg": {
+    "dev": "Heater",
+    "pow": "Power",
+    "dur": "Time",
+    "price": "Price (example)",
+    "cost": "Cost"
+   },
+   "ok": "Energy: 1.5 kW × 4 h = 6 kWh. Cost: 6 kWh × 0.25 €/kWh = 1.50 €, with the fictitious price of the example. We multiply the energy consumed, not the power, by the price per kWh.",
+   "ko": "First calculate the energy in kWh: 1 500 W = 1.5 kW, and 1.5 × 4 = 6 kWh. Then multiply by the example price: 6 × 0.25 = 1.50 €. 1 500 € comes from 6 000 Wh × 0.25, without conversion to kWh; 24 € comes from a division, 6 / 0.25.",
+   "key": "Cost = energy consumed (kWh) × price per kWh. You pay for energy, not power. Here, the price of 0.25 €/kWh is only an example.",
+   "notion": "Consumption and cost",
+   "alt": "Calculation sheet: heater, power 1 500 W, time 4 h, example price 0.25 € per kWh, cost unknown. On the right, three values to choose from: 24 €, 1 500 € and 1.50 €."
+  },
+  {
+   "title": "Spotting calculation errors",
+   "sit": "A colleague filled in a sheet of six power and energy calculations. Some are wrong: power mixed up with energy, or a forgotten conversion, of W to kW or of minutes to hours.",
+   "q": "Select on the sheet all the calculations that contain an error.",
+   "items": [
+    "A · 100 W lamp for 3 h: E = 100 × 3 = 300 W",
+    "B · Appliance at 230 V carrying 5 A: P = 230 × 5 = 1 150 W",
+    "C · 2.5 kW oven for 2 h: E = 2.5 × 2 = 5 kWh",
+    "D · 1 800 W hairdryer for 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · 2 000 W heater for 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · 2 kW kettle for 15 min: E = 2 × 0.25 = 0.5 kWh"
+   ],
+   "spots": [
+    "Calculation A: 100 W lamp for 3 h, E = 100 × 3 = 300 W.",
+    "Calculation B: 230 V and 5 A, P = 230 × 5 = 1 150 W.",
+    "Calculation C: 2.5 kW oven for 2 h, E = 2.5 × 2 = 5 kWh.",
+    "Calculation D: 1 800 W hairdryer for 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Calculation E: 2 000 W heater for 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Calculation F: 2 kW kettle for 15 min, E = 2 × 0.25 = 0.5 kWh."
+   ],
+   "svg": {},
+   "ok": "Three calculations are wrong: A, D and E. In A, the result is an energy: 300 Wh, not 300 W. In D, the minutes were not converted: E = 1 800 × 10 / 60 = 300 Wh. In E, the watts were not converted: 2 kW × 3 h = 6 kWh, not 6 000 kWh.",
+   "ko": "The wrong calculations are A, D and E. A mixes up power and energy: 300 Wh, not 300 W. D forgets to convert minutes to hours: 1 800 × 10 / 60 = 300 Wh, or 0.3 kWh. E forgets to convert the watts: 6 000 Wh = 6 kWh. B, C and F are correct.",
+   "key": "Before submitting, check three points: an energy is expressed in Wh or kWh; the time is in hours; the power is in kW if you want a result in kWh.",
+   "notion": "Checking a calculation",
+   "alt": "Sheet of six calculations, A to F. A: 100 W for 3 h, E = 100 × 3 = 300 W. B: 230 V and 5 A, P = 230 × 5 = 1 150 W. C: 2.5 kW for 2 h, E = 2.5 × 2 = 5 kWh. D: 1 800 W for 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W for 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW for 15 min, E = 2 × 0.25 = 0.5 kWh."
+  }
+ ]
+},
+es: {
+ "name": "Español",
+ "ui": {
+  "lang": "Idioma",
+  "module": "F01-ELEC-03 | Potencia y energía eléctrica",
+  "start": "Comenzar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "validate": "Validar",
+  "result": "Ver mi resultado",
+  "pause": "Pausa",
+  "resume": "Reanudar",
+  "pauseAria": "Pausa: detener las animaciones",
+  "resumeAria": "Reanudar las animaciones",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progreso del reto",
+  "stDone": "completada",
+  "stCur": "en curso",
+  "stTodo": "pendiente",
+  "introTitle": "Acepte el reto de fin de módulo",
+  "introLead": "Ha descubierto las nociones esenciales de este módulo. ¡Ahora le toca ponerlas en práctica!",
+  "introCase": "Está preparando fichas de aparatos eléctricos: distinguir potencia y energía, calcular una potencia con P = U × I, calcular una energía en kWh convirtiendo las unidades, estimar el coste de un consumo y controlar cálculos. Su misión: justificar cada valor antes de validarlo.",
+  "introMeta": "5 pasos · 1 decisión por paso · P = U × I y E = P × t en el centro de cada cálculo",
+  "introAlt": "Ilustración: una toma de 230 V alimenta una lámpara y un radiador, y un contador muestra un consumo en kWh. Al lado, las fórmulas P = U × I, con W = V × A, y E = P × t, con kWh = kW × h.",
+  "situation": "Situación",
+  "ok": "Respuesta correcta",
+  "ko": "Respuesta incorrecta",
+  "remember": "Para recordar",
+  "needAnswer": "Responda y valide para continuar.",
+  "selected": "Seleccionado",
+  "notSel": "Sin seleccionar",
+  "hDrag": "Arrastre una tarjeta a una zona, o selecciónela y luego elija la zona.",
+  "hMulti": "Varias respuestas posibles.",
+  "hOrder": "Use los botones Subir y Bajar para ordenar las etapas.",
+  "hSpots": "Varios puntos posibles: selecciónelos en el esquema.",
+  "up": "Subir",
+  "down": "Bajar",
+  "moved": "«{l}» movida a la posición {n}.",
+  "legend": "Puntos",
+  "selNone": "Ningún punto seleccionado",
+  "choose": "Elegir…",
+  "zoneEmpty": "Suelte una tarjeta",
+  "data": "Datos",
+  "labelSel": "Tarjeta «{l}» seleccionada. Elija ahora una zona.",
+  "placed": "«{l}» colocada en «{z}».",
+  "removed": "Zona «{z}» vaciada.",
+  "finalTitle": "Su resultado",
+  "score": "Puntuación",
+  "rate": "Tasa de acierto",
+  "passed": "Etapas superadas",
+  "toReview": "Nociones a repasar",
+  "noneReview": "Ninguna: domina todas las nociones.",
+  "lvl3t": "Dominio sólido",
+  "lvl3m": "Excelente trabajo: distingue potencia y energía, calcula una potencia con P = U × I y una energía con E = P × t convirtiendo las unidades, y estima el coste de un consumo.",
+  "lvl2t": "Conocimientos satisfactorios, algunas nociones por consolidar",
+  "lvl2m": "Buena base. Repase las nociones señaladas antes de continuar el itinerario.",
+  "lvl1t": "Repaso recomendado",
+  "lvl1m": "Vuelva a las secuencias de las nociones a repasar y luego intente de nuevo el reto.",
+  "review": "Revisar mis respuestas",
+  "restart": "Reiniciar el reto",
+  "back": "Volver al resultado",
+  "reviewTitle": "Resumen de sus respuestas",
+  "success": "Superada",
+  "fail": "A repasar",
+  "yours": "Su respuesta",
+  "expected": "Respuesta esperada",
+  "noAnswer": "Sin respuesta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página siguiente",
+  "scoreAria": "Puntuación: {s} de {t}",
+  "multiAns": "{c} respuesta(s) correcta(s) de {n} · {w} error(es)"
+ },
+ "steps": [
+  {
+   "title": "¿Potencia o energía?",
+   "sit": "Está revisando los documentos de dos radiadores: la placa de características del primero y la ficha de consumo del segundo, rellenada por un compañero. En ellos figuran seis valores.",
+   "q": "Clasifique cada valor: potencia, energía o ninguna de las dos.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Potencia (W, kW)",
+    "Energía (Wh, kWh)",
+    "Ninguna de las dos"
+   ],
+   "svg": {
+    "c1": "Placa técnica",
+    "c2": "Ficha de consumo"
+   },
+   "ok": "Potencia: 2 300 W y 1,5 kW, en vatios y kilovatios. Energía: 6 kWh, en kilovatios hora. Ninguna de las dos: 230 V es una tensión, 10 A una intensidad, y 1,5 kW/h no es una unidad: la energía se escribe en kWh, kilovatios multiplicados por horas.",
+   "ko": "Fíjese en la unidad: W y kW indican una potencia, aquí 2 300 W y 1,5 kW; Wh y kWh una energía, aquí 6 kWh. 230 V es una tensión y 10 A una intensidad. 1,5 kW/h es la trampa: esa unidad no existe, se escribe kWh, porque la energía es una potencia multiplicada por una duración.",
+   "key": "W o kW → potencia; Wh o kWh → energía, es decir, potencia × tiempo. V → tensión; A → intensidad. La unidad kW/h no existe.",
+   "notion": "Distinguir potencia y energía",
+   "alt": "Dos documentos. A la izquierda, placa de características de un radiador: 230 V, marca 1; 2 300 W, marca 2; 10 A, marca 3. A la derecha, ficha de consumo de un segundo radiador: 1,5 kW, marca 4; 6 kWh, marca 5; 1,5 kW/h, marca 6."
+  },
+  {
+   "title": "Calcular una potencia con P = U × I",
+   "sit": "La potencia de un aparato es igual a la tensión multiplicada por la intensidad: P = U × I, en vatios, voltios y amperios. Para hallar la intensidad, se escribe I = P / U.",
+   "q": "Coloque en cada caso el valor que corresponde. Una tarjeta es una trampa.",
+   "zones": [
+    "1 · P para 230 V y 10 A",
+    "2 · P para 12 V y 2,5 A",
+    "3 · I para 2 000 W a 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Potencia",
+    "known": "Datos",
+    "sought": "Incógnita"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, redondeado a las décimas. La tarjeta 23 W es la trampa: es 230 / 10, una división en lugar de una multiplicación.",
+   "ko": "La potencia es el producto de la tensión por la intensidad: 230 × 10 = 2 300 W y 12 × 2,5 = 30 W. Para la intensidad, divida la potencia entre la tensión: 2 000 / 230 ≈ 8,7 A. La tarjeta 23 W sale de 230 / 10: una división en lugar de una multiplicación.",
+   "key": "P = U × I, es decir, W = V × A. Para la intensidad: I = P / U. Redondee solo el resultado final, por ejemplo a las décimas: 8,7 A.",
+   "notion": "Cálculo de la potencia P = U × I",
+   "alt": "A la izquierda, la fórmula de la potencia, P = U × I, sus unidades, W = V × A, y su forma I = P / U. A la derecha, tres casos numerados: 1, 230 V y 10 A, P buscada; 2, 12 V y 2,5 A, P buscada; 3, 2 000 W y 230 V, I buscada."
+  },
+  {
+   "title": "Calcular una energía consumida",
+   "sit": "La energía consumida depende de la potencia y de la duración de funcionamiento: E = P × t. Para obtenerla en kWh, exprese la potencia en kW y la duración en horas.",
+   "q": "Elija el valor exacto para cada aparato.",
+   "groups": [
+    {
+     "label": "1. Radiador de 1 500 W durante 4 h: E = ?"
+    },
+    {
+     "label": "2. Hervidor de 2 000 W durante 6 min: E = ?"
+    },
+    {
+     "label": "3. Lámpara de 60 W durante 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Repaso",
+    "tip": "Convertir y calcular"
+   },
+   "ok": "Radiador: 1,5 kW × 4 h = 6 kWh. Hervidor: 6 min = 0,1 h, por tanto 2 kW × 0,1 h = 0,2 kWh. Lámpara: 0,06 kW × 5 h = 0,3 kWh, es decir, 300 Wh. La potencia se convierte a kW y la duración a horas antes de calcular.",
+   "ko": "Convierta primero: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW y 6 min = 6 / 60 = 0,1 h. Después: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Sin convertir los W a kW, el resultado es 1 000 veces demasiado grande; y 6 min no equivalen a 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Para pasar de minutos a horas, divida entre 60: 6 min = 0,1 h.",
+   "notion": "Cálculo de la energía E = P × t",
+   "alt": "A la izquierda, tres recordatorios: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. A la derecha, tres casos: 1, 1 500 W durante 4 h; 2, 2 000 W durante 6 min; 3, 60 W durante 5 h; energía E desconocida."
+  },
+  {
+   "title": "Estimar el coste de un consumo",
+   "sit": "Un radiador de 1 500 W funciona 4 h por la tarde. Para el ejercicio, se usa un precio ficticio de 0,25 € por kWh: es un ejemplo, no una tarifa real.",
+   "q": "Seleccione en el esquema el coste de este consumo.",
+   "svg": {
+    "dev": "Radiador",
+    "pow": "Potencia",
+    "dur": "Tiempo",
+    "price": "Precio (ejemplo)",
+    "cost": "Coste"
+   },
+   "ok": "Energía: 1,5 kW × 4 h = 6 kWh. Coste: 6 kWh × 0,25 €/kWh = 1,50 €, con el precio ficticio del ejemplo. Se multiplica la energía consumida, y no la potencia, por el precio del kWh.",
+   "ko": "Calcule primero la energía en kWh: 1 500 W = 1,5 kW, y 1,5 × 4 = 6 kWh. Multiplique después por el precio del ejemplo: 6 × 0,25 = 1,50 €. 1 500 € sale de 6 000 Wh × 0,25, sin conversión a kWh; 24 € sale de una división, 6 / 0,25.",
+   "key": "Coste = energía consumida (kWh) × precio del kWh. Se paga la energía, no la potencia. Aquí, el precio de 0,25 €/kWh es solo un ejemplo.",
+   "notion": "Consumo y coste",
+   "alt": "Hoja de cálculo: radiador, potencia 1 500 W, duración 4 h, precio del ejemplo 0,25 € por kWh, coste desconocido. A la derecha, tres valores para elegir: 24 €, 1 500 € y 1,50 €."
+  },
+  {
+   "title": "Detectar errores de cálculo",
+   "sit": "Un compañero ha rellenado una ficha de seis cálculos de potencia y energía. Algunos son erróneos: confusión entre potencia y energía, o conversión olvidada, de W a kW o de minutos a horas.",
+   "q": "Seleccione en la ficha todos los cálculos que contienen un error.",
+   "items": [
+    "A · Lámpara de 100 W durante 3 h: E = 100 × 3 = 300 W",
+    "B · Aparato a 230 V recorrido por 5 A: P = 230 × 5 = 1 150 W",
+    "C · Horno de 2,5 kW durante 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Secador de 1 800 W durante 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Radiador de 2 000 W durante 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Hervidor de 2 kW durante 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Cálculo A: lámpara de 100 W durante 3 h, E = 100 × 3 = 300 W.",
+    "Cálculo B: 230 V y 5 A, P = 230 × 5 = 1 150 W.",
+    "Cálculo C: horno de 2,5 kW durante 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Cálculo D: secador de 1 800 W durante 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Cálculo E: radiador de 2 000 W durante 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Cálculo F: hervidor de 2 kW durante 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Tres cálculos son erróneos: A, D y E. En A, el resultado es una energía: 300 Wh, y no 300 W. En D, los minutos no se han convertido: E = 1 800 × 10 / 60 = 300 Wh. En E, los vatios no se han convertido: 2 kW × 3 h = 6 kWh, y no 6 000 kWh.",
+   "ko": "Los cálculos erróneos son A, D y E. A confunde potencia y energía: 300 Wh, y no 300 W. D olvida convertir los minutos en horas: 1 800 × 10 / 60 = 300 Wh, es decir, 0,3 kWh. E olvida convertir los vatios: 6 000 Wh = 6 kWh. B, C y F son correctos.",
+   "key": "Antes de validar, compruebe tres puntos: una energía se expresa en Wh o en kWh; la duración está en horas; la potencia está en kW si quiere un resultado en kWh.",
+   "notion": "Control de un cálculo",
+   "alt": "Ficha de seis cálculos, de A a F. A: 100 W durante 3 h, E = 100 × 3 = 300 W. B: 230 V y 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW durante 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W durante 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W durante 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW durante 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+pt: {
+ "name": "Português",
+ "ui": {
+  "lang": "Idioma",
+  "module": "F01-ELEC-03 | Potência e energia elétrica",
+  "start": "Começar",
+  "prev": "Anterior",
+  "next": "Seguinte",
+  "validate": "Validar",
+  "result": "Ver o meu resultado",
+  "pause": "Pausa",
+  "resume": "Retomar",
+  "pauseAria": "Pausa: parar as animações",
+  "resumeAria": "Retomar as animações",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progresso do desafio",
+  "stDone": "concluída",
+  "stCur": "em curso",
+  "stTodo": "por fazer",
+  "introTitle": "Aceite o desafio de fim de módulo",
+  "introLead": "Descobriu as noções essenciais deste módulo. Agora é a sua vez de as pôr em prática!",
+  "introCase": "Está a preparar fichas sobre aparelhos elétricos: distinguir potência e energia, calcular uma potência com P = U × I, calcular uma energia em kWh convertendo as unidades, estimar o custo de um consumo e verificar cálculos. A sua missão: justificar cada valor antes de o validar.",
+  "introMeta": "5 etapas · 1 decisão por etapa · P = U × I e E = P × t no centro de cada cálculo",
+  "introAlt": "Ilustração: uma tomada de 230 V alimenta um candeeiro e um aquecedor, e um contador indica um consumo em kWh. Ao lado, as fórmulas P = U × I, com W = V × A, e E = P × t, com kWh = kW × h.",
+  "situation": "Situação",
+  "ok": "Resposta correta",
+  "ko": "Resposta incorreta",
+  "remember": "A reter",
+  "needAnswer": "Responda e valide para continuar.",
+  "selected": "Selecionado",
+  "notSel": "Não selecionado",
+  "hDrag": "Arraste um cartão para uma zona, ou selecione-o e escolha depois a zona.",
+  "hMulti": "Várias respostas possíveis.",
+  "hOrder": "Use os botões Subir e Descer para ordenar as etapas.",
+  "hSpots": "Vários pontos possíveis: selecione-os no esquema.",
+  "up": "Subir",
+  "down": "Descer",
+  "moved": "«{l}» movida para a posição {n}.",
+  "legend": "Pontos",
+  "selNone": "Nenhum ponto selecionado",
+  "choose": "Escolher…",
+  "zoneEmpty": "Coloque um cartão",
+  "data": "Dados",
+  "labelSel": "Cartão «{l}» selecionado. Escolha agora uma zona.",
+  "placed": "«{l}» colocado em «{z}».",
+  "removed": "Zona «{z}» esvaziada.",
+  "finalTitle": "O seu resultado",
+  "score": "Pontuação",
+  "rate": "Taxa de sucesso",
+  "passed": "Etapas concluídas com sucesso",
+  "toReview": "Noções a rever",
+  "noneReview": "Nenhuma: domina todas as noções.",
+  "lvl3t": "Domínio sólido",
+  "lvl3m": "Excelente trabalho: distingue potência e energia, calcula uma potência com P = U × I e uma energia com E = P × t convertendo as unidades, e estima o custo de um consumo.",
+  "lvl2t": "Conhecimentos satisfatórios, algumas noções a consolidar",
+  "lvl2m": "Boa base. Reveja as noções assinaladas antes de continuar o percurso.",
+  "lvl1t": "Revisão recomendada",
+  "lvl1m": "Retome as sequências ligadas às noções a rever e volte a fazer o desafio.",
+  "review": "Rever as minhas respostas",
+  "restart": "Recomeçar o desafio",
+  "back": "Voltar ao resultado",
+  "reviewTitle": "Síntese das suas respostas",
+  "success": "Concluída",
+  "fail": "A rever",
+  "yours": "A sua resposta",
+  "expected": "Resposta esperada",
+  "noAnswer": "Sem resposta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página seguinte",
+  "scoreAria": "Pontuação: {s} em {t}",
+  "multiAns": "{c} resposta(s) correta(s) em {n} · {w} erro(s)"
+ },
+ "steps": [
+  {
+   "title": "Potência ou energia?",
+   "sit": "Está a verificar os documentos de dois aquecedores: a placa de características do primeiro e a ficha de consumo do segundo, preenchida por um colega. Constam seis valores.",
+   "q": "Classifique cada valor: potência, energia ou nenhuma das duas.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Potência (W, kW)",
+    "Energia (Wh, kWh)",
+    "Nenhuma das duas"
+   ],
+   "svg": {
+    "c1": "Placa técnica",
+    "c2": "Ficha de consumo"
+   },
+   "ok": "Potência: 2 300 W e 1,5 kW, em watts e quilowatts. Energia: 6 kWh, em quilowatts-hora. Nenhuma das duas: 230 V é uma tensão, 10 A uma intensidade, e 1,5 kW/h não é uma unidade: a energia escreve-se em kWh, quilowatts multiplicados por horas.",
+   "ko": "Guie-se pela unidade: W e kW indicam uma potência, aqui 2 300 W e 1,5 kW; Wh e kWh uma energia, aqui 6 kWh. 230 V é uma tensão e 10 A uma intensidade. 1,5 kW/h é a armadilha: essa unidade não existe, escreve-se kWh, porque a energia é uma potência multiplicada por uma duração.",
+   "key": "W ou kW → potência; Wh ou kWh → energia, ou seja, potência × tempo. V → tensão; A → intensidade. A unidade kW/h não existe.",
+   "notion": "Distinguir potência e energia",
+   "alt": "Dois documentos. À esquerda, placa de características de um aquecedor: 230 V, marca 1; 2 300 W, marca 2; 10 A, marca 3. À direita, ficha de consumo de um segundo aquecedor: 1,5 kW, marca 4; 6 kWh, marca 5; 1,5 kW/h, marca 6."
+  },
+  {
+   "title": "Calcular uma potência com P = U × I",
+   "sit": "A potência de um aparelho é igual à tensão multiplicada pela intensidade: P = U × I, em watts, volts e amperes. Para encontrar a intensidade, escreve-se I = P / U.",
+   "q": "Coloque em cada caso o valor adequado. Um cartão é uma armadilha.",
+   "zones": [
+    "1 · P para 230 V e 10 A",
+    "2 · P para 12 V e 2,5 A",
+    "3 · I para 2 000 W a 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Potência",
+    "known": "Dados",
+    "sought": "Incógnita"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, arredondado às décimas. O cartão 23 W é a armadilha: é 230 / 10, uma divisão em vez de uma multiplicação.",
+   "ko": "A potência é o produto da tensão pela intensidade: 230 × 10 = 2 300 W e 12 × 2,5 = 30 W. Para a intensidade, divida a potência pela tensão: 2 000 / 230 ≈ 8,7 A. O cartão 23 W vem de 230 / 10: uma divisão em vez de uma multiplicação.",
+   "key": "P = U × I, ou seja, W = V × A. Para a intensidade: I = P / U. Arredonde apenas o resultado final, por exemplo às décimas: 8,7 A.",
+   "notion": "Cálculo da potência P = U × I",
+   "alt": "À esquerda, a fórmula da potência, P = U × I, as suas unidades, W = V × A, e a sua forma I = P / U. À direita, três casos numerados: 1, 230 V e 10 A, P procurada; 2, 12 V e 2,5 A, P procurada; 3, 2 000 W e 230 V, I procurada."
+  },
+  {
+   "title": "Calcular uma energia consumida",
+   "sit": "A energia consumida depende da potência e da duração de funcionamento: E = P × t. Para a obter em kWh, exprima a potência em kW e a duração em horas.",
+   "q": "Escolha o valor exato para cada aparelho.",
+   "groups": [
+    {
+     "label": "1. Aquecedor de 1 500 W durante 4 h: E = ?"
+    },
+    {
+     "label": "2. Chaleira de 2 000 W durante 6 min: E = ?"
+    },
+    {
+     "label": "3. Candeeiro de 60 W durante 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Revisão",
+    "tip": "Converter e calcular"
+   },
+   "ok": "Aquecedor: 1,5 kW × 4 h = 6 kWh. Chaleira: 6 min = 0,1 h, logo 2 kW × 0,1 h = 0,2 kWh. Candeeiro: 0,06 kW × 5 h = 0,3 kWh, ou seja, 300 Wh. A potência é convertida em kW e a duração em horas antes do cálculo.",
+   "ko": "Converta primeiro: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW e 6 min = 6 / 60 = 0,1 h. Depois: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Sem converter os W em kW, o resultado fica 1 000 vezes demasiado grande; e 6 min não valem 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Para passar de minutos a horas, divida por 60: 6 min = 0,1 h.",
+   "notion": "Cálculo da energia E = P × t",
+   "alt": "À esquerda, três lembretes: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. À direita, três casos: 1, 1 500 W durante 4 h; 2, 2 000 W durante 6 min; 3, 60 W durante 5 h; energia E desconhecida."
+  },
+  {
+   "title": "Estimar o custo de um consumo",
+   "sit": "Um aquecedor de 1 500 W funciona 4 h durante a noite. Para o exercício, usa-se um preço fictício de 0,25 € por kWh: é um exemplo, não uma tarifa real.",
+   "q": "Selecione no esquema o custo deste consumo.",
+   "svg": {
+    "dev": "Aquecedor",
+    "pow": "Potência",
+    "dur": "Tempo",
+    "price": "Preço (exemplo)",
+    "cost": "Custo"
+   },
+   "ok": "Energia: 1,5 kW × 4 h = 6 kWh. Custo: 6 kWh × 0,25 €/kWh = 1,50 €, com o preço fictício do exemplo. Multiplica-se a energia consumida, e não a potência, pelo preço do kWh.",
+   "ko": "Calcule primeiro a energia em kWh: 1 500 W = 1,5 kW, e 1,5 × 4 = 6 kWh. Multiplique depois pelo preço do exemplo: 6 × 0,25 = 1,50 €. 1 500 € vem de 6 000 Wh × 0,25, sem conversão em kWh; 24 € vem de uma divisão, 6 / 0,25.",
+   "key": "Custo = energia consumida (kWh) × preço do kWh. Paga-se a energia, não a potência. Aqui, o preço de 0,25 €/kWh é apenas um exemplo.",
+   "notion": "Consumo e custo",
+   "alt": "Folha de cálculo: aquecedor, potência 1 500 W, duração 4 h, preço do exemplo 0,25 € por kWh, custo desconhecido. À direita, três valores a escolher: 24 €, 1 500 € e 1,50 €."
+  },
+  {
+   "title": "Detetar erros de cálculo",
+   "sit": "Um colega preencheu uma ficha com seis cálculos de potência e energia. Alguns estão errados: confusão entre potência e energia, ou conversão esquecida, de W em kW ou de minutos em horas.",
+   "q": "Selecione na ficha todos os cálculos que contêm um erro.",
+   "items": [
+    "A · Candeeiro de 100 W durante 3 h: E = 100 × 3 = 300 W",
+    "B · Aparelho a 230 V percorrido por 5 A: P = 230 × 5 = 1 150 W",
+    "C · Forno de 2,5 kW durante 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Secador de 1 800 W durante 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Aquecedor de 2 000 W durante 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Chaleira de 2 kW durante 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Cálculo A: candeeiro de 100 W durante 3 h, E = 100 × 3 = 300 W.",
+    "Cálculo B: 230 V e 5 A, P = 230 × 5 = 1 150 W.",
+    "Cálculo C: forno de 2,5 kW durante 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Cálculo D: secador de 1 800 W durante 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Cálculo E: aquecedor de 2 000 W durante 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Cálculo F: chaleira de 2 kW durante 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Três cálculos estão errados: A, D e E. Em A, o resultado é uma energia: 300 Wh, e não 300 W. Em D, os minutos não foram convertidos: E = 1 800 × 10 / 60 = 300 Wh. Em E, os watts não foram convertidos: 2 kW × 3 h = 6 kWh, e não 6 000 kWh.",
+   "ko": "Os cálculos errados são A, D e E. A confunde potência e energia: 300 Wh, e não 300 W. D esquece-se de converter os minutos em horas: 1 800 × 10 / 60 = 300 Wh, ou seja, 0,3 kWh. E esquece-se de converter os watts: 6 000 Wh = 6 kWh. B, C e F estão corretos.",
+   "key": "Antes de validar, verifique três pontos: uma energia exprime-se em Wh ou em kWh; a duração está em horas; a potência está em kW se quiser um resultado em kWh.",
+   "notion": "Verificação de um cálculo",
+   "alt": "Ficha de seis cálculos, de A a F. A: 100 W durante 3 h, E = 100 × 3 = 300 W. B: 230 V e 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW durante 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W durante 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W durante 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW durante 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+it: {
+ "name": "Italiano",
+ "ui": {
+  "lang": "Lingua",
+  "module": "F01-ELEC-03 | Potenza ed energia elettrica",
+  "start": "Inizia",
+  "prev": "Indietro",
+  "next": "Avanti",
+  "validate": "Conferma",
+  "result": "Vedi il mio risultato",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "pauseAria": "Pausa: ferma le animazioni",
+  "resumeAria": "Riprendi le animazioni",
+  "stepOf": "Tappa {n} di {t}",
+  "progress": "Avanzamento della sfida",
+  "stDone": "completata",
+  "stCur": "in corso",
+  "stTodo": "da fare",
+  "introTitle": "Accetta la sfida di fine modulo",
+  "introLead": "Hai scoperto i concetti essenziali di questo modulo. Ora tocca a te metterli in pratica!",
+  "introCase": "Stai preparando schede su apparecchi elettrici: distinguere potenza ed energia, calcolare una potenza con P = U × I, calcolare un'energia in kWh convertendo le unità, stimare il costo di un consumo e controllare dei calcoli. La tua missione: giustificare ogni valore prima di confermarlo.",
+  "introMeta": "5 passaggi · 1 decisione per passaggio · P = U × I ed E = P × t al centro di ogni calcolo",
+  "introAlt": "Illustrazione: una presa da 230 V alimenta una lampada e un termosifone, e un contatore indica un consumo in kWh. Accanto, le formule P = U × I, con W = V × A, ed E = P × t, con kWh = kW × h.",
+  "situation": "Situazione",
+  "ok": "Risposta corretta",
+  "ko": "Risposta errata",
+  "remember": "Da ricordare",
+  "needAnswer": "Rispondi, poi conferma per continuare.",
+  "selected": "Selezionato",
+  "notSel": "Non selezionato",
+  "hDrag": "Trascina una carta su una zona, oppure selezionala e scegli poi la zona.",
+  "hMulti": "Più risposte possibili.",
+  "hOrder": "Usa i pulsanti Su e Giù per ordinare le fasi.",
+  "hSpots": "Più punti possibili: selezionali sullo schema.",
+  "up": "Su",
+  "down": "Giù",
+  "moved": "«{l}» spostata in posizione {n}.",
+  "legend": "Punti",
+  "selNone": "Nessun punto selezionato",
+  "choose": "Scegli…",
+  "zoneEmpty": "Inserisci una carta",
+  "data": "Dati",
+  "labelSel": "Carta «{l}» selezionata. Ora scegli una zona.",
+  "placed": "«{l}» inserita in «{z}».",
+  "removed": "Zona «{z}» svuotata.",
+  "finalTitle": "Il tuo risultato",
+  "score": "Punteggio",
+  "rate": "Percentuale di successo",
+  "passed": "Tappe superate",
+  "toReview": "Concetti da ripassare",
+  "noneReview": "Nessuno: padroneggi tutti i concetti.",
+  "lvl3t": "Padronanza solida",
+  "lvl3m": "Ottimo lavoro: distingui potenza ed energia, calcoli una potenza con P = U × I e un'energia con E = P × t convertendo le unità, e stimi il costo di un consumo.",
+  "lvl2t": "Conoscenze soddisfacenti, alcuni concetti da consolidare",
+  "lvl2m": "Buona base. Ripassa i concetti segnalati prima di proseguire il percorso.",
+  "lvl1t": "Ripasso consigliato",
+  "lvl1m": "Riprendi le sequenze legate ai concetti da ripassare, poi affronta di nuovo la sfida.",
+  "review": "Rivedi le mie risposte",
+  "restart": "Ricomincia la sfida",
+  "back": "Torna al risultato",
+  "reviewTitle": "Sintesi delle tue risposte",
+  "success": "Superata",
+  "fail": "Da ripassare",
+  "yours": "La tua risposta",
+  "expected": "Risposta attesa",
+  "noAnswer": "Nessuna risposta",
+  "step": "Tappa",
+  "page": "Pagina {n} di {t}",
+  "prevPage": "Pagina precedente",
+  "nextPage": "Pagina successiva",
+  "scoreAria": "Punteggio: {s} su {t}",
+  "multiAns": "{c} risposta/e corretta/e su {n} · {w} errore/i"
+ },
+ "steps": [
+  {
+   "title": "Potenza o energia?",
+   "sit": "Stai controllando i documenti di due termosifoni: la targhetta del primo e la scheda dei consumi del secondo, compilata da un collega. Vi compaiono sei valori.",
+   "q": "Classifica ogni valore: potenza, energia o nessuna delle due.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Potenza (W, kW)",
+    "Energia (Wh, kWh)",
+    "Nessuna delle due"
+   ],
+   "svg": {
+    "c1": "Targhetta",
+    "c2": "Scheda dei consumi"
+   },
+   "ok": "Potenza: 2 300 W e 1,5 kW, in watt e chilowatt. Energia: 6 kWh, in chilowattora. Nessuna delle due: 230 V è una tensione, 10 A una corrente, e 1,5 kW/h non è un'unità: l'energia si scrive in kWh, chilowatt moltiplicati per ore.",
+   "ko": "Affidati all'unità: W e kW indicano una potenza, qui 2 300 W e 1,5 kW; Wh e kWh un'energia, qui 6 kWh. 230 V è una tensione e 10 A una corrente. 1,5 kW/h è la trappola: questa unità non esiste, si scrive kWh, perché l'energia è una potenza moltiplicata per una durata.",
+   "key": "W o kW → potenza; Wh o kWh → energia, cioè potenza × tempo. V → tensione; A → corrente. L'unità kW/h non esiste.",
+   "notion": "Distinguere potenza ed energia",
+   "alt": "Due documenti. A sinistra, targhetta di un termosifone: 230 V, riferimento 1; 2 300 W, riferimento 2; 10 A, riferimento 3. A destra, scheda dei consumi di un secondo termosifone: 1,5 kW, riferimento 4; 6 kWh, riferimento 5; 1,5 kW/h, riferimento 6."
+  },
+  {
+   "title": "Calcolare una potenza con P = U × I",
+   "sit": "La potenza di un apparecchio è uguale alla tensione moltiplicata per la corrente: P = U × I, in watt, volt e ampere. Per trovare la corrente, si scrive I = P / U.",
+   "q": "Posiziona su ogni caso il valore adatto. Una carta è una trappola.",
+   "zones": [
+    "1 · P per 230 V e 10 A",
+    "2 · P per 12 V e 2,5 A",
+    "3 · I per 2 000 W a 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Potenza",
+    "known": "Noti",
+    "sought": "Incognita"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, arrotondato ai decimi. La carta 23 W è la trappola: è 230 / 10, una divisione al posto di una moltiplicazione.",
+   "ko": "La potenza è il prodotto della tensione per la corrente: 230 × 10 = 2 300 W e 12 × 2,5 = 30 W. Per la corrente, dividi la potenza per la tensione: 2 000 / 230 ≈ 8,7 A. La carta 23 W deriva da 230 / 10: una divisione al posto di una moltiplicazione.",
+   "key": "P = U × I, cioè W = V × A. Per la corrente: I = P / U. Arrotonda solo il risultato finale, ad esempio ai decimi: 8,7 A.",
+   "notion": "Calcolo della potenza P = U × I",
+   "alt": "A sinistra, la formula della potenza, P = U × I, le sue unità, W = V × A, e la sua forma I = P / U. A destra, tre casi numerati: 1, 230 V e 10 A, P da trovare; 2, 12 V e 2,5 A, P da trovare; 3, 2 000 W e 230 V, I da trovare."
+  },
+  {
+   "title": "Calcolare un'energia consumata",
+   "sit": "L'energia consumata dipende dalla potenza e dalla durata di funzionamento: E = P × t. Per ottenerla in kWh, esprimi la potenza in kW e la durata in ore.",
+   "q": "Scegli il valore esatto per ogni apparecchio.",
+   "groups": [
+    {
+     "label": "1. Termosifone da 1 500 W per 4 h: E = ?"
+    },
+    {
+     "label": "2. Bollitore da 2 000 W per 6 min: E = ?"
+    },
+    {
+     "label": "3. Lampada da 60 W per 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Ripasso",
+    "tip": "Convertire e calcolare"
+   },
+   "ok": "Termosifone: 1,5 kW × 4 h = 6 kWh. Bollitore: 6 min = 0,1 h, quindi 2 kW × 0,1 h = 0,2 kWh. Lampada: 0,06 kW × 5 h = 0,3 kWh, cioè 300 Wh. La potenza è convertita in kW e la durata in ore prima del calcolo.",
+   "ko": "Converti prima: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW e 6 min = 6 / 60 = 0,1 h. Poi: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Senza convertire i W in kW, il risultato è 1 000 volte troppo grande; e 6 min non valgono 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Per passare dai minuti alle ore, dividi per 60: 6 min = 0,1 h.",
+   "notion": "Calcolo dell'energia E = P × t",
+   "alt": "A sinistra, tre promemoria: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. A destra, tre casi: 1, 1 500 W per 4 h; 2, 2 000 W per 6 min; 3, 60 W per 5 h; energia E sconosciuta."
+  },
+  {
+   "title": "Stimare il costo di un consumo",
+   "sit": "Un termosifone da 1 500 W funziona per 4 h in serata. Per l'esercizio si usa un prezzo fittizio di 0,25 € al kWh: è un esempio, non una tariffa reale.",
+   "q": "Seleziona sullo schema il costo di questo consumo.",
+   "svg": {
+    "dev": "Stufa",
+    "pow": "Potenza",
+    "dur": "Durata",
+    "price": "Prezzo (esempio)",
+    "cost": "Costo"
+   },
+   "ok": "Energia: 1,5 kW × 4 h = 6 kWh. Costo: 6 kWh × 0,25 €/kWh = 1,50 €, con il prezzo fittizio dell'esempio. Si moltiplica l'energia consumata, e non la potenza, per il prezzo del kWh.",
+   "ko": "Calcola prima l'energia in kWh: 1 500 W = 1,5 kW, e 1,5 × 4 = 6 kWh. Moltiplica poi per il prezzo dell'esempio: 6 × 0,25 = 1,50 €. 1 500 € deriva da 6 000 Wh × 0,25, senza conversione in kWh; 24 € deriva da una divisione, 6 / 0,25.",
+   "key": "Costo = energia consumata (kWh) × prezzo del kWh. Si paga l'energia, non la potenza. Qui, il prezzo di 0,25 €/kWh è solo un esempio.",
+   "notion": "Consumo e costo",
+   "alt": "Scheda di calcolo: termosifone, potenza 1 500 W, durata 4 h, prezzo dell'esempio 0,25 € al kWh, costo sconosciuto. A destra, tre valori tra cui scegliere: 24 €, 1 500 € e 1,50 €."
+  },
+  {
+   "title": "Individuare gli errori di calcolo",
+   "sit": "Un collega ha compilato una scheda con sei calcoli di potenza ed energia. Alcuni sono sbagliati: confusione tra potenza ed energia, oppure conversione dimenticata, da W a kW o da minuti a ore.",
+   "q": "Seleziona sulla scheda tutti i calcoli che contengono un errore.",
+   "items": [
+    "A · Lampada da 100 W per 3 h: E = 100 × 3 = 300 W",
+    "B · Apparecchio a 230 V attraversato da 5 A: P = 230 × 5 = 1 150 W",
+    "C · Forno da 2,5 kW per 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Asciugacapelli da 1 800 W per 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Termosifone da 2 000 W per 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Bollitore da 2 kW per 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Calcolo A: lampada da 100 W per 3 h, E = 100 × 3 = 300 W.",
+    "Calcolo B: 230 V e 5 A, P = 230 × 5 = 1 150 W.",
+    "Calcolo C: forno da 2,5 kW per 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Calcolo D: asciugacapelli da 1 800 W per 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Calcolo E: termosifone da 2 000 W per 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Calcolo F: bollitore da 2 kW per 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Tre calcoli sono sbagliati: A, D ed E. In A, il risultato è un'energia: 300 Wh, e non 300 W. In D, i minuti non sono stati convertiti: E = 1 800 × 10 / 60 = 300 Wh. In E, i watt non sono stati convertiti: 2 kW × 3 h = 6 kWh, e non 6 000 kWh.",
+   "ko": "I calcoli sbagliati sono A, D ed E. A confonde potenza ed energia: 300 Wh, e non 300 W. D dimentica di convertire i minuti in ore: 1 800 × 10 / 60 = 300 Wh, cioè 0,3 kWh. E dimentica di convertire i watt: 6 000 Wh = 6 kWh. B, C ed F sono corretti.",
+   "key": "Prima di confermare, controlla tre punti: un'energia si esprime in Wh o in kWh; la durata è in ore; la potenza è in kW se vuoi un risultato in kWh.",
+   "notion": "Controllo di un calcolo",
+   "alt": "Scheda di sei calcoli, da A a F. A: 100 W per 3 h, E = 100 × 3 = 300 W. B: 230 V e 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW per 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W per 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W per 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW per 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+ro: {
+ "name": "Română",
+ "ui": {
+  "lang": "Limbă",
+  "module": "F01-ELEC-03 | Puterea și energia electrică",
+  "start": "Începe",
+  "prev": "Înapoi",
+  "next": "Următorul",
+  "validate": "Validează",
+  "result": "Vezi rezultatul meu",
+  "pause": "Pauză",
+  "resume": "Reia",
+  "pauseAria": "Pauză: oprește animațiile",
+  "resumeAria": "Reia animațiile",
+  "stepOf": "Etapa {n} din {t}",
+  "progress": "Progresul provocării",
+  "stDone": "finalizată",
+  "stCur": "în curs",
+  "stTodo": "urmează",
+  "introTitle": "Acceptă provocarea de final de modul",
+  "introLead": "Ai descoperit noțiunile esențiale ale acestui modul. Acum este rândul tău să le pui în practică!",
+  "introCase": "Pregătești fișe despre aparate electrice: deosebești puterea de energie, calculezi puterea cu P = U × I, calculezi energia în kWh convertind unitățile, estimezi costul unui consum și verifici calcule. Misiunea ta: justifică fiecare valoare înainte de a o valida.",
+  "introMeta": "5 etape · 1 decizie pe etapă · P = U × I și E = P × t în centrul fiecărui calcul",
+  "introAlt": "Ilustrație: o priză de 230 V alimentează o lampă și un radiator, iar un contor afișează un consum în kWh. Alături, formulele P = U × I, cu W = V × A, și E = P × t, cu kWh = kW × h.",
+  "situation": "Situație",
+  "ok": "Răspuns corect",
+  "ko": "Răspuns incorect",
+  "remember": "De reținut",
+  "needAnswer": "Răspunde, apoi validează pentru a continua.",
+  "selected": "Selectat",
+  "notSel": "Neselectat",
+  "hDrag": "Trage un card pe o zonă sau selectează-l și alege apoi zona.",
+  "hMulti": "Sunt posibile mai multe răspunsuri.",
+  "hOrder": "Folosește butoanele Sus și Jos pentru a ordona etapele.",
+  "hSpots": "Sunt posibile mai multe repere: selectează-le pe schemă.",
+  "up": "Sus",
+  "down": "Jos",
+  "moved": "„{l}” mutată pe poziția {n}.",
+  "legend": "Repere",
+  "selNone": "Niciun reper selectat",
+  "choose": "Alege…",
+  "zoneEmpty": "Plasează un card",
+  "data": "Date",
+  "labelSel": "Cardul „{l}” a fost selectat. Alege acum o zonă.",
+  "placed": "„{l}” plasat în „{z}”.",
+  "removed": "Zona „{z}” a fost golită.",
+  "finalTitle": "Rezultatul tău",
+  "score": "Scor",
+  "rate": "Rată de reușită",
+  "passed": "Etape reușite",
+  "toReview": "Noțiuni de recapitulat",
+  "noneReview": "Niciuna: stăpânești toate noțiunile.",
+  "lvl3t": "Stăpânire solidă",
+  "lvl3m": "Muncă excelentă: deosebești puterea de energie, calculezi puterea cu P = U × I și energia cu E = P × t convertind unitățile și estimezi costul unui consum.",
+  "lvl2t": "Cunoștințe satisfăcătoare, câteva noțiuni de consolidat",
+  "lvl2m": "Bază bună. Recapitulează noțiunile semnalate înainte de a continua parcursul.",
+  "lvl1t": "Recapitulare recomandată",
+  "lvl1m": "Reia secvențele legate de noțiunile de recapitulat, apoi încearcă din nou provocarea.",
+  "review": "Revezi răspunsurile",
+  "restart": "Reia provocarea",
+  "back": "Înapoi la rezultat",
+  "reviewTitle": "Sinteza răspunsurilor tale",
+  "success": "Reușită",
+  "fail": "De recapitulat",
+  "yours": "Răspunsul tău",
+  "expected": "Răspuns așteptat",
+  "noAnswer": "Fără răspuns",
+  "step": "Etapa",
+  "page": "Pagina {n} din {t}",
+  "prevPage": "Pagina anterioară",
+  "nextPage": "Pagina următoare",
+  "scoreAria": "Scor: {s} din {t}",
+  "multiAns": "{c} răspunsuri corecte din {n} · {w} erori"
+ },
+ "steps": [
+  {
+   "title": "Putere sau energie?",
+   "sit": "Verifici documentele a două radiatoare: placa indicatoare a primului și fișa de consum a celui de-al doilea, completată de un coleg. Pe ele apar șase valori.",
+   "q": "Clasifică fiecare valoare: putere, energie sau nici una, nici alta.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Putere (W, kW)",
+    "Energie (Wh, kWh)",
+    "Nici una, nici alta"
+   ],
+   "svg": {
+    "c1": "Placa indicatoare",
+    "c2": "Fișa de consum"
+   },
+   "ok": "Putere: 2 300 W și 1,5 kW, în wați și kilowați. Energie: 6 kWh, în kilowați-oră. Nici una, nici alta: 230 V este o tensiune, 10 A o intensitate, iar 1,5 kW/h nu este o unitate: energia se scrie în kWh, kilowați înmulțiți cu ore.",
+   "ko": "Ghidează-te după unitate: W și kW arată o putere, aici 2 300 W și 1,5 kW; Wh și kWh o energie, aici 6 kWh. 230 V este o tensiune, 10 A o intensitate. 1,5 kW/h e capcana: unitatea nu există, se scrie kWh, deoarece energia este o putere înmulțită cu o durată.",
+   "key": "W sau kW → putere; Wh sau kWh → energie, adică putere × durată. V → tensiune; A → intensitate. Unitatea kW/h nu există.",
+   "notion": "Deosebirea dintre putere și energie",
+   "alt": "Două documente. În stânga, placa indicatoare a unui radiator: 230 V, reperul 1; 2 300 W, reperul 2; 10 A, reperul 3. În dreapta, fișa de consum a celui de-al doilea radiator: 1,5 kW, reperul 4; 6 kWh, reperul 5; 1,5 kW/h, reperul 6."
+  },
+  {
+   "title": "Calculul puterii cu P = U × I",
+   "sit": "Puterea unui aparat este egală cu tensiunea înmulțită cu intensitatea: P = U × I, în wați, volți și amperi. Pentru intensitate se scrie I = P / U.",
+   "q": "Așază pe fiecare caz valoarea potrivită. O carte este o capcană.",
+   "zones": [
+    "1 · P pentru 230 V și 10 A",
+    "2 · P pentru 12 V și 2,5 A",
+    "3 · I pentru 2 000 W la 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Putere",
+    "known": "Cunoscute",
+    "sought": "Căutată"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, rotunjit la zecimi. Cartea 23 W este capcana: e 230 / 10, o împărțire în loc de înmulțire.",
+   "ko": "Puterea este produsul dintre tensiune și intensitate: 230 × 10 = 2 300 W și 12 × 2,5 = 30 W. Pentru intensitate, împarte puterea la tensiune: 2 000 / 230 ≈ 8,7 A. Cartea 23 W vine din 230 / 10: o împărțire în loc de înmulțire.",
+   "key": "P = U × I, adică W = V × A. Pentru intensitate: I = P / U. Rotunjește doar rezultatul final, de exemplu la zecimi: 8,7 A.",
+   "notion": "Calculul puterii P = U × I",
+   "alt": "În stânga, formula puterii, P = U × I, unitățile, W = V × A, și forma I = P / U. În dreapta, trei cazuri numerotate: 1, 230 V și 10 A, P căutată; 2, 12 V și 2,5 A, P căutată; 3, 2 000 W și 230 V, I căutată."
+  },
+  {
+   "title": "Calculul energiei consumate",
+   "sit": "Energia consumată depinde de putere și de durata de funcționare: E = P × t. Pentru a o obține în kWh, exprimă puterea în kW și durata în ore.",
+   "q": "Alege valoarea exactă pentru fiecare aparat.",
+   "groups": [
+    {
+     "label": "1. Radiator de 1 500 W timp de 4 h: E = ?"
+    },
+    {
+     "label": "2. Fierbător de 2 000 W timp de 6 min: E = ?"
+    },
+    {
+     "label": "3. Lampă de 60 W timp de 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Amintiri",
+    "tip": "Convertește, apoi calculează"
+   },
+   "ok": "Radiator: 1,5 kW × 4 h = 6 kWh. Fierbător: 6 min = 0,1 h, deci 2 kW × 0,1 h = 0,2 kWh. Lampă: 0,06 kW × 5 h = 0,3 kWh, adică 300 Wh. Puterea se convertește în kW și durata în ore înainte de calcul.",
+   "ko": "Convertește mai întâi: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW și 6 min = 6 / 60 = 0,1 h. Apoi: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Fără conversia W în kW, rezultatul e de 1 000 de ori prea mare; iar 6 min nu fac 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Pentru a trece din minute în ore, împarte la 60: 6 min = 0,1 h.",
+   "notion": "Calculul energiei E = P × t",
+   "alt": "În stânga, trei amintiri: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. În dreapta, trei cazuri: 1, 1 500 W timp de 4 h; 2, 2 000 W timp de 6 min; 3, 60 W timp de 5 h; energia E este necunoscută."
+  },
+  {
+   "title": "Estimarea costului unui consum",
+   "sit": "Un radiator de 1 500 W funcționează 4 h seara. Pentru exercițiu folosim un preț fictiv de 0,25 € pe kWh: este un exemplu, nu un tarif real.",
+   "q": "Selectează pe schemă costul acestui consum.",
+   "svg": {
+    "dev": "Radiator",
+    "pow": "Putere",
+    "dur": "Durată",
+    "price": "Preț (exemplu)",
+    "cost": "Cost"
+   },
+   "ok": "Energie: 1,5 kW × 4 h = 6 kWh. Cost: 6 kWh × 0,25 €/kWh = 1,50 €, cu prețul fictiv din exemplu. Se înmulțește energia consumată, nu puterea, cu prețul kWh.",
+   "ko": "Calculează mai întâi energia în kWh: 1 500 W = 1,5 kW, iar 1,5 × 4 = 6 kWh. Apoi înmulțește cu prețul din exemplu: 6 × 0,25 = 1,50 €. 1 500 € vine din 6 000 Wh × 0,25, fără conversie în kWh; 24 € vine dintr-o împărțire, 6 / 0,25.",
+   "key": "Cost = energie consumată (kWh) × prețul kWh. Se plătește energia, nu puterea. Aici, prețul de 0,25 €/kWh este doar un exemplu.",
+   "notion": "Consum și cost",
+   "alt": "Fișă de calcul: radiator, putere 1 500 W, durată 4 h, preț de exemplu 0,25 € pe kWh, cost necunoscut. În dreapta, trei valori de ales: 24 €, 1 500 € și 1,50 €."
+  },
+  {
+   "title": "Depistarea erorilor de calcul",
+   "sit": "Un coleg a completat o fișă cu șase calcule de putere și energie. Unele sunt greșite: confuzie între putere și energie sau conversie uitată, din W în kW ori din minute în ore.",
+   "q": "Selectează pe fișă toate calculele care conțin o eroare.",
+   "items": [
+    "A · Lampă de 100 W timp de 3 h: E = 100 × 3 = 300 W",
+    "B · Aparat la 230 V străbătut de 5 A: P = 230 × 5 = 1 150 W",
+    "C · Cuptor de 2,5 kW timp de 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Uscător de păr de 1 800 W timp de 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Radiator de 2 000 W timp de 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Fierbător de 2 kW timp de 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Calcul A: lampă de 100 W timp de 3 h, E = 100 × 3 = 300 W.",
+    "Calcul B: 230 V și 5 A, P = 230 × 5 = 1 150 W.",
+    "Calcul C: cuptor de 2,5 kW timp de 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Calcul D: uscător de păr de 1 800 W timp de 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Calcul E: radiator de 2 000 W timp de 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Calcul F: fierbător de 2 kW timp de 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Trei calcule sunt greșite: A, D și E. La A, rezultatul este o energie: 300 Wh, nu 300 W. La D, minutele nu au fost convertite: E = 1 800 × 10 / 60 = 300 Wh. La E, wații nu au fost convertiți: 2 kW × 3 h = 6 kWh, nu 6 000 kWh.",
+   "ko": "Calculele greșite sunt A, D și E. A confundă puterea cu energia: 300 Wh, nu 300 W. D uită să convertească minutele în ore: 1 800 × 10 / 60 = 300 Wh, adică 0,3 kWh. E uită să convertească wații: 6 000 Wh = 6 kWh. B, C și F sunt corecte.",
+   "key": "Înainte de validare, verifică trei puncte: o energie se exprimă în Wh sau kWh; durata este în ore; puterea este în kW dacă vrei rezultat în kWh.",
+   "notion": "Verificarea unui calcul",
+   "alt": "Fișă cu șase calcule, A–F. A: 100 W timp de 3 h, E = 100 × 3 = 300 W. B: 230 V și 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW timp de 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W timp de 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W timp de 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW timp de 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+pl: {
+ "name": "Polski",
+ "ui": {
+  "lang": "Język",
+  "module": "F01-ELEC-03 | Moc i energia elektryczna",
+  "start": "Rozpocznij",
+  "prev": "Wstecz",
+  "next": "Dalej",
+  "validate": "Zatwierdź",
+  "result": "Zobacz mój wynik",
+  "pause": "Pauza",
+  "resume": "Wznów",
+  "pauseAria": "Pauza: wstrzymaj animacje",
+  "resumeAria": "Wznów animacje",
+  "stepOf": "Etap {n} z {t}",
+  "progress": "Postęp wyzwania",
+  "stDone": "ukończony",
+  "stCur": "bieżący",
+  "stTodo": "następny",
+  "introTitle": "Podejmij wyzwanie na zakończenie modułu",
+  "introLead": "Znasz już najważniejsze zagadnienia tego modułu. Teraz czas zastosować je w praktyce!",
+  "introCase": "Przygotowujesz karty urządzeń elektrycznych: odróżniasz moc od energii, liczysz moc ze wzoru P = U × I, liczysz energię w kWh po zamianie jednostek, szacujesz koszt zużycia i sprawdzasz obliczenia. Twoje zadanie: uzasadnij każdą wartość, zanim ją zatwierdzisz.",
+  "introMeta": "5 etapów · 1 decyzja na etap · P = U × I i E = P × t w każdym obliczeniu",
+  "introAlt": "Ilustracja: gniazdko 230 V zasila lampę i grzejnik, a licznik pokazuje zużycie w kWh. Obok wzory P = U × I, gdzie W = V × A, oraz E = P × t, gdzie kWh = kW × h.",
+  "situation": "Sytuacja",
+  "ok": "Dobra odpowiedź",
+  "ko": "Błędna odpowiedź",
+  "remember": "Do zapamiętania",
+  "needAnswer": "Odpowiedz, a następnie zatwierdź, aby przejść dalej.",
+  "selected": "Wybrano",
+  "notSel": "Nie wybrano",
+  "hDrag": "Przeciągnij kartę na strefę albo wybierz ją, a potem wskaż strefę.",
+  "hMulti": "Możliwych jest kilka odpowiedzi.",
+  "hOrder": "Użyj przycisków W górę i W dół, aby uporządkować etapy.",
+  "hSpots": "Możliwych jest kilka punktów: zaznacz je na schemacie.",
+  "up": "W górę",
+  "down": "W dół",
+  "moved": "„{l}” przeniesiono na pozycję {n}.",
+  "legend": "Punkty",
+  "selNone": "Nie wybrano żadnego punktu",
+  "choose": "Wybierz…",
+  "zoneEmpty": "Upuść kartę",
+  "data": "Dane",
+  "labelSel": "Wybrano kartę „{l}”. Teraz wskaż strefę.",
+  "placed": "„{l}” umieszczono w strefie „{z}”.",
+  "removed": "Strefa „{z}” opróżniona.",
+  "finalTitle": "Twój wynik",
+  "score": "Wynik",
+  "rate": "Skuteczność",
+  "passed": "Zaliczone etapy",
+  "toReview": "Zagadnienia do powtórki",
+  "noneReview": "Brak: wszystkie zagadnienia opanowane.",
+  "lvl3t": "Solidne opanowanie",
+  "lvl3m": "Świetna praca: odróżniasz moc od energii, liczysz moc ze wzoru P = U × I i energię ze wzoru E = P × t po zamianie jednostek oraz szacujesz koszt zużycia.",
+  "lvl2t": "Zadowalająca wiedza, kilka zagadnień do utrwalenia",
+  "lvl2m": "Dobra podstawa. Powtórz wskazane zagadnienia, zanim przejdziesz dalej.",
+  "lvl1t": "Zalecana powtórka",
+  "lvl1m": "Wróć do sekwencji związanych z zagadnieniami do powtórki, a potem ponownie podejmij wyzwanie.",
+  "review": "Przejrzyj odpowiedzi",
+  "restart": "Zacznij od nowa",
+  "back": "Powrót do wyniku",
+  "reviewTitle": "Podsumowanie odpowiedzi",
+  "success": "Zaliczony",
+  "fail": "Do powtórki",
+  "yours": "Twoja odpowiedź",
+  "expected": "Oczekiwana odpowiedź",
+  "noAnswer": "Brak odpowiedzi",
+  "step": "Etap",
+  "page": "Strona {n} z {t}",
+  "prevPage": "Poprzednia strona",
+  "nextPage": "Następna strona",
+  "scoreAria": "Wynik: {s} z {t}",
+  "multiAns": "Poprawne: {c} z {n} · błędy: {w}"
+ },
+ "steps": [
+  {
+   "title": "Moc czy energia?",
+   "sit": "Sprawdzasz dokumenty dwóch grzejników: tabliczkę znamionową pierwszego i kartę zużycia drugiego, wypełnioną przez kolegę. Widnieje na nich sześć wartości.",
+   "q": "Przypisz każdą wartość: moc, energia albo żadne z nich.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Moc (W, kW)",
+    "Energia (Wh, kWh)",
+    "Żadne z nich"
+   ],
+   "svg": {
+    "c1": "Tabliczka znamionowa",
+    "c2": "Karta zużycia"
+   },
+   "ok": "Moc: 2 300 W i 1,5 kW, czyli waty i kilowaty. Energia: 6 kWh, czyli kilowatogodziny. Żadne z nich: 230 V to napięcie, 10 A to natężenie, a 1,5 kW/h nie jest jednostką: energię zapisuje się w kWh, czyli kilowaty razy godziny.",
+   "ko": "Kieruj się jednostką: W i kW oznaczają moc, tu 2 300 W i 1,5 kW; Wh i kWh energię, tu 6 kWh. 230 V to napięcie, 10 A to natężenie. Pułapką jest 1,5 kW/h: taka jednostka nie istnieje, pisze się kWh, bo energia to moc razy czas.",
+   "key": "W lub kW → moc; Wh lub kWh → energia, czyli moc × czas. V → napięcie; A → natężenie. Jednostka kW/h nie istnieje.",
+   "notion": "Odróżnianie mocy od energii",
+   "alt": "Dwa dokumenty. Po lewej tabliczka znamionowa grzejnika: 230 V, punkt 1; 2 300 W, punkt 2; 10 A, punkt 3. Po prawej karta zużycia drugiego grzejnika: 1,5 kW, punkt 4; 6 kWh, punkt 5; 1,5 kW/h, punkt 6."
+  },
+  {
+   "title": "Obliczanie mocy ze wzoru P = U × I",
+   "sit": "Moc urządzenia to napięcie razy natężenie: P = U × I, w watach, woltach i amperach. Natężenie wyznaczysz ze wzoru I = P / U.",
+   "q": "Dopasuj do każdego przypadku właściwą wartość. Jedna karta jest pułapką.",
+   "zones": [
+    "1 · P dla 230 V i 10 A",
+    "2 · P dla 12 V i 2,5 A",
+    "3 · I dla 2 000 W przy 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Moc",
+    "known": "Dane",
+    "sought": "Szukana"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, po zaokrągleniu do części dziesiątych. Karta 23 W to pułapka: to 230 / 10, dzielenie zamiast mnożenia.",
+   "ko": "Moc to iloczyn napięcia i natężenia: 230 × 10 = 2 300 W oraz 12 × 2,5 = 30 W. Aby obliczyć natężenie, podziel moc przez napięcie: 2 000 / 230 ≈ 8,7 A. Karta 23 W wynika z 230 / 10: dzielenia zamiast mnożenia.",
+   "key": "P = U × I, czyli W = V × A. Natężenie: I = P / U. Zaokrąglaj tylko wynik końcowy, np. do części dziesiątych: 8,7 A.",
+   "notion": "Obliczanie mocy P = U × I",
+   "alt": "Po lewej wzór na moc P = U × I, jednostki W = V × A i postać I = P / U. Po prawej trzy ponumerowane przypadki: 1, 230 V i 10 A, szukane P; 2, 12 V i 2,5 A, szukane P; 3, 2 000 W i 230 V, szukane I."
+  },
+  {
+   "title": "Obliczanie zużytej energii",
+   "sit": "Zużyta energia zależy od mocy i czasu pracy: E = P × t. Aby otrzymać kWh, wyraź moc w kW, a czas w godzinach.",
+   "q": "Wybierz poprawną wartość dla każdego urządzenia.",
+   "groups": [
+    {
+     "label": "1. Grzejnik 1 500 W przez 4 h: E = ?"
+    },
+    {
+     "label": "2. Czajnik 2 000 W przez 6 min: E = ?"
+    },
+    {
+     "label": "3. Lampa 60 W przez 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Wzory",
+    "tip": "Najpierw zamień, potem licz"
+   },
+   "ok": "Grzejnik: 1,5 kW × 4 h = 6 kWh. Czajnik: 6 min = 0,1 h, więc 2 kW × 0,1 h = 0,2 kWh. Lampa: 0,06 kW × 5 h = 0,3 kWh, czyli 300 Wh. Przed obliczeniem moc zamieniamy na kW, a czas na godziny.",
+   "ko": "Najpierw zamień: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW i 6 min = 6 / 60 = 0,1 h. Potem: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Bez zamiany W na kW wynik jest 1 000 razy za duży, a 6 min to nie 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Aby zamienić minuty na godziny, podziel przez 60: 6 min = 0,1 h.",
+   "notion": "Obliczanie energii E = P × t",
+   "alt": "Po lewej trzy przypomnienia: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. Po prawej trzy przypadki: 1, 1 500 W przez 4 h; 2, 2 000 W przez 6 min; 3, 60 W przez 5 h; energia E nieznana."
+  },
+  {
+   "title": "Szacowanie kosztu zużycia",
+   "sit": "Grzejnik 1 500 W pracuje 4 h wieczorem. W ćwiczeniu przyjmujemy fikcyjną cenę 0,25 € za kWh: to przykład, nie rzeczywista taryfa.",
+   "q": "Zaznacz na schemacie koszt tego zużycia.",
+   "svg": {
+    "dev": "Grzejnik",
+    "pow": "Moc",
+    "dur": "Czas",
+    "price": "Cena (przykład)",
+    "cost": "Koszt"
+   },
+   "ok": "Energia: 1,5 kW × 4 h = 6 kWh. Koszt: 6 kWh × 0,25 €/kWh = 1,50 €, przy fikcyjnej cenie z przykładu. Cenę kWh mnożymy przez zużytą energię, a nie przez moc.",
+   "ko": "Najpierw oblicz energię w kWh: 1 500 W = 1,5 kW, a 1,5 × 4 = 6 kWh. Potem pomnóż przez cenę z przykładu: 6 × 0,25 = 1,50 €. 1 500 € wynika z 6 000 Wh × 0,25, bez zamiany na kWh; 24 € z dzielenia, 6 / 0,25.",
+   "key": "Koszt = zużyta energia (kWh) × cena kWh. Płacimy za energię, nie za moc. Tu cena 0,25 €/kWh to tylko przykład.",
+   "notion": "Zużycie i koszt",
+   "alt": "Karta obliczeń: grzejnik, moc 1 500 W, czas 4 h, cena przykładowa 0,25 € za kWh, koszt nieznany. Po prawej trzy wartości do wyboru: 24 €, 1 500 € i 1,50 €."
+  },
+  {
+   "title": "Wykrywanie błędów w obliczeniach",
+   "sit": "Kolega wypełnił kartę z sześcioma obliczeniami mocy i energii. Część jest błędna: pomylono moc z energią albo pominięto zamianę W na kW lub minut na godziny.",
+   "q": "Zaznacz na karcie wszystkie obliczenia zawierające błąd.",
+   "items": [
+    "A · Lampa 100 W przez 3 h: E = 100 × 3 = 300 W",
+    "B · Urządzenie 230 V, przez które płynie 5 A: P = 230 × 5 = 1 150 W",
+    "C · Piekarnik 2,5 kW przez 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Suszarka 1 800 W przez 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Grzejnik 2 000 W przez 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Czajnik 2 kW przez 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Obliczenie A: lampa 100 W przez 3 h, E = 100 × 3 = 300 W.",
+    "Obliczenie B: 230 V i 5 A, P = 230 × 5 = 1 150 W.",
+    "Obliczenie C: piekarnik 2,5 kW przez 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Obliczenie D: suszarka 1 800 W przez 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Obliczenie E: grzejnik 2 000 W przez 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Obliczenie F: czajnik 2 kW przez 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Błędne są trzy obliczenia: A, D i E. W A wynik to energia: 300 Wh, a nie 300 W. W D nie zamieniono minut: E = 1 800 × 10 / 60 = 300 Wh. W E nie zamieniono watów: 2 kW × 3 h = 6 kWh, a nie 6 000 kWh.",
+   "ko": "Błędne są A, D i E. A myli moc z energią: 300 Wh, a nie 300 W. D nie zamienia minut na godziny: 1 800 × 10 / 60 = 300 Wh, czyli 0,3 kWh. E nie zamienia watów: 6 000 Wh = 6 kWh. B, C i F są poprawne.",
+   "key": "Przed zatwierdzeniem sprawdź trzy rzeczy: energię wyraża się w Wh lub kWh; czas jest w godzinach; moc jest w kW, jeśli chcesz wynik w kWh.",
+   "notion": "Kontrola obliczeń",
+   "alt": "Karta sześciu obliczeń, A–F. A: 100 W przez 3 h, E = 100 × 3 = 300 W. B: 230 V i 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW przez 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W przez 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W przez 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW przez 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+nl: {
+ "name": "Nederlands",
+ "ui": {
+  "lang": "Taal",
+  "module": "F01-ELEC-03 | Elektrisch vermogen en energie",
+  "start": "Beginnen",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "validate": "Bevestigen",
+  "result": "Bekijk mijn resultaat",
+  "pause": "Pauzeren",
+  "resume": "Hervatten",
+  "pauseAria": "Pauzeren: animaties stoppen",
+  "resumeAria": "Animaties hervatten",
+  "stepOf": "Stap {n} van {t}",
+  "progress": "Voortgang van de uitdaging",
+  "stDone": "voltooid",
+  "stCur": "bezig",
+  "stTodo": "nog te doen",
+  "introTitle": "Ga de eindopdracht van de module aan",
+  "introLead": "Je hebt de belangrijkste begrippen van deze module ontdekt. Nu is het jouw beurt om ze in de praktijk te brengen!",
+  "introCase": "Je maakt fiches over elektrische apparaten: vermogen en energie onderscheiden, een vermogen berekenen met P = U × I, een energie in kWh berekenen door eenheden om te zetten, de kosten van een verbruik schatten en berekeningen controleren. Jouw opdracht: elke waarde verantwoorden voordat je haar bevestigt.",
+  "introMeta": "5 stappen · 1 beslissing per stap · P = U × I en E = P × t in elke berekening",
+  "introAlt": "Illustratie: een stopcontact van 230 V voedt een lamp en een radiator, en een meter toont een verbruik in kWh. Ernaast de formules P = U × I, met W = V × A, en E = P × t, met kWh = kW × h.",
+  "situation": "Situatie",
+  "ok": "Juist antwoord",
+  "ko": "Onjuist antwoord",
+  "remember": "Om te onthouden",
+  "needAnswer": "Beantwoord de vraag en bevestig om verder te gaan.",
+  "selected": "Geselecteerd",
+  "notSel": "Niet geselecteerd",
+  "hDrag": "Sleep een kaart naar een zone, of selecteer ze en kies daarna de zone.",
+  "hMulti": "Meerdere antwoorden mogelijk.",
+  "hOrder": "Gebruik de knoppen Omhoog en Omlaag om de stappen te ordenen.",
+  "hSpots": "Meerdere markeringen mogelijk: selecteer ze op het schema.",
+  "up": "Omhoog",
+  "down": "Omlaag",
+  "moved": "‘{l}’ verplaatst naar positie {n}.",
+  "legend": "Markeringen",
+  "selNone": "Geen markering geselecteerd",
+  "choose": "Kiezen…",
+  "zoneEmpty": "Plaats een kaart",
+  "data": "Gegevens",
+  "labelSel": "Kaart ‘{l}’ geselecteerd. Kies nu een zone.",
+  "placed": "‘{l}’ geplaatst in ‘{z}’.",
+  "removed": "Zone ‘{z}’ leeggemaakt.",
+  "finalTitle": "Jouw resultaat",
+  "score": "Score",
+  "rate": "Slagingspercentage",
+  "passed": "Geslaagde stappen",
+  "toReview": "Te herhalen begrippen",
+  "noneReview": "Geen: je beheerst alle begrippen.",
+  "lvl3t": "Grondige beheersing",
+  "lvl3m": "Uitstekend werk: je onderscheidt vermogen en energie, berekent een vermogen met P = U × I en een energie met E = P × t door eenheden om te zetten, en schat de kosten van een verbruik.",
+  "lvl2t": "Voldoende kennis, enkele begrippen om te versterken",
+  "lvl2m": "Goede basis. Herhaal de aangegeven begrippen voordat je verdergaat met het traject.",
+  "lvl1t": "Herhaling aanbevolen",
+  "lvl1m": "Neem de sequenties over de te herhalen begrippen opnieuw door en ga daarna de uitdaging opnieuw aan.",
+  "review": "Mijn antwoorden bekijken",
+  "restart": "Uitdaging opnieuw starten",
+  "back": "Terug naar resultaat",
+  "reviewTitle": "Overzicht van je antwoorden",
+  "success": "Geslaagd",
+  "fail": "Te herhalen",
+  "yours": "Jouw antwoord",
+  "expected": "Verwacht antwoord",
+  "noAnswer": "Geen antwoord",
+  "step": "Stap",
+  "page": "Pagina {n} van {t}",
+  "prevPage": "Vorige pagina",
+  "nextPage": "Volgende pagina",
+  "scoreAria": "Score: {s} van {t}",
+  "multiAns": "{c} juist(e) antwoord(en) van {n} · {w} fout(en)"
+ },
+ "steps": [
+  {
+   "title": "Vermogen of energie?",
+   "sit": "Je controleert de documenten van twee radiatoren: het typeplaatje van de eerste en het verbruiksblad van de tweede, ingevuld door een collega. Er staan zes waarden op.",
+   "q": "Rangschik elke waarde: vermogen, energie of geen van beide.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Vermogen (W, kW)",
+    "Energie (Wh, kWh)",
+    "Geen van beide"
+   ],
+   "svg": {
+    "c1": "Typeplaatje",
+    "c2": "Verbruiksblad"
+   },
+   "ok": "Vermogen: 2 300 W en 1,5 kW, in watt en kilowatt. Energie: 6 kWh, in kilowattuur. Geen van beide: 230 V is een spanning, 10 A een stroomsterkte, en 1,5 kW/h is geen eenheid: energie schrijf je als kWh, kilowatt maal uren.",
+   "ko": "Let op de eenheid: W en kW wijzen op vermogen, hier 2 300 W en 1,5 kW; Wh en kWh op energie, hier 6 kWh. 230 V is een spanning en 10 A een stroomsterkte. 1,5 kW/h is de valstrik: die eenheid bestaat niet, je schrijft kWh, want energie is vermogen maal tijd.",
+   "key": "W of kW → vermogen; Wh of kWh → energie, dus vermogen × tijd. V → spanning; A → stroomsterkte. De eenheid kW/h bestaat niet.",
+   "notion": "Vermogen en energie onderscheiden",
+   "alt": "Twee documenten. Links het typeplaatje van een radiator: 230 V, markering 1; 2 300 W, markering 2; 10 A, markering 3. Rechts het verbruiksblad van een tweede radiator: 1,5 kW, markering 4; 6 kWh, markering 5; 1,5 kW/h, markering 6."
+  },
+  {
+   "title": "Een vermogen berekenen met P = U × I",
+   "sit": "Het vermogen van een apparaat is de spanning maal de stroomsterkte: P = U × I, in watt, volt en ampère. Voor de stroomsterkte schrijf je I = P / U.",
+   "q": "Plaats bij elk geval de passende waarde. Eén kaart is een valstrik.",
+   "zones": [
+    "1 · P voor 230 V en 10 A",
+    "2 · P voor 12 V en 2,5 A",
+    "3 · I voor 2 000 W bij 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Vermogen",
+    "known": "Gegeven",
+    "sought": "Gezocht"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, afgerond op tienden. De kaart 23 W is de valstrik: dat is 230 / 10, een deling in plaats van een vermenigvuldiging.",
+   "ko": "Vermogen is het product van spanning en stroomsterkte: 230 × 10 = 2 300 W en 12 × 2,5 = 30 W. Voor de stroomsterkte deel je het vermogen door de spanning: 2 000 / 230 ≈ 8,7 A. De kaart 23 W komt van 230 / 10: een deling in plaats van een vermenigvuldiging.",
+   "key": "P = U × I, dus W = V × A. Voor de stroomsterkte: I = P / U. Rond alleen het eindresultaat af, bijvoorbeeld op tienden: 8,7 A.",
+   "notion": "Vermogen berekenen met P = U × I",
+   "alt": "Links de formule voor vermogen, P = U × I, de eenheden, W = V × A, en de vorm I = P / U. Rechts drie genummerde gevallen: 1, 230 V en 10 A, P gezocht; 2, 12 V en 2,5 A, P gezocht; 3, 2 000 W en 230 V, I gezocht."
+  },
+  {
+   "title": "Verbruikte energie berekenen",
+   "sit": "De verbruikte energie hangt af van het vermogen en de werkingsduur: E = P × t. Voor kWh druk je het vermogen uit in kW en de tijd in uren.",
+   "q": "Kies de juiste waarde voor elk apparaat.",
+   "groups": [
+    {
+     "label": "1. Radiator van 1 500 W gedurende 4 h: E = ?"
+    },
+    {
+     "label": "2. Waterkoker van 2 000 W gedurende 6 min: E = ?"
+    },
+    {
+     "label": "3. Lamp van 60 W gedurende 5 h: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Formules",
+    "tip": "Eerst omzetten, dan rekenen"
+   },
+   "ok": "Radiator: 1,5 kW × 4 h = 6 kWh. Waterkoker: 6 min = 0,1 h, dus 2 kW × 0,1 h = 0,2 kWh. Lamp: 0,06 kW × 5 h = 0,3 kWh, ofwel 300 Wh. Vermogen gaat naar kW en tijd naar uren vóór de berekening.",
+   "ko": "Zet eerst om: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW en 6 min = 6 / 60 = 0,1 h. Dan: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Zonder W naar kW is het resultaat 1 000 keer te groot; en 6 min is geen 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Van minuten naar uren: deel door 60: 6 min = 0,1 h.",
+   "notion": "Energie berekenen met E = P × t",
+   "alt": "Links drie geheugensteuntjes: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. Rechts drie gevallen: 1, 1 500 W gedurende 4 h; 2, 2 000 W gedurende 6 min; 3, 60 W gedurende 5 h; energie E onbekend."
+  },
+  {
+   "title": "De kosten van een verbruik schatten",
+   "sit": "Een radiator van 1 500 W werkt 4 h op een avond. Voor de oefening gebruiken we een fictieve prijs van 0,25 € per kWh: een voorbeeld, geen echt tarief.",
+   "q": "Selecteer op het schema de kosten van dit verbruik.",
+   "svg": {
+    "dev": "Radiator",
+    "pow": "Vermogen",
+    "dur": "Duur",
+    "price": "Prijs (voorbeeld)",
+    "cost": "Kosten"
+   },
+   "ok": "Energie: 1,5 kW × 4 h = 6 kWh. Kosten: 6 kWh × 0,25 €/kWh = 1,50 €, met de fictieve prijs uit het voorbeeld. Je vermenigvuldigt de verbruikte energie, niet het vermogen, met de kWh-prijs.",
+   "ko": "Bereken eerst de energie in kWh: 1 500 W = 1,5 kW, en 1,5 × 4 = 6 kWh. Vermenigvuldig dan met de prijs uit het voorbeeld: 6 × 0,25 = 1,50 €. 1 500 € komt van 6 000 Wh × 0,25, zonder omzetting naar kWh; 24 € komt van een deling, 6 / 0,25.",
+   "key": "Kosten = verbruikte energie (kWh) × prijs per kWh. Je betaalt voor energie, niet voor vermogen. Hier is de prijs van 0,25 €/kWh slechts een voorbeeld.",
+   "notion": "Verbruik en kosten",
+   "alt": "Rekenblad: radiator, vermogen 1 500 W, duur 4 h, voorbeeldprijs 0,25 € per kWh, kosten onbekend. Rechts drie waarden om uit te kiezen: 24 €, 1 500 € en 1,50 €."
+  },
+  {
+   "title": "Rekenfouten opsporen",
+   "sit": "Een collega heeft een fiche met zes berekeningen van vermogen en energie ingevuld. Sommige zijn fout: vermogen en energie verward, of een omzetting vergeten, van W naar kW of van minuten naar uren.",
+   "q": "Selecteer op de fiche alle berekeningen met een fout.",
+   "items": [
+    "A · Lamp van 100 W gedurende 3 h: E = 100 × 3 = 300 W",
+    "B · Apparaat op 230 V met 5 A: P = 230 × 5 = 1 150 W",
+    "C · Oven van 2,5 kW gedurende 2 h: E = 2,5 × 2 = 5 kWh",
+    "D · Föhn van 1 800 W gedurende 10 min: E = 1 800 × 10 = 18 000 Wh",
+    "E · Radiator van 2 000 W gedurende 3 h: E = 2 000 × 3 = 6 000 kWh",
+    "F · Waterkoker van 2 kW gedurende 15 min: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Berekening A: lamp van 100 W gedurende 3 h, E = 100 × 3 = 300 W.",
+    "Berekening B: 230 V en 5 A, P = 230 × 5 = 1 150 W.",
+    "Berekening C: oven van 2,5 kW gedurende 2 h, E = 2,5 × 2 = 5 kWh.",
+    "Berekening D: föhn van 1 800 W gedurende 10 min, E = 1 800 × 10 = 18 000 Wh.",
+    "Berekening E: radiator van 2 000 W gedurende 3 h, E = 2 000 × 3 = 6 000 kWh.",
+    "Berekening F: waterkoker van 2 kW gedurende 15 min, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Drie berekeningen zijn fout: A, D en E. Bij A is het resultaat een energie: 300 Wh, geen 300 W. Bij D zijn de minuten niet omgezet: E = 1 800 × 10 / 60 = 300 Wh. Bij E zijn de watt niet omgezet: 2 kW × 3 h = 6 kWh, geen 6 000 kWh.",
+   "ko": "De foute berekeningen zijn A, D en E. A verwart vermogen en energie: 300 Wh, geen 300 W. D vergeet minuten naar uren om te zetten: 1 800 × 10 / 60 = 300 Wh, ofwel 0,3 kWh. E vergeet de watt om te zetten: 6 000 Wh = 6 kWh. B, C en F zijn juist.",
+   "key": "Controleer vóór het bevestigen drie punten: energie druk je uit in Wh of kWh; de tijd is in uren; het vermogen is in kW als je een resultaat in kWh wilt.",
+   "notion": "Een berekening controleren",
+   "alt": "Fiche met zes berekeningen, A tot F. A: 100 W gedurende 3 h, E = 100 × 3 = 300 W. B: 230 V en 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW gedurende 2 h, E = 2,5 × 2 = 5 kWh. D: 1 800 W gedurende 10 min, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W gedurende 3 h, E = 2 000 × 3 = 6 000 kWh. F: 2 kW gedurende 15 min, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+},
+de: {
+ "name": "Deutsch",
+ "ui": {
+  "lang": "Sprache",
+  "module": "F01-ELEC-03 | Elektrische Leistung und Energie",
+  "start": "Starten",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "validate": "Bestätigen",
+  "result": "Mein Ergebnis anzeigen",
+  "pause": "Pause",
+  "resume": "Fortsetzen",
+  "pauseAria": "Pause: Animationen anhalten",
+  "resumeAria": "Animationen fortsetzen",
+  "stepOf": "Schritt {n} von {t}",
+  "progress": "Fortschritt der Aufgabe",
+  "stDone": "abgeschlossen",
+  "stCur": "aktuell",
+  "stTodo": "ausstehend",
+  "introTitle": "Stellen Sie sich der Abschlussaufgabe des Moduls",
+  "introLead": "Sie haben die wesentlichen Inhalte dieses Moduls kennengelernt. Jetzt sind Sie an der Reihe, sie in die Praxis umzusetzen!",
+  "introCase": "Du erstellst Datenblätter zu Elektrogeräten: Leistung und Energie unterscheiden, eine Leistung mit P = U × I berechnen, eine Energie in kWh durch Umrechnen der Einheiten berechnen, die Kosten eines Verbrauchs schätzen und Rechnungen prüfen. Deine Aufgabe: Begründe jeden Wert, bevor du ihn bestätigst.",
+  "introMeta": "5 Schritte · 1 Entscheidung pro Schritt · P = U × I und E = P × t in jeder Rechnung",
+  "introAlt": "Illustration: Eine 230-V-Steckdose versorgt eine Lampe und einen Heizkörper, ein Zähler zeigt einen Verbrauch in kWh. Daneben die Formeln P = U × I mit W = V × A und E = P × t mit kWh = kW × h.",
+  "situation": "Situation",
+  "ok": "Richtige Antwort",
+  "ko": "Falsche Antwort",
+  "remember": "Merke",
+  "needAnswer": "Antworten Sie und bestätigen Sie, um fortzufahren.",
+  "selected": "Ausgewählt",
+  "notSel": "Nicht ausgewählt",
+  "hDrag": "Ziehen Sie eine Karte auf eine Zone, oder wählen Sie sie aus und wählen Sie dann die Zone.",
+  "hMulti": "Mehrere Antworten möglich.",
+  "hOrder": "Ordnen Sie die Schritte mit den Schaltflächen Nach oben und Nach unten.",
+  "hSpots": "Mehrere Punkte möglich: Wählen Sie sie im Schema aus.",
+  "up": "Nach oben",
+  "down": "Nach unten",
+  "moved": "„{l}“ an Position {n} verschoben.",
+  "legend": "Prüfpunkte",
+  "selNone": "Kein Punkt ausgewählt",
+  "choose": "Auswählen…",
+  "zoneEmpty": "Karte hier ablegen",
+  "data": "Daten",
+  "labelSel": "Karte „{l}“ ausgewählt. Wählen Sie jetzt eine Zone.",
+  "placed": "„{l}“ in „{z}“ abgelegt.",
+  "removed": "Zone „{z}“ geleert.",
+  "finalTitle": "Ihr Ergebnis",
+  "score": "Punktzahl",
+  "rate": "Erfolgsquote",
+  "passed": "Bestandene Schritte",
+  "toReview": "Zu wiederholende Inhalte",
+  "noneReview": "Keine: Sie beherrschen alle Inhalte.",
+  "lvl3t": "Sichere Beherrschung",
+  "lvl3m": "Hervorragende Arbeit: Du unterscheidest Leistung und Energie, berechnest eine Leistung mit P = U × I und eine Energie mit E = P × t durch Umrechnen der Einheiten und schätzt die Kosten eines Verbrauchs.",
+  "lvl2t": "Zufriedenstellende Kenntnisse, einige Inhalte zu festigen",
+  "lvl2m": "Gute Grundlage. Wiederholen Sie die markierten Inhalte, bevor Sie den Lernpfad fortsetzen.",
+  "lvl1t": "Wiederholung empfohlen",
+  "lvl1m": "Bearbeiten Sie die Sequenzen zu den markierten Inhalten erneut und stellen Sie sich dann noch einmal der Aufgabe.",
+  "review": "Meine Antworten ansehen",
+  "restart": "Aufgabe neu starten",
+  "back": "Zurück zum Ergebnis",
+  "reviewTitle": "Übersicht Ihrer Antworten",
+  "success": "Bestanden",
+  "fail": "Wiederholen",
+  "yours": "Ihre Antwort",
+  "expected": "Erwartete Antwort",
+  "noAnswer": "Keine Antwort",
+  "step": "Schritt",
+  "page": "Seite {n} von {t}",
+  "prevPage": "Vorherige Seite",
+  "nextPage": "Nächste Seite",
+  "scoreAria": "Punktzahl: {s} von {t}",
+  "multiAns": "{c} richtige Antwort(en) von {n} · {w} Fehler"
+ },
+ "steps": [
+  {
+   "title": "Leistung oder Energie?",
+   "sit": "Du prüfst die Unterlagen zweier Heizkörper: das Typenschild des ersten und das Verbrauchsblatt des zweiten, von einem Kollegen ausgefüllt. Es stehen sechs Werte darauf.",
+   "q": "Ordne jeden Wert zu: Leistung, Energie oder keines von beiden.",
+   "items": [
+    "1 · 230 V",
+    "2 · 2 300 W",
+    "3 · 10 A",
+    "4 · 1,5 kW",
+    "5 · 6 kWh",
+    "6 · 1,5 kW/h"
+   ],
+   "choices": [
+    "Leistung (W, kW)",
+    "Energie (Wh, kWh)",
+    "Keines von beiden"
+   ],
+   "svg": {
+    "c1": "Typenschild",
+    "c2": "Verbrauchsblatt"
+   },
+   "ok": "Leistung: 2 300 W und 1,5 kW, in Watt und Kilowatt. Energie: 6 kWh, in Kilowattstunden. Keines von beiden: 230 V ist eine Spannung, 10 A eine Stromstärke, und 1,5 kW/h ist keine Einheit: Energie schreibt man in kWh, Kilowatt mal Stunden.",
+   "ko": "Achte auf die Einheit: W und kW stehen für Leistung, hier 2 300 W und 1,5 kW; Wh und kWh für Energie, hier 6 kWh. 230 V ist eine Spannung, 10 A eine Stromstärke. 1,5 kW/h ist die Falle: Diese Einheit gibt es nicht, man schreibt kWh, denn Energie ist Leistung mal Zeit.",
+   "key": "W oder kW → Leistung; Wh oder kWh → Energie, also Leistung × Zeit. V → Spannung; A → Stromstärke. Die Einheit kW/h gibt es nicht.",
+   "notion": "Leistung und Energie unterscheiden",
+   "alt": "Zwei Dokumente. Links das Typenschild eines Heizkörpers: 230 V, Markierung 1; 2 300 W, Markierung 2; 10 A, Markierung 3. Rechts das Verbrauchsblatt eines zweiten Heizkörpers: 1,5 kW, Markierung 4; 6 kWh, Markierung 5; 1,5 kW/h, Markierung 6."
+  },
+  {
+   "title": "Leistung mit P = U × I berechnen",
+   "sit": "Die Leistung eines Geräts ist Spannung mal Stromstärke: P = U × I, in Watt, Volt und Ampere. Für die Stromstärke gilt I = P / U.",
+   "q": "Lege auf jeden Fall den passenden Wert. Eine Karte ist eine Falle.",
+   "zones": [
+    "1 · P für 230 V und 10 A",
+    "2 · P für 12 V und 2,5 A",
+    "3 · I für 2 000 W bei 230 V"
+   ],
+   "labels": [
+    "2 300 W",
+    "30 W",
+    "8,7 A",
+    "23 W"
+   ],
+   "svg": {
+    "base": "Leistung",
+    "known": "Gegeben",
+    "sought": "Gesucht"
+   },
+   "ok": "P = 230 V × 10 A = 2 300 W; P = 12 V × 2,5 A = 30 W; I = 2 000 W / 230 V ≈ 8,7 A, auf Zehntel gerundet. Die Karte 23 W ist die Falle: Das ist 230 / 10, eine Division statt einer Multiplikation.",
+   "ko": "Leistung ist das Produkt aus Spannung und Stromstärke: 230 × 10 = 2 300 W und 12 × 2,5 = 30 W. Für die Stromstärke teilst du die Leistung durch die Spannung: 2 000 / 230 ≈ 8,7 A. Die Karte 23 W stammt aus 230 / 10: eine Division statt einer Multiplikation.",
+   "key": "P = U × I, also W = V × A. Für die Stromstärke: I = P / U. Runde nur das Endergebnis, zum Beispiel auf Zehntel: 8,7 A.",
+   "notion": "Leistung berechnen mit P = U × I",
+   "alt": "Links die Formel für die Leistung, P = U × I, die Einheiten, W = V × A, und die Form I = P / U. Rechts drei nummerierte Fälle: 1, 230 V und 10 A, P gesucht; 2, 12 V und 2,5 A, P gesucht; 3, 2 000 W und 230 V, I gesucht."
+  },
+  {
+   "title": "Verbrauchte Energie berechnen",
+   "sit": "Die verbrauchte Energie hängt von der Leistung und der Betriebsdauer ab: E = P × t. Für kWh gibst du die Leistung in kW und die Zeit in Stunden an.",
+   "q": "Wähle für jedes Gerät den richtigen Wert.",
+   "groups": [
+    {
+     "label": "1. Heizkörper 1 500 W, 4 h lang: E = ?"
+    },
+    {
+     "label": "2. Wasserkocher 2 000 W, 6 min lang: E = ?"
+    },
+    {
+     "label": "3. Lampe 60 W, 5 h lang: E = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Merkhilfen",
+    "tip": "Erst umrechnen, dann rechnen"
+   },
+   "ok": "Heizkörper: 1,5 kW × 4 h = 6 kWh. Wasserkocher: 6 min = 0,1 h, also 2 kW × 0,1 h = 0,2 kWh. Lampe: 0,06 kW × 5 h = 0,3 kWh, also 300 Wh. Vor der Rechnung wird die Leistung in kW und die Zeit in Stunden umgerechnet.",
+   "ko": "Rechne zuerst um: 1 500 W = 1,5 kW, 2 000 W = 2 kW, 60 W = 0,06 kW und 6 min = 6 / 60 = 0,1 h. Dann: 1,5 × 4 = 6 kWh; 2 × 0,1 = 0,2 kWh; 0,06 × 5 = 0,3 kWh. Ohne W in kW ist das Ergebnis 1 000-mal zu groß; und 6 min sind nicht 0,06 h.",
+   "key": "E (kWh) = P (kW) × t (h). 1 kW = 1 000 W. Von Minuten zu Stunden: durch 60 teilen: 6 min = 0,1 h.",
+   "notion": "Energie berechnen mit E = P × t",
+   "alt": "Links drei Merkhilfen: E = P × t; 1 kW = 1 000 W; 1 h = 60 min. Rechts drei Fälle: 1, 1 500 W, 4 h lang; 2, 2 000 W, 6 min lang; 3, 60 W, 5 h lang; Energie E unbekannt."
+  },
+  {
+   "title": "Die Kosten eines Verbrauchs schätzen",
+   "sit": "Ein Heizkörper mit 1 500 W läuft abends 4 h. Für die Übung nehmen wir einen fiktiven Preis von 0,25 € pro kWh an: ein Beispiel, kein echter Tarif.",
+   "q": "Wähle im Schema die Kosten dieses Verbrauchs aus.",
+   "svg": {
+    "dev": "Heizkörper",
+    "pow": "Leistung",
+    "dur": "Dauer",
+    "price": "Preis (Beispiel)",
+    "cost": "Kosten"
+   },
+   "ok": "Energie: 1,5 kW × 4 h = 6 kWh. Kosten: 6 kWh × 0,25 €/kWh = 1,50 €, mit dem fiktiven Preis des Beispiels. Man multipliziert die verbrauchte Energie, nicht die Leistung, mit dem kWh-Preis.",
+   "ko": "Berechne zuerst die Energie in kWh: 1 500 W = 1,5 kW, und 1,5 × 4 = 6 kWh. Multipliziere dann mit dem Preis des Beispiels: 6 × 0,25 = 1,50 €. 1 500 € stammt aus 6 000 Wh × 0,25, ohne Umrechnung in kWh; 24 € aus einer Division, 6 / 0,25.",
+   "key": "Kosten = verbrauchte Energie (kWh) × Preis pro kWh. Man bezahlt Energie, nicht Leistung. Hier ist der Preis von 0,25 €/kWh nur ein Beispiel.",
+   "notion": "Verbrauch und Kosten",
+   "alt": "Rechenblatt: Heizkörper, Leistung 1 500 W, Dauer 4 h, Beispielpreis 0,25 € pro kWh, Kosten unbekannt. Rechts drei Werte zur Auswahl: 24 €, 1 500 € und 1,50 €."
+  },
+  {
+   "title": "Rechenfehler erkennen",
+   "sit": "Ein Kollege hat ein Blatt mit sechs Rechnungen zu Leistung und Energie ausgefüllt. Einige sind falsch: Leistung und Energie verwechselt oder eine Umrechnung vergessen, von W in kW oder von Minuten in Stunden.",
+   "q": "Wähle auf dem Blatt alle Rechnungen mit einem Fehler aus.",
+   "items": [
+    "A · Lampe 100 W, 3 h lang: E = 100 × 3 = 300 W",
+    "B · Gerät an 230 V, durchflossen von 5 A: P = 230 × 5 = 1 150 W",
+    "C · Backofen 2,5 kW, 2 h lang: E = 2,5 × 2 = 5 kWh",
+    "D · Haartrockner 1 800 W, 10 min lang: E = 1 800 × 10 = 18 000 Wh",
+    "E · Heizkörper 2 000 W, 3 h lang: E = 2 000 × 3 = 6 000 kWh",
+    "F · Wasserkocher 2 kW, 15 min lang: E = 2 × 0,25 = 0,5 kWh"
+   ],
+   "spots": [
+    "Rechnung A: Lampe 100 W, 3 h lang, E = 100 × 3 = 300 W.",
+    "Rechnung B: 230 V und 5 A, P = 230 × 5 = 1 150 W.",
+    "Rechnung C: Backofen 2,5 kW, 2 h lang, E = 2,5 × 2 = 5 kWh.",
+    "Rechnung D: Haartrockner 1 800 W, 10 min lang, E = 1 800 × 10 = 18 000 Wh.",
+    "Rechnung E: Heizkörper 2 000 W, 3 h lang, E = 2 000 × 3 = 6 000 kWh.",
+    "Rechnung F: Wasserkocher 2 kW, 15 min lang, E = 2 × 0,25 = 0,5 kWh."
+   ],
+   "svg": {},
+   "ok": "Drei Rechnungen sind falsch: A, D und E. Bei A ist das Ergebnis eine Energie: 300 Wh, nicht 300 W. Bei D wurden die Minuten nicht umgerechnet: E = 1 800 × 10 / 60 = 300 Wh. Bei E wurden die Watt nicht umgerechnet: 2 kW × 3 h = 6 kWh, nicht 6 000 kWh.",
+   "ko": "Falsch sind A, D und E. A verwechselt Leistung und Energie: 300 Wh, nicht 300 W. D vergisst, Minuten in Stunden umzurechnen: 1 800 × 10 / 60 = 300 Wh, also 0,3 kWh. E vergisst, Watt umzurechnen: 6 000 Wh = 6 kWh. B, C und F sind richtig.",
+   "key": "Prüfe vor dem Bestätigen drei Punkte: Energie wird in Wh oder kWh angegeben; die Zeit ist in Stunden; die Leistung ist in kW, wenn du ein Ergebnis in kWh willst.",
+   "notion": "Eine Rechnung prüfen",
+   "alt": "Blatt mit sechs Rechnungen, A bis F. A: 100 W, 3 h lang, E = 100 × 3 = 300 W. B: 230 V und 5 A, P = 230 × 5 = 1 150 W. C: 2,5 kW, 2 h lang, E = 2,5 × 2 = 5 kWh. D: 1 800 W, 10 min lang, E = 1 800 × 10 = 18 000 Wh. E: 2 000 W, 3 h lang, E = 2 000 × 3 = 6 000 kWh. F: 2 kW, 15 min lang, E = 2 × 0,25 = 0,5 kWh."
+  }
+ ]
+}
+};
+
+/* ==========================================================
+   LOGIQUE DE L'ACTIVITÉ F01-ELEC-03 | Puissance et énergie électrique
+   ========================================================== */
+const LANGS = Object.keys(L);
+const N = 5;
+const NB = "\u00a0";
+/* Bonnes réponses (indépendantes de la langue) */
+const CFG = [
+  /* 1 — valeur relevée → puissance (0), énergie (1) ou ni l'un ni l'autre (2) : plaque = 230 V, 2 300 W, 10 A ; fiche = 1,5 kW, 6 kWh, 1,5 kW/h (unité inexistante, piège) */
+  { type: "assoc", correct: [2, 0, 2, 0, 1, 2], order: [0, 1, 2] },
+  /* 2 — P = U × I : 230 × 10 = 2 300 W ; 12 × 2,5 = 30 W ; I = P / U = 2 000 / 230 ≈ 8,7 A ; étiquette 3 (23 W = 230 / 10, division au lieu de multiplication) = piège */
+  { type: "drag", correct: [0, 1, 2] },
+  /* 3 — E = P × t en kWh : 1,5 × 4 = 6 kWh ; 2 × 0,1 = 0,2 kWh ; 0,06 × 5 = 0,3 kWh (distracteurs : W non convertis, 6 min = 0,06 h, division au lieu de multiplication) */
+  { type: "groups", groups: [{ vals: ["6\u00a0000 kWh", "6 kWh", "0,375 kWh"], correct: 1 }, { vals: ["12 kWh", "0,12 kWh", "0,2 kWh"], correct: 2 }, { vals: ["0,3 kWh", "300 kWh", "12 kWh"], correct: 0 }] },
+  /* 4 — coût : 1,5 kW × 4 h = 6 kWh × 0,25 €/kWh (prix fictif) = 1,50 € (valeurs à choisir sur le schéma, non traduites) */
+  { type: "valpick", correct: 2, vals: ["24 €", "1\u00a0500 €", "1,50 €"] },
+  /* 5 — calculs faux : A (W au lieu de Wh), D (min non converties), E (W non convertis) ; B, C et F exacts */
+  { type: "hsmulti", correct: [0, 3, 4], letters: ["A", "B", "C", "D", "E", "F"], obs: [null, null, null, null, null, null],
+    spots: [[6, 6, 291, 112], [303, 6, 291, 112], [6, 124, 291, 112], [303, 124, 291, 112], [6, 242, 291, 112], [303, 242, 291, 112]] }
+];
+const S = { lang: "fr", view: "intro", i: 0, resp: [], done: [], ok: [], paused: false, sel: null, page: 0 };
+
+function initResp() {
+  S.resp = CFG.map(c => c.type === "drag" ? c.correct.map(() => null) : c.type === "assoc" ? c.correct.map(() => "") :
+    c.type === "groups" ? c.groups.map(() => null) : (c.type === "multi" || c.type === "hsmulti") ? [] : c.type === "order" ? c.init.slice() : null);
+  S.done = Array(N).fill(false); S.ok = Array(N).fill(false); S.sel = null; S.page = 0;
+}
+initResp();
+
+const U = k => L[S.lang].ui[k];
+const ST = i => L[S.lang].steps[i];
+const fmtT = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nv = s => (S.lang === "en" ? s.replace(/(\d),(\d)/g, "$1.$2") : s);
+const pctTxt = p => (["fr", "es", "de", "pt"].indexOf(S.lang) >= 0 ? p + NB + "%" : p + "%");
+/* Aucun jeton de formule : symboles (P, U, I, E, t) et unités (W, kW, Wh, kWh, V, A, h, min, €) restent écrits tels quels dans les textes */
+const tx = s => esc(s);
+const plain = s => String(s);
+
+function complete(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": return r.every(v => v !== null);
+    case "assoc": return r.every(v => v !== "");
+    case "groups": return r.every(v => v !== null);
+    case "multi": case "hsmulti": return r.length > 0;
+    case "order": return true;
+    default: return r !== null;
+  }
+}
+function check(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": case "order": return r.join() === c.correct.join();
+    case "assoc": return r.every((v, k) => Number(v) === c.correct[k]);
+    case "groups": return r.every((v, k) => v === c.groups[k].correct);
+    case "multi": case "hsmulti": return r.length === c.correct.length && c.correct.every(x => r.indexOf(x) >= 0);
+    default: return r === c.correct;
+  }
+}
+function groupOpts(i, g) {
+  const c = CFG[i], st = ST(i);
+  if (st.groups[g].opts) return st.groups[g].opts;
+  return c.groups[g].vals.map(nv);
+}
+function singleOpts(i) { const c = CFG[i]; return c.vals ? c.vals.map(v => (c.pre || "") + nv(v)) : ST(i).opts; }
+function ansText(i, r, isCorrect) {
+  const c = CFG[i], st = ST(i);
+  switch (c.type) {
+    case "single": return r == null ? null : singleOpts(i)[r];
+    case "valpick": return r == null ? null : (c.pre || "") + nv(c.vals[r]);
+    case "assoc": return r.every(v => v === "") ? null : r.map((v, k) => st.items[k] + " → " + (v === "" ? "—" : st.choices[+v])).join(" · ");
+    case "groups": return r.every(v => v == null) ? null : r.map((v, g) => (v == null ? "—" : groupOpts(i, g)[v])).join(" · ");
+    case "drag": return r.every(v => v == null) ? null : r.map((l, z) => st.zones[z] + " = " + (l == null ? "—" : st.labels[l])).join(" · ");
+    case "order": return r.map((k, p) => (p + 1) + ". " + st.order[k] + " (" + c.letters[k] + ")").join(" → ");
+    case "hsmulti": return r.length ? r.slice().sort((a, b) => a - b).map(k => st.items[k]).join(" ; ") : null;
+    case "multi": {
+      if (isCorrect) return c.correct.map(k => st.items[k]).join(" ; ");
+      if (!r.length) return null;
+      const good = r.filter(x => c.correct.indexOf(x) >= 0).length, bad = r.length - good + (c.correct.length - good);
+      return fmtT(U("multiAns"), { c: good, n: c.correct.length, w: bad });
+    }
+  }
+  return null;
+}
+function corrText(i) {
+  const c = CFG[i];
+  if (c.type === "drag" || c.type === "assoc" || c.type === "order") return ansText(i, c.correct.map(x => c.type === "assoc" ? String(x) : x));
+  if (c.type === "groups") return ansText(i, c.groups.map(g => g.correct));
+  if (c.type === "multi") return ansText(i, c.correct, true);
+  return ansText(i, c.correct);
+}
+
+/* ---------- Icônes ---------- */
+const IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#5EE0A0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#06331F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_KO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#FF9A8C"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4A0E08" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_R = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_U = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_D = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+const IC_PLAY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+
+/* ---------- Dessins SVG ---------- */
+const BG = "#0E2C5A";
+const G = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const T = (x, y, t, a = "middle", cls = "lbl") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const NT = (x, y, t, a = "middle", cls = "lbl val") => T(x, y, nv(t), a, cls);
+function tag(x, y, t, cls = "") { const w = Math.max(70, t.length * 9.2 + 28); return G(x, y, `<rect class="tagr ${cls}" x="${-w / 2}" y="-17" width="${w}" height="34" rx="17"/><text class="tagt" y="6" text-anchor="middle">${esc(t)}</text>`); }
+const vtag = (x, y, t, cls = "") => tag(x, y, nv(t), cls);
+const mkL = (x, y, l) => G(x, y, `<circle r="16" fill="#FFD27A" stroke="#0b2350" stroke-width="2.5"/><text class="lett" y="7" text-anchor="middle">${l}</text>`);
+/* fils et circulation des électrons (animation pausable) */
+const W = d => `<path class="wire" d="${d}"/>`;
+const EF = d => `<path class="flow" d="${d}"/>`;
+const bgr = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BG}"/>`;
+/* pile / générateur continu : o = "v" (fil vertical) ou "h" ; borne + = grande plaque, côté haut (v) ou gauche (h) */
+function bat(x, y, o = "v", k = 1) {
+  const a = 18 * k, b = 9 * k, g = 5 * k;
+  if (o === "v") return `${bgr(x - a - 2, y - g - 3, 2 * a + 4, 2 * g + 6)}<path d="M${x - a} ${y - g}H${x + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - b} ${y + g}H${x + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x + a + 4}" y="${y - g - 2}">+</text><text class="pm" x="${x + b + 6}" y="${y + g + 14}">−</text>`;
+  return `${bgr(x - g - 3, y - a - 2, 2 * g + 6, 2 * a + 4)}<path d="M${x - g} ${y - a}V${y + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x + g} ${y - b}V${y + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x - g - 14}" y="${y - a + 4}">+</text><text class="pm" x="${x + g + 4}" y="${y - b - 2}">−</text>`;
+}
+/* lampe (cercle + croix) */
+const lamp = (x, y, on = true, r = 13) => `${on ? `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFD27A" opacity=".28" class="glow"/>` : ""}<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? "#FFE9A8" : BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x + r * 0.7} ${y - r * 0.7}L${x - r * 0.7} ${y + r * 0.7}" stroke="#0b2350" stroke-width="2.4"/>`;
+/* résistance (rectangle) */
+const res = (x, y, o = "v", L = 40, w = 16) => o === "v" ? `<rect x="${x - w / 2}" y="${y - L / 2}" width="${w}" height="${L}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>` : `<rect x="${x - L / 2}" y="${y - w / 2}" width="${L}" height="${w}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>`;
+/* interrupteur fermé, sur fil horizontal */
+const sw = (x, y) => `${bgr(x - 16, y - 10, 32, 14)}<circle cx="${x - 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><circle cx="${x + 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><path d="M${x - 13} ${y}L${x + 13} ${y - 3}" stroke="#F4F8FF" stroke-width="3" stroke-linecap="round"/>`;
+/* appareil de mesure : V, A ou Ω */
+const meter = (x, y, l, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/><text class="mtr" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${(r * 1.25).toFixed(0)}px">${l}</text>`;
+/* source alternative (cercle + ~) */
+const acSrc = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.55} ${y}q${r * 0.275} ${-r * 0.5} ${r * 0.55} 0t${r * 0.55} 0" fill="none" stroke="#FFD27A" stroke-width="3"/>`;
+const sine = (x, y, w, a, n = 2) => { let d = `M${x} ${y}`; const q = w / (n * 2); for (let k = 0; k < n * 2; k++) d += `q${q / 2} ${(k % 2 ? a : -a) * 1.3} ${q} 0`; return `<path d="${d}" fill="none" stroke="#FFD27A" stroke-width="3"/>`; };
+const panelR = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${BG}" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/>`;
+
+/* étiquette de valeur avec son repère numéroté, à droite (d = 1) ou à gauche (d = -1) */
+const tagW = t => Math.max(70, t.length * 9.2 + 28);
+const ntag = (x, y, t, n, d) => vtag(x, y, t) + mkL(x + d * (tagW(t) / 2 + 20), y, n);
+/* document de l'étape 1 : titre et trois valeurs numérotées ; d = icône (plaque ou fiche) */
+function docPanel(x0, t, v, n, d) {
+  const icon = d === "p" ? `<rect x="${x0 + 104}" y="64" width="80" height="44" rx="6" fill="none" stroke="#55C2FB" stroke-width="2.5"/><path d="M${x0 + 116} 78h56M${x0 + 116} 94h36" stroke="#55C2FB" stroke-width="2.5"/>`
+    : `<path d="M${x0 + 116} 58h44l14 14v42h-58z" fill="none" stroke="#55C2FB" stroke-width="2.5"/><path d="M${x0 + 126} 82h38M${x0 + 126} 96h28" stroke="#55C2FB" stroke-width="2.5"/>`;
+  return `${panelR(x0, 8, 288, 344)}${T(x0 + 144, 40, t, "middle", "lbl small2")}${icon}` +
+    v.map((val, k) => { const y = 160 + k * 70; return `<rect x="${x0 + 24}" y="${y - 26}" width="240" height="52" rx="10" class="sbox"/>${mkL(x0 + 56, y, n[k])}${NT(x0 + 160, y + 7, val)}`; }).join("");
+}
+/* radiateur stylisé */
+const rad = (x, y) => `<rect x="${x}" y="${y}" width="76" height="52" rx="6" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>${[0, 1, 2, 3, 4].map(k => `<path d="M${x + 12 + k * 13} ${y + 8}v36" stroke="#FA9035" stroke-width="3" stroke-linecap="round"/>`).join("")}`;
+
+const VIS = [
+  /* 1 — deux documents, six valeurs numérotées */
+  s => docPanel(8, s.c1, ["230 V", "2\u00a0300 W", "10 A"], [1, 2, 3], "p") + docPanel(304, s.c2, ["1,5 kW", "6 kWh", "1,5 kW/h"], [4, 5, 6], "f"),
+  /* 2 — puissance P = U × I et trois cas : grandeurs connues → grandeur cherchée */
+  s => `${panelR(8, 8, 200, 344)}${T(108, 104, s.base, "middle", "lbl small2")}<text class="lbl" x="108" y="164" text-anchor="middle" style="font-size:28px">P = U × I</text>${NT(108, 206, "W = V × A")}<path d="M36 236H180" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/><text class="lbl" x="108" y="274" text-anchor="middle" style="font-size:24px">I = P / U</text>
+    ${T(400, 30, s.known, "middle", "lbl small")}${T(530, 30, s.sought, "middle", "lbl small")}
+    ${[["230 V · 10 A", "P = ?"], ["12 V · 2,5 A", "P = ?"], ["2\u00a0000 W · 230 V", "I = ?"]].map((r, k) => { const y = 44 + k * 104; return `${panelR(224, y, 368, 96)}${mkL(256, y + 48, k + 1)}${NT(370, y + 55, r[0], "middle", "lbl sym val")}<path d="M450 ${y + 48}H474" stroke="#55C2FB" stroke-width="3"/><path d="M486 ${y + 48}l-12 -7v14z" fill="#55C2FB"/>${tag(536, y + 48, r[1], "q")}`; }).join("")}`,
+  /* 3 — rappels (E = P × t, conversions) et trois cas de calcul d'énergie */
+  s => `${panelR(8, 8, 248, 344)}${T(132, 46, s.conv)}
+    ${["E = P × t", "1 kW = 1\u00a0000 W", "1 h = 60 min"].map((f, k) => `<rect x="28" y="${66 + k * 74}" width="208" height="58" rx="12" class="sbox"/>${NT(132, 102 + k * 74, f)}`).join("")}
+    ${T(132, 316, s.tip, "middle", "lbl small")}
+    ${[["1\u00a0500 W", "4 h"], ["2\u00a0000 W", "6 min"], ["60 W", "5 h"]].map((r, k) => { const y = 8 + k * 116; return `${panelR(272, y, 320, 108)}${mkL(298, y + 54, k + 1)}${NT(326, y + 61, r[0], "start")}${NT(420, y + 61, r[1], "start")}${tag(540, y + 54, "E = ?", "q")}`; }).join("")}`,
+  /* 4 — fiche de coût : radiateur 1 500 W, 4 h, prix fictif 0,25 €/kWh, coût inconnu (choix à droite) */
+  s => `${panelR(8, 8, 432, 344)}${rad(32, 30)}${T(124, 64, s.dev, "start", "lbl small2")}
+    ${[[s.pow, "1\u00a0500 W"], [s.dur, "4 h"], [s.price, "0,25 €/kWh"]].map((r, k) => { const y = 132 + k * 62; return `<rect x="28" y="${y - 24}" width="392" height="48" rx="10" class="sbox"/>${T(44, y + 6, r[0], "start", "lbl small2")}${NT(404, y + 7, r[1], "end")}`; }).join("")}
+    ${T(44, 330, s.cost, "start", "lbl small2")}${tag(300, 324, "? €", "q")}`,
+  /* 5 — fiche de six calculs A…F */
+  () => [["100 W · 3 h", "E = 100 × 3 = 300 W"], ["230 V · 5 A", "P = 230 × 5 = 1\u00a0150 W"], ["2,5 kW · 2 h", "E = 2,5 × 2 = 5 kWh"], ["1\u00a0800 W · 10 min", "E = 1\u00a0800 × 10 = 18\u00a0000 Wh"], ["2\u00a0000 W · 3 h", "E = 2\u00a0000 × 3 = 6\u00a0000 kWh"], ["2 kW · 15 min", "E = 2 × 0,25 = 0,5 kWh"]]
+    .map((c, k) => { const x = 6 + (k % 2) * 297, y = 6 + Math.floor(k / 2) * 118; return `${panelR(x + 4, y + 4, 283, 104)}${NT(x + 145, y + 40, c[0])}${NT(x + 145, y + 74, c[1], "middle", "lbl small2 val")}`; }).join("")
+];
+
+/* ---------- Éléments de la page ---------- */
+const $ = s => document.querySelector(s);
+let main, nav, prog, live;
+let suppressClick = false, drag = null;
+function announce(msg) { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 60); }
+
+function render(focusSel) {
+  const u = L[S.lang].ui;
+  document.documentElement.lang = S.lang;
+  document.title = u.module + " – " + u.introTitle;
+  $("#mod").textContent = u.module;
+  $("#langLbl").textContent = u.lang;
+  $("#langSel").value = S.lang;
+  renderPause(); renderProg();
+  if (S.view === "intro") renderIntro();
+  else if (S.view === "step") renderStep();
+  else if (S.view === "result") renderResult();
+  else renderReview();
+  renderNav();
+  requestAnimationFrame(() => {
+    fit();
+    if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+  });
+}
+function renderPause() {
+  const b = $("#pauseBtn");
+  document.body.classList.toggle("paused", S.paused);
+  b.innerHTML = (S.paused ? IC_PLAY : IC_PAUSE) + '<span class="btxt">' + esc(S.paused ? U("resume") : U("pause")) + "</span>";
+  b.setAttribute("aria-label", S.paused ? U("resumeAria") : U("pauseAria"));
+}
+function renderProg() {
+  if (S.view === "intro") { prog.hidden = true; prog.innerHTML = ""; return; }
+  prog.hidden = false;
+  const cur = S.view === "step" ? S.i : -1, n = S.view === "step" ? S.i + 1 : N;
+  prog.setAttribute("aria-label", U("progress"));
+  let h = `<p class="ptxt">${esc(fmtT(U("stepOf"), { n: n, t: N }))}</p><ol class="dots">`;
+  for (let k = 0; k < N; k++) {
+    const st = k === cur ? "cur" : (S.done[k] ? "done" : "todo");
+    const t = k === cur ? U("stCur") : (S.done[k] ? U("stDone") : U("stTodo"));
+    h += `<li><span class="dot ${st}" aria-hidden="true">${S.done[k] && k !== cur ? CHK : (k + 1)}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(t)}</span>${k < N - 1 ? `<span class="seg${S.done[k] ? " done" : ""}" aria-hidden="true"></span>` : ""}</li>`;
+  }
+  prog.innerHTML = h + "</ol>";
+}
+function renderIntro() {
+  const hero = `<svg class="hero" viewBox="0 0 980 230" role="img" aria-label="${esc(U("introAlt"))}"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6CB8"/><stop offset="1" stop-color="#123F7C"/></linearGradient></defs>
+    <rect width="980" height="230" rx="14" fill="url(#hb)"/><rect x="30" y="18" width="560" height="194" rx="12" fill="${BG}" opacity=".55"/>
+    ${W("M110 60H470V180H110Z")}${W("M330 60V180")}${EF("M110 140V180H470V60H110V100")}
+    ${acSrc(110, 120, 24)}${NT(150, 128, "230 V", "start", "lbl small2 val")}${lamp(330, 120)}${rad(432, 94)}<rect x="196" y="40" width="92" height="40" rx="6" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/><text class="lbl val" x="242" y="67" text-anchor="middle" style="font-size:17px">kWh</text>
+    <rect x="620" y="22" width="330" height="186" rx="12" fill="rgba(240,246,255,.12)" stroke="#BFD6EE" stroke-width="2"/>
+    <text class="big" x="785" y="80" text-anchor="middle">P = U × I</text><text class="lbl val" x="785" y="112" text-anchor="middle">W = V × A</text>
+    <path d="M650 128H920" stroke="rgba(191,214,238,.45)" stroke-width="1.5"/><text class="lbl" x="785" y="166" text-anchor="middle" style="font-size:30px">E = P × t</text><text class="lbl val" x="785" y="196" text-anchor="middle">kWh = kW × h</text>
+    <circle cx="40" cy="24" r="3" fill="#FA9035"/><circle cx="950" cy="214" r="3" fill="#7EE8A8"/><circle cx="600" cy="24" r="2.5" fill="#FA9035"/></svg>`;
+  main.innerHTML = `<section class="intro" aria-labelledby="introTitle"><div class="icard card fit">${hero}
+    <h1 id="introTitle" tabindex="-1">${esc(U("introTitle"))}</h1>
+    <p class="lead">${esc(U("introLead"))}</p>
+    <p class="case">${esc(U("introCase"))}</p>
+    <p class="meta">${esc(U("introMeta"))}</p>
+    <button type="button" class="btn pri big" id="startBtn" data-act="start" data-key="start">${esc(U("start"))}${AR_R}</button>
+  </div></section>`;
+}
+function mark(isC, chosen) { return isC ? IC_OK : (chosen ? IC_KO : ""); }
+function stage(inner, ov) { return `<div class="stagewrap"><div class="stage"><svg viewBox="0 0 600 360" aria-hidden="true" focusable="false">${inner}</svg>${ov || ""}</div></div>`; }
+function box(x, y, w, h) { return `left:${(x / 6).toFixed(2)}%;top:${(y / 3.6).toFixed(2)}%;width:${(w / 6).toFixed(2)}%;height:${(h / 3.6).toFixed(2)}%`; }
+
+function renderStep() {
+  const i = S.i, c = CFG[i], st = ST(i), done = S.done[i], r = S.resp[i];
+  let vis = "", inter = "", hint = "", role = "img";
+  const cls = (isC, sel) => done ? (isC ? " is-ok" : (sel ? " is-ko" : "")) : "";
+  const seg = (g, opts, cur, corr, key) => opts.map((o, v) => { const sel = cur === v; return `<button type="button" class="opt sm${cls(v === corr, sel)}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="${key}-${g}-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === corr, sel)}</span>` : ""}</button>`; }).join("");
+  switch (c.type) {
+    case "assoc": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="arows">` + st.items.map((it, k) => { const v = r[k]; return `<div class="arow"><label for="as${k}">${done ? (Number(v) === c.correct[k] ? IC_OK : IC_KO) : ""}${tx(it)}</label><select id="as${k}" data-row="${k}" ${done ? "disabled" : ""}><option value="">${esc(U("choose"))}</option>${c.order.map(o => `<option value="${o}"${String(o) === v ? " selected" : ""}>${esc(st.choices[o])}</option>`).join("")}</select></div>`; }).join("") + `</div>`;
+      break;
+    }
+    case "single": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="opts" role="group" aria-labelledby="qText">` + singleOpts(i).map((o, v) => { const sel = r === v; return `<button type="button" class="opt${cls(v === c.correct, sel)}" data-act="pick" data-v="${v}" data-key="o-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === c.correct, sel)}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "valpick": {
+      role = "group";
+      const ov = c.vals.map((v, k) => { const sel = r === k; return `<button type="button" class="vbtn${cls(k === c.correct, sel)}" style="${box(452, 44 + k * 72, 136, 56)}" data-act="pick" data-v="${k}" data-key="v-${k}" aria-pressed="${sel}" ${done ? "disabled" : ""}>${done ? mark(k === c.correct, sel) : ""}<span>${esc((c.pre || "") + nv(v))}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = c.data ? `<div class="fxcard"><p class="fxl">${esc(U("data"))}</p><p class="fxm">${tx(c.data.m)}</p><p class="fxd">${esc(nv(c.data.d))}</p></div>` : "";
+      break;
+    }
+    case "groups": {
+      const show = g => !c.progressive || done || g === 0 || r[g - 1] != null;
+      let ov = "";
+      inter = c.groups.map((gr, g) => {
+        if (!show(g)) return "";
+        const lab = st.groups[g].label;
+        if (gr.visual) {
+          role = "group";
+          const names = st.groups[g].opts;
+          ov = names.map((nm, v) => { const sel = r[g] === v; const sp = gr.spots[v]; return `<button type="button" class="hs${cls(v === gr.correct, sel)}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="vg-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="ztag">${done ? mark(v === gr.correct, sel) : ""}${esc(nm)}</span></button>`; }).join("");
+          const okv = done && r[g] === gr.correct;
+          return `<div class="grp"><p class="glab">${tx(lab)}</p><p class="gsel">${done ? (okv ? IC_OK : IC_KO) : ""}${r[g] == null ? esc(U("notSel")) : esc(names[r[g]])}</p>${done && !okv ? `<p class="gsel exp">${IC_OK}<span class="sr">${esc(U("expected"))} : </span>${esc(names[gr.correct])}</p>` : ""}</div>`;
+        }
+        return `<div class="grp" role="group" aria-label="${esc(plain(lab))}"><p class="glab">${tx(lab)}</p><div class="segs">${seg(g, groupOpts(i, g), r[g], gr.correct, "g")}</div></div>`;
+      }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      break;
+    }
+    case "drag": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hDrag");
+      inter = `<div class="dzrows">` + st.zones.map((zn, z) => { const l = r[z]; const okz = done && l === c.correct[z]; return `<button type="button" class="dz row${l != null ? " filled" : ""}${done ? (okz ? " is-ok" : " is-ko") : ""}" data-act="dz" data-z="${z}" data-key="dz-${z}" ${done ? "disabled" : ""}><span class="zn">${done ? (okz ? IC_OK : IC_KO) : ""}${esc(zn)}</span><span class="zv">${l != null ? esc(st.labels[l]) : esc(U("zoneEmpty"))}</span></button>`; }).join("") + `</div>`;
+      inter += `<div class="chips" role="group" aria-labelledby="qText">` + st.labels.map((lab, l) => { const z = r.indexOf(l); return `<button type="button" class="chip" data-act="chip" data-l="${l}" data-key="chip-${l}" aria-pressed="${S.sel === l}" ${done ? "disabled" : ""}>${esc(lab)}${z >= 0 ? `<span class="where"> → ${z + 1}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "order": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hOrder");
+      inter = `<ol class="ord">` + r.map((item, p) => { const okp = done && item === c.correct[p]; const t = st.order[item];
+        return `<li class="${done ? (okp ? "is-ok" : "is-ko") : ""}"><span class="pos" aria-hidden="true">${p + 1}</span><span class="let" aria-hidden="true">${c.letters[item]}</span><span class="otx">${esc(t)}<span class="sr"> (${c.letters[item]})</span></span>${done ? `<span class="mk">${okp ? IC_OK : IC_KO}</span>` :
+        `<button type="button" class="mv" data-act="up" data-item="${item}" data-key="up-${item}" ${p === 0 ? "disabled" : ""} aria-label="${esc(U("up"))}, ${esc(t)}">${AR_U}</button><button type="button" class="mv" data-act="down" data-item="${item}" data-key="dn-${item}" ${p === r.length - 1 ? "disabled" : ""} aria-label="${esc(U("down"))}, ${esc(t)}">${AR_D}</button>`}</li>`; }).join("") + `</ol>`;
+      break;
+    }
+    case "hsmulti": {
+      role = "group"; hint = U("hSpots");
+      const ov = c.spots.map((sp, k) => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="hs hm${st2}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="htoggle" data-v="${k}" data-key="h-${k}" aria-pressed="${on}" aria-label="${esc(st.spots[k])}" ${done ? "disabled" : ""}><span class="ztag">${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}${c.letters[k]}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = `<div class="legend"><p class="glab">${esc(U("legend"))}</p><ul class="leg">` + st.items.map((it, k) => { const on = r.indexOf(k) >= 0; const good = c.correct.indexOf(k) >= 0;
+        return `<li class="${on ? "on" : ""}${done && good ? " good" : ""}"><span class="lbox" aria-hidden="true">${on ? CHK : ""}</span><span>${esc(it)}${c.obs[k] ? `<span class="lo"> : ${esc([].concat(c.obs[k]).map(o => st.svg[o]).join(" · "))}</span>` : ""}</span><span class="sr"> : ${esc(on ? U("selected") : U("notSel"))}</span>${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}</li>`; }).join("") + `</ul></div>`;
+      break;
+    }
+    case "multi": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hMulti");
+      inter = `<div class="checks" role="group" aria-labelledby="qText">` + c.order.map(k => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="chk${st2}" role="checkbox" aria-checked="${on}" data-act="toggle" data-v="${k}" data-key="c-${k}" ${done ? "aria-disabled=\"true\"" : ""}><span class="box" aria-hidden="true"></span><span class="otx">${tx(st.items[k])}</span>${done ? `<span class="mk">${good ? IC_OK : (on ? IC_KO : "")}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+  }
+  const fb = done ? `<div class="fb ${S.ok[i] ? "ok" : "ko"}" id="fb"><p class="fb-t">${S.ok[i] ? IC_OK : IC_KO}${esc(S.ok[i] ? U("ok") : U("ko"))}</p><p class="fb-x">${tx(S.ok[i] ? st.ok : st.ko)}</p><p class="fb-k"><span class="tag">${esc(U("remember"))}</span>${tx(st.key)}</p></div>` : "";
+  main.innerHTML = `<section class="step t-${c.type}${done ? " answered" : ""}${role === "group" ? " needvis" : ""}" aria-labelledby="stTitle">
+    <div class="qpanel card fit">
+      <div class="qhead"><span class="badge">${esc(U("step"))} ${i + 1}/${N}</span><h2 id="stTitle" tabindex="-1">${esc(st.title)}</h2></div>
+      <p class="sit"><span class="lab">${esc(U("situation"))}</span>${tx(st.sit)}</p>
+      <p class="q" id="qText">${tx(st.q)}</p>
+      ${hint && !done ? `<p class="hint">${esc(hint)}</p>` : ""}
+      <div class="inter">${inter}</div>
+      ${fb}
+    </div>
+    <div class="visual card fit" role="${role}" aria-label="${esc(st.alt)}">${vis}</div>
+  </section>`;
+}
+
+function notionsToReview() { const out = []; S.ok.forEach((o, k) => { if (!o) { const n = ST(k).notion; if (out.indexOf(n) < 0) out.push(n); } }); return out; }
+function renderResult() {
+  const s = S.ok.filter(Boolean).length, p = Math.round(s / N * 100);
+  const lvl = s >= 5 ? 3 : s >= 3 ? 2 : 1;
+  const C = 2 * Math.PI * 52, d = (C * s / N).toFixed(1);
+  const fails = notionsToReview();
+  main.innerHTML = `<section class="result" aria-labelledby="resTitle">
+    <div class="card rcard rsum fit">
+      <h2 id="resTitle" tabindex="-1">${esc(U("finalTitle"))}</h2>
+      <div class="rs-top">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(fmtT(U("scoreAria"), { s: s, t: N }))}"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>${s ? `<circle cx="60" cy="60" r="52" fill="none" stroke="url(#gRing)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${d} 400" transform="rotate(-90 60 60)"/>` : ""}<text x="60" y="66" text-anchor="middle" class="rnum">${s}/${N}</text></svg>
+        <div class="kpis"><p class="kpi"><span>${esc(U("score"))}</span><strong>${s} / ${N}</strong></p><p class="kpi"><span>${esc(U("rate"))}</span><strong>${pctTxt(p)}</strong></p></div>
+      </div>
+      <p class="lvl lvl${lvl}"><span class="lvlb" aria-hidden="true">${lvl > 1 ? IC_OK : IC_KO}</span>${esc(U("lvl" + lvl + "t"))}</p>
+      <p class="lmsg">${esc(U("lvl" + lvl + "m"))}</p>
+    </div>
+    <div class="card rcard rdet fit">
+      <h3>${esc(U("passed"))} (${s})</h3>
+      <ul class="rsteps n5" style="grid-template-columns:repeat(5,minmax(0,1fr))">${S.ok.map((o, k) => `<li class="${o ? "ok" : "ko"}">${o ? IC_OK : IC_KO}<span>${k + 1}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(o ? U("success") : U("fail"))}</span></li>`).join("")}</ul>
+      <h3>${esc(U("toReview"))}</h3>
+      ${fails.length ? `<ul class="notions">${fails.map(n => `<li><span class="nn" aria-hidden="true">!</span><span>${esc(n)}</span></li>`).join("")}</ul>` : `<p class="none">${esc(U("noneReview"))}</p>`}
+      <div class="rbtns"><button type="button" class="btn pri" data-act="review" data-key="review">${esc(U("review"))}</button><button type="button" class="btn" data-act="restart" data-key="restart">${esc(U("restart"))}</button></div>
+    </div>
+  </section>`;
+}
+function perPage() {
+  if (window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 520px)").matches) return 8;
+  if (window.matchMedia("(min-width: 600px) and (min-height: 520px)").matches) return 4;
+  return 2;
+}
+function pageCount() { return Math.ceil(N / perPage()); }
+function renderReview() {
+  const pp = perPage(), pages = Math.ceil(N / pp);
+  if (S.page > pages - 1) S.page = pages - 1;
+  const ks = []; for (let k = S.page * pp; k < Math.min(N, (S.page + 1) * pp); k++) ks.push(k);
+  main.innerHTML = `<section class="review pp${pp}" aria-labelledby="rvTitle">
+    <h2 id="rvTitle" tabindex="-1">${esc(U("reviewTitle"))}</h2>
+    <div class="rgrid fit">${ks.map(k => { const o = S.ok[k], a = S.done[k] ? ansText(k, S.resp[k]) : null;
+      return `<article class="card rv fit ${o ? "ok" : "ko"}"><p class="rvh"><span class="badge">${esc(U("step"))} ${k + 1}</span><span class="st">${o ? IC_OK : IC_KO}${esc(o ? U("success") : U("fail"))}</span></p><h3>${esc(ST(k).title)}</h3><p><span class="lab2">${esc(U("yours"))}</span> ${esc(a == null ? U("noAnswer") : plain(a))}</p>${o ? "" : `<p><span class="lab2">${esc(U("expected"))}</span> ${esc(plain(corrText(k)))}</p>`}</article>`; }).join("")}</div>
+  </section>`;
+}
+function renderNav() {
+  if (S.view === "intro" || S.view === "result") { nav.hidden = true; nav.innerHTML = ""; return; }
+  nav.hidden = false;
+  if (S.view === "review") {
+    const pages = pageCount();
+    nav.innerHTML = `<button type="button" class="btn" data-act="back" data-key="back">${AR_L}<span class="btxt">${esc(U("back"))}</span></button>
+      <p class="sp">${pages > 1 ? esc(fmtT(U("page"), { n: S.page + 1, t: pages })) : ""}</p>
+      ${pages > 1 ? `<button type="button" class="btn" data-act="pgprev" data-key="pgprev" ${S.page === 0 ? "disabled" : ""} aria-label="${esc(U("prevPage"))}">${AR_L}</button><button type="button" class="btn" data-act="pgnext" data-key="pgnext" ${S.page >= pages - 1 ? "disabled" : ""} aria-label="${esc(U("nextPage"))}">${AR_R}</button>` : ""}
+      <button type="button" class="btn pri" data-act="restart" data-key="restart2">${esc(U("restart"))}</button>`;
+    return;
+  }
+  const i = S.i, done = S.done[i], last = i === N - 1;
+  nav.innerHTML = `<button type="button" class="btn" data-act="prev" data-key="prev" aria-label="${esc(U("prev"))}">${AR_L}<span class="btxt" aria-hidden="true">${esc(U("prev"))}</span></button>
+    <p class="sp" id="navHint">${done ? "" : esc(U("needAnswer"))}</p>
+    ${done ? "" : `<button type="button" class="btn pri" data-act="validate" data-key="validate" ${complete(i) ? "" : "disabled"} aria-describedby="navHint">${esc(U("validate"))}</button>`}
+    <button type="button" class="btn${done ? " pri" : ""}" data-act="next" data-key="next" ${done ? "" : "disabled"}>${esc(last ? U("result") : U("next"))}${AR_R}</button>`;
+}
+
+/* ---------- Ajustement automatique : aucun défilement ---------- */
+function setK(k) { document.documentElement.style.setProperty("--k", k.toFixed(2)); }
+function overflowing() {
+  const els = [main].concat(Array.prototype.slice.call(main.querySelectorAll(".fit")));
+  return els.some(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+}
+function fit() {
+  const root = main.firstElementChild; if (!root) return;
+  root.classList.remove("c1", "c2", "c3");
+  let k = 1; setK(k);
+  while (overflowing() && k > 0.8) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c1"); k = 1; setK(k);
+  while (overflowing() && k > 0.76) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c2"); k = 1; setK(k);
+  while (overflowing() && k > 0.72) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c3"); k = 1; setK(k);
+  while (overflowing() && k > 0.62) { k -= 0.04; setK(k); }
+}
+
+/* ---------- Actions ---------- */
+function validate() {
+  const i = S.i; if (S.done[i] || !complete(i)) return;
+  S.done[i] = true; S.ok[i] = check(i); S.sel = null;
+  render('[data-key="next"]');
+  const st = ST(i);
+  announce((S.ok[i] ? U("ok") : U("ko")) + ". " + plain(S.ok[i] ? st.ok : st.ko) + " " + U("remember") + " : " + plain(st.key));
+}
+function place(l, z) {
+  const arr = S.resp[S.i];
+  for (let k = 0; k < arr.length; k++) if (arr[k] === l) arr[k] = null;
+  arr[z] = l; S.sel = null;
+  render(`[data-key="dz-${z}"]`);
+  announce(fmtT(U("placed"), { l: ST(S.i).labels[l], z: ST(S.i).zones[z] }));
+}
+function act(a, b) {
+  const i = S.i;
+  switch (a) {
+    case "start": S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "prev": if (S.i > 0) { S.i--; render("#stTitle"); } else { S.view = "intro"; render("#startBtn"); } break;
+    case "next": if (!S.done[i]) return; if (i < N - 1) { S.i++; render("#stTitle"); } else { S.view = "result"; render("#resTitle"); } break;
+    case "validate": validate(); break;
+    case "pick": if (S.done[i]) return; S.resp[i] = parseInt(b.dataset.v, 10); render(`[data-key="${b.dataset.key}"]`); break;
+    case "gpick": {
+      if (S.done[i]) return;
+      const g = parseInt(b.dataset.g, 10); S.resp[i][g] = parseInt(b.dataset.v, 10);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "up": case "down": {
+      if (S.done[i]) return;
+      const arr = S.resp[i], item = parseInt(b.dataset.item, 10), p = arr.indexOf(item), q = a === "up" ? p - 1 : p + 1;
+      if (q < 0 || q >= arr.length) return;
+      arr[p] = arr[q]; arr[q] = item;
+      let key = (a === "up" ? "up-" : "dn-") + item;
+      if (a === "up" && q === 0) key = "dn-" + item;
+      if (a === "down" && q === arr.length - 1) key = "up-" + item;
+      render(`[data-key="${key}"]`);
+      announce(fmtT(U("moved"), { l: ST(i).order[item], n: q + 1 }));
+      break;
+    }
+    case "htoggle":
+    case "toggle": {
+      if (S.done[i]) return;
+      const v = parseInt(b.dataset.v, 10), arr = S.resp[i], p = arr.indexOf(v);
+      if (p >= 0) arr.splice(p, 1); else arr.push(v);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "chip": {
+      if (S.done[i]) return;
+      if (suppressClick) { suppressClick = false; return; }
+      const l = parseInt(b.dataset.l, 10); S.sel = S.sel === l ? null : l;
+      if (S.sel != null) { const arr = S.resp[i]; const z = Math.max(0, arr.indexOf(null)); render(`[data-key="dz-${z}"]`); announce(fmtT(U("labelSel"), { l: ST(i).labels[l] })); }
+      else render(`[data-key="chip-${l}"]`);
+      break;
+    }
+    case "dz": {
+      if (S.done[i]) return;
+      const z = parseInt(b.dataset.z, 10);
+      if (S.sel != null) place(S.sel, z);
+      else if (S.resp[i][z] != null) { S.resp[i][z] = null; render(`[data-key="dz-${z}"]`); announce(fmtT(U("removed"), { z: ST(i).zones[z] })); }
+      else announce(U("hDrag"));
+      break;
+    }
+    case "review": S.view = "review"; S.page = 0; render("#rvTitle"); break;
+    case "restart": initResp(); S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "back": S.view = "result"; render("#resTitle"); break;
+    case "pgprev": if (S.page > 0) { S.page--; render(S.page === 0 ? '[data-key="pgnext"]' : '[data-key="pgprev"]'); } break;
+    case "pgnext": if (S.page < pageCount() - 1) { S.page++; render(S.page >= pageCount() - 1 ? '[data-key="pgprev"]' : '[data-key="pgnext"]'); } break;
+    case "pause": S.paused = !S.paused; renderPause(); break;
+  }
+}
+
+/* ---------- Glisser-déposer (souris, stylet, tactile) ---------- */
+function onDown(e) { const c = e.target.closest(".chip"); if (!c || c.disabled || S.done[S.i]) return; drag = { l: parseInt(c.dataset.l, 10), x: e.clientX, y: e.clientY, el: c, moved: false, ghost: null }; }
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+    drag.moved = true; const g = document.createElement("div"); g.className = "ghost"; g.textContent = drag.el.firstChild.textContent;
+    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add("dragging");
+  }
+  if (drag.moved) {
+    e.preventDefault(); drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    document.querySelectorAll(".dz").forEach(z => z.classList.toggle("hover", !!under && z.contains(under)));
+  }
+}
+function onUp(e) {
+  if (!drag) return; const d = drag; drag = null; if (!d.moved) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 400);
+  if (d.ghost) d.ghost.remove(); d.el.classList.remove("dragging");
+  const under = document.elementFromPoint(e.clientX, e.clientY); const z = under ? under.closest(".dz") : null;
+  document.querySelectorAll(".dz").forEach(x => x.classList.remove("hover"));
+  if (z && !z.disabled) place(d.l, parseInt(z.dataset.z, 10));
+}
+function onCancel() { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.classList.remove("dragging"); drag = null; } }
+
+/* ---------- Démarrage ---------- */
+function init() {
+  main = $("#main"); nav = $("#nav"); prog = $("#prog"); live = $("#live");
+  $("#langSel").innerHTML = LANGS.map(l => `<option value="${l}" lang="${l}">${esc(L[l].name)}</option>`).join("");
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  S.paused = rm.matches;
+  if (rm.addEventListener) rm.addEventListener("change", e => { S.paused = e.matches; renderPause(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return; act(b.dataset.act, b); });
+  $("#pauseBtn").addEventListener("click", () => act("pause"));
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "langSel") { S.lang = t.value; render("#langSel"); announce(L[S.lang].name); }
+    else if (t.matches("select[data-row]")) { S.resp[S.i][parseInt(t.dataset.row, 10)] = t.value; render("#" + t.id); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel != null) { const l = S.sel; S.sel = null; render(`[data-key="chip-${l}"]`); } });
+  document.addEventListener("pointerdown", onDown);
+  document.addEventListener("pointermove", onMove, { passive: false });
+  document.addEventListener("pointerup", onUp);
+  document.addEventListener("pointercancel", onCancel);
+  let to = null;
+  window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { if (S.view === "review") render(); else fit(); }, 120); });
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById("app")) init();
+
+})();
+</script>
+</body>
+</html>
