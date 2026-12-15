@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>F01-ELEC-04 | Courant continu et courant alternatif – Relevez le défi de fin de module</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+:root{--k:1;--fs:calc(var(--k) * clamp(14px, 0.55vw + 0.85vh + 3px, 19px));--cyan:#55C2FB;--orange:#FA9035;--ok:#5EE0A0;--ko:#FF9A8C;--line:rgba(170,210,255,.30);--muted:#CFDDF2}
+body{font-family:Calibri,Arial,sans-serif;color:#F4F8FF;background:#0b2350;font-size:var(--fs);line-height:1.3;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 55% at 50% -8%,rgba(103,164,225,.55),transparent 60%),radial-gradient(ellipse 60% 50% at 88% 110%,rgba(85,194,251,.16),transparent 60%),linear-gradient(180deg,#1d5296 0%,#164382 35%,#0f3268 70%,#0a234c 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* En-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px)}
+.mod{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tbtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.45em;padding:0 .9em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:.9em}
+.tbtn:hover{background:rgba(255,255,255,.15)}
+.langbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:0 0 0 12px;min-height:44px}
+.langbox label{font-weight:700;font-size:.9em}
+select{font:inherit;color:#fff;background:#12396f;border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 6px;max-width:100%}
+
+/* Progression */
+.prog{display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:0 clamp(10px,2vw,28px) clamp(6px,1.1vh,12px)}
+.prog[hidden],.nav[hidden]{display:none}
+.ptxt{margin:0;font-weight:700;white-space:nowrap;font-size:.95em}
+.dots{display:flex;list-style:none;margin:0;padding:0;flex:1;align-items:center;min-width:0}
+.dots li{flex:1;display:flex;align-items:center;min-width:0}
+.dots li:last-child{flex:0 0 auto}
+.dot{width:clamp(20px,2.3vw,28px);height:clamp(20px,2.3vw,28px);border-radius:50%;display:grid;place-items:center;font-size:.72em;font-weight:700;border:2px solid rgba(207,221,242,.45);color:rgba(235,243,255,.75);background:rgba(255,255,255,.05);flex:none;transition:transform .25s}
+.dot svg{width:70%;height:70%}
+.dot.done{background:var(--cyan);border-color:var(--cyan);color:#0b2350}
+.dot.cur{border-color:var(--orange);color:#fff;background:rgba(250,144,53,.28);transform:scale(1.2);box-shadow:0 0 0 4px rgba(250,144,53,.22)}
+.seg{flex:1;height:3px;margin:0 4px;border-radius:2px;background:rgba(207,221,242,.22)}
+.seg.done{background:var(--cyan)}
+
+/* Zone principale */
+main{min-height:0;overflow:hidden;padding:0 clamp(10px,2vw,28px);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+main>*{min-height:0;min-width:0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(0,12,45,.35),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fit{overflow:hidden}
+.btn{min-height:44px;min-width:44px;padding:.45em 1.1em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.09);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.1}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.17)}
+.btn.pri{background:linear-gradient(180deg,#FFB06A,#FA9035);color:#0b1f3f;border-color:#FFC896;box-shadow:0 6px 18px rgba(250,144,53,.35)}
+.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#FFC08A,#FF9C45)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.big{font-size:1.2em;padding:.6em 2.1em}
+h1,h2,h3{margin:0;line-height:1.15}
+
+/* Introduction */
+.intro{display:grid;place-items:center;min-height:0;padding-bottom:clamp(6px,1.4vh,16px)}
+.icard{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,1.5vh,16px);padding:clamp(12px,2.2vw,30px)}
+.icard img{width:100%;height:auto;max-height:30vh;object-fit:cover;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .icard img{max-height:16vh}
+.intro.c2 .icard img{display:none}
+h1{font-size:2.15em}
+.lead{margin:0;font-size:1.15em;font-weight:700}
+.case{margin:0;color:var(--muted);max-width:52em}
+.meta{margin:0;font-size:.85em;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;color:#E6F0FF}
+
+/* Étape */
+.step{display:grid;gap:clamp(8px,1.4vw,18px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:2px}
+.visual{order:-1;display:flex;flex-direction:column;padding:clamp(6px,1vw,14px);min-height:0;min-width:0}
+.qpanel{display:flex;flex-direction:column;gap:.5em;padding:clamp(10px,1.4vw,22px);min-height:0;min-width:0}
+.stagewrap{flex:1;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
+.stage{position:relative;width:min(100cqw,calc(100cqh * 5 / 3));height:min(100cqh,calc(100cqw * 3 / 5))}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.badge{background:var(--orange);color:#0b1f3f;font-weight:700;border-radius:999px;padding:.12em .7em;font-size:.8em;white-space:nowrap}
+h2{font-size:1.3em}
+.sit{margin:0;color:var(--muted)}
+.sit .lab{display:inline-block;font-weight:700;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.06em;margin-inline-end:.5em;border:1px solid var(--line);border-radius:6px;padding:0 .4em;vertical-align:1px}
+.q{margin:0;font-weight:700;font-size:1.08em;color:#fff}
+.hint{margin:0;font-size:.86em;color:var(--muted)}
+.inter{display:flex;flex-direction:column;gap:.42em}
+.qpanel>*{flex-shrink:0}
+.qpanel{container-type:inline-size}
+@container (min-width:440px){.inter .arow{flex-direction:row;align-items:center;gap:.6em}.inter .arow label{flex:0 0 36%}.inter .arow select{flex:1;min-width:0}}
+.step.c1 .hint{display:none}
+.step.c3.answered .sit{display:none}
+.opts{display:flex;flex-direction:column;gap:.42em}
+.opt{display:flex;align-items:center;gap:.7em;text-align:start;width:100%;min-height:44px;padding:.42em .8em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.2}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13)}
+.opt .rad{flex:none;width:1.15em;height:1.15em;border-radius:50%;border:2px solid #D7E8F8;display:grid;place-items:center}
+.opt[aria-pressed="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.opt[aria-pressed="true"] .rad::after{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--cyan)}
+.opt .otx{flex:1}
+.opt .mk{flex:none;display:flex}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.15em;font-weight:700;min-height:54px}
+.tf .opt .otx{flex:0 1 auto}
+.is-ok{border-color:var(--ok)!important;border-width:2px!important;background:rgba(94,224,160,.15)!important}
+.is-ko{border-color:var(--ko)!important;border-width:2px!important;background:rgba(255,154,140,.14)!important}
+
+/* Association */
+.arow{display:flex;flex-direction:column;gap:.2em}
+.arow label{font-weight:700;display:flex;align-items:center;gap:.4em}
+.arow select{width:100%;min-height:44px;font-size:.92em}
+.sheet{height:100%;display:flex;flex-direction:column;gap:.6em;justify-content:center;padding:.4em .6em}
+.sh-t{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.85em;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:.35em}
+.srow{display:grid;grid-template-columns:auto minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:.7em;padding:.5em .6em;border:1px dashed rgba(207,221,242,.4);border-radius:12px;background:rgba(6,24,56,.35)}
+.srow.filled{border-style:solid;border-color:rgba(85,194,251,.65)}
+.sic svg{width:clamp(28px,3.4vw,46px);height:auto;display:block}
+.sn{font-weight:700}
+.sv{color:var(--muted);font-size:.9em}
+.srow.filled .sv{color:#fff}
+
+/* Saisie numérique */
+.numl{font-weight:700}
+.numrow{display:flex;align-items:center;gap:.6em}
+.numrow input{font:inherit;font-size:1.25em;width:7em;min-height:48px;border-radius:10px;border:2px solid var(--line);background:rgba(4,20,48,.6);color:#fff;padding:0 .5em}
+.numrow input::placeholder{color:#9FB4D3}
+.unit{font-weight:700;font-size:1.1em}
+
+/* Classement */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.32em}
+.ord li{display:flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:.12em .25em .12em .6em;min-height:44px}
+.pos{font-weight:700;color:var(--muted);width:1.2em;flex:none}
+.let{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#0b1f3f;font-weight:700;display:grid;place-items:center;font-size:.85em}
+.ord .otx{flex:1;line-height:1.15}
+.mv{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.09);display:grid;place-items:center}
+.mv:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.mv:disabled{opacity:.3}
+.ord .mk{display:flex;padding:0 .4em}
+
+/* Étiquettes et zones */
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{min-height:44px;padding:.3em .95em;border-radius:999px;border:2px dashed rgba(207,221,242,.65);background:rgba(10,35,76,.65);font-weight:700;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip:hover:not(:disabled){background:rgba(30,70,130,.8)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:var(--orange);background:rgba(250,144,53,.25)}
+.chip .where{font-weight:400;color:var(--muted);font-size:.85em}
+.chip.dragging{opacity:.4}
+.chip:disabled{cursor:default;opacity:.75}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:.3em .9em;border-radius:999px;border:2px solid var(--orange);background:#16437f;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.zbtn,.hs,.dz{position:absolute;border-radius:14px;display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:44px}
+.zbtn{border:2px dashed rgba(207,221,242,.5);background:transparent;justify-content:flex-start;padding-top:.4em}
+.zbtn:hover:not(:disabled),.hs:hover:not(:disabled){background:rgba(85,194,251,.1)}
+.zbtn[aria-pressed="true"],.hs[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.13)}
+.hs{border:2px dashed rgba(207,221,242,.6);background:transparent;justify-content:flex-end;padding:.15em}
+.ztag{background:rgba(8,26,56,.9);border:1px solid var(--line);border-radius:999px;padding:.15em .75em;font-weight:700;font-size:.92em;display:inline-flex;gap:.35em;align-items:center;line-height:1.15;text-align:center}
+.hs .ztag{font-size:.86em;padding:.12em .55em}
+.selm{font-weight:400;color:var(--cyan)}
+.zbtn:disabled,.hs:disabled,.dz:disabled{cursor:default}
+.dz{border:2px dashed rgba(250,144,53,.8);background:rgba(8,26,56,.78);justify-content:center;text-align:center;padding:.15em .3em;font-size:.92em;line-height:1.1}
+.dz .zn{font-size:.78em;color:var(--muted);font-weight:700;text-transform:uppercase;display:inline-flex;gap:.3em;align-items:center}
+.dz .zv{font-weight:700}
+.dz.filled{border-style:solid;border-color:var(--cyan)}
+.dz.hover{background:rgba(250,144,53,.3)}
+
+/* Retour pédagogique */
+.fb{border-radius:14px;padding:.55em .85em;border:1px solid;display:flex;flex-direction:column;gap:.28em}
+.fb.ok{border-color:rgba(94,224,160,.65);background:rgba(16,80,58,.5)}
+.fb.ko{border-color:rgba(255,154,140,.65);background:rgba(96,30,42,.5)}
+.fb-t{margin:0;font-weight:700;display:flex;align-items:center;gap:.4em;font-size:1.05em}
+.fb-x,.fb-k{margin:0;font-size:.95em}
+.fb-k .tag{display:inline-block;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(85,194,251,.22);border:1px solid rgba(85,194,251,.55);border-radius:6px;padding:0 .4em;margin-inline-end:.45em;vertical-align:1px}
+
+/* Résultat */
+.result{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(8px,1.4vw,18px);padding-bottom:2px}
+.rcard{padding:clamp(12px,1.6vw,24px);display:flex;flex-direction:column;gap:.6em;min-height:0}
+.rs-top{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap}
+.ring{width:clamp(90px,20vh,170px);height:auto;flex:none}
+.rnum{fill:#fff;font:700 28px Calibri,Arial,sans-serif}
+.kpis{display:flex;flex-direction:column;gap:.5em}
+.kpi{margin:0;display:flex;flex-direction:column}
+.kpi span{color:var(--muted);font-size:.85em}
+.kpi strong{font-size:1.6em;line-height:1.1}
+.lvl{margin:0;font-weight:700;font-size:1.25em;display:flex;align-items:center;gap:.45em}
+.lvl3{color:#A8F5CF}.lvl2{color:#FFD9A8}.lvl1{color:#FFC2B8}
+.lmsg{margin:0;color:var(--muted)}
+h3{font-size:.95em;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
+.rsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em}
+.rsteps li{display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.3em .1em;border-radius:10px;border:1px solid var(--line);font-size:.85em;font-weight:700}
+.rsteps li.ok{border-color:rgba(94,224,160,.55)}
+.rsteps li.ko{border-color:rgba(255,154,140,.55)}
+.notions{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em}
+.notions li{display:flex;gap:.55em;align-items:center}
+.nn{flex:none;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--ko);display:grid;place-items:center;font-size:.8em;font-weight:700}
+.none{margin:0;color:var(--muted)}
+.rbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6em;padding-top:.3em}
+
+/* Revoir mes réponses */
+.review{display:flex;flex-direction:column;gap:.55em;padding-bottom:2px}
+.rgrid{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.pp9 .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp6 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp3 .rgrid{grid-template-columns:minmax(0,1fr)}
+.rv{padding:.5em .75em;display:flex;flex-direction:column;gap:.22em;min-height:0;overflow:hidden;font-size:.86em}
+.rv p{margin:0}
+.rv.ok{border-color:rgba(94,224,160,.5)}
+.rv.ko{border-color:rgba(255,154,140,.5)}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.rv .st{display:inline-flex;align-items:center;gap:.3em;font-weight:700}
+.rv h3{font-size:1em;text-transform:none;letter-spacing:0;color:#fff}
+.lab2{font-weight:700;color:var(--cyan)}
+
+/* Navigation */
+.nav{display:flex;align-items:center;gap:10px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px);padding-bottom:max(clamp(6px,1.2vh,14px),env(safe-area-inset-bottom))}
+.nav .sp{flex:1;margin:0;font-size:.82em;color:var(--muted);text-align:center}
+
+/* SVG */
+.zonebg{fill:rgba(255,255,255,.035);stroke:rgba(207,221,242,.25);stroke-dasharray:5 6}
+.pipe{fill:none;stroke:#4A3020;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.pipe-in{fill:none;stroke:#C0835A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#8FE3FF;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 13;animation:flow 3.4s linear infinite;filter:url(#glow)}
+.flow.fast{animation-duration:2.4s}
+.flow.slow{stroke:#7EE8D2;stroke-width:7;stroke-dasharray:12 8;animation-duration:9s}
+.flow.weak{stroke-dasharray:3 17;animation-duration:6s}
+.flow.big{stroke-width:5}
+.flow.still{animation:pulse 5s ease-in-out infinite;stroke-dasharray:none;opacity:.55;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes pulse{50%{opacity:.95}}
+.spin{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 2.4s linear infinite;opacity:0}
+.drop.d2{animation-delay:-.8s}.drop.d3{animation-delay:-1.6s}
+@keyframes drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.lbl{fill:#EEF5FF;font:700 19px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px;stroke-linejoin:round}
+.tagt{fill:#fff;font:700 18px Calibri,Arial,sans-serif}
+.lett{fill:#0b1f3f;font:700 21px Calibri,Arial,sans-serif}
+
+@media (min-aspect-ratio:1/1) and (min-width:561px){.step.c2.answered .sit{display:none}}
+/* Écrans portrait / étroits : visuel au-dessus de la question */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+  .step{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,34%) minmax(0,1fr)}
+  .step.c1{grid-template-rows:minmax(0,25%) minmax(0,1fr)}
+  .step.c2.answered,.step.c3.answered{grid-template-rows:minmax(0,1fr)}
+  .step.c2.answered .visual,.step.c3.answered .visual{display:none}
+  .result{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .ring{width:clamp(80px,14vh,130px)}
+  .rsteps{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .mod{display:none}
+  .top{justify-content:flex-end}
+  .nav .btxt,.tbtn .btxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .sp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav{justify-content:space-between}
+  .ptxt{font-size:.85em}
+  .rsteps li{font-size:.75em}
+  .rsteps li .ic{width:1em;height:1em}
+  h1{font-size:1.7em}
+}
+@media (max-height:500px){
+  .top{padding-top:4px;padding-bottom:4px}
+  .prog{padding-bottom:4px}
+  .nav{padding-top:4px;padding-bottom:4px}
+  .icard img{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== Compléments moteur v2 ===== */
+.hero{width:100%;height:auto;max-height:30vh;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .hero{max-height:16vh}
+.intro.c2 .hero{display:none}
+.fx{white-space:nowrap;font-family:Calibri,Arial,sans-serif;font-weight:700;color:#FFE3B8}
+.fx sub{font-size:.72em;line-height:0}
+.opt.sm{min-height:44px;padding:.35em .7em;width:auto;flex:1 1 auto}
+.segs{display:flex;flex-wrap:wrap;gap:.4em}
+.grp{display:flex;flex-direction:column;gap:.3em;padding:.45em .6em;border:1px solid var(--line);border-radius:12px;background:rgba(6,24,56,.3)}
+.glab{margin:0;font-weight:700}
+.gsel{margin:0;color:var(--cyan);font-weight:700}
+.fxcard{border:1px solid rgba(85,194,251,.5);border-radius:14px;background:rgba(6,24,56,.45);padding:.6em .9em;display:flex;flex-direction:column;gap:.25em}
+.fxl{margin:0;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.fxm{margin:0;font-size:1.35em}
+.fxd{margin:0;color:#fff;font-weight:700}
+.checks{display:grid;grid-template-columns:1fr;gap:.35em}
+@container (min-width:520px){.checks{grid-template-columns:1fr 1fr}}
+.chk{display:flex;align-items:center;gap:.6em;text-align:start;min-height:44px;padding:.35em .65em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.15;font-size:.95em}
+.chk:hover:not([aria-disabled="true"]){background:rgba(255,255,255,.13)}
+.chk .box{flex:none;width:1.15em;height:1.15em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center}
+.chk[aria-checked="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.chk[aria-checked="true"] .box{background:var(--cyan);border-color:var(--cyan)}
+.chk[aria-checked="true"] .box::after{content:"";width:.32em;height:.6em;border:solid #0b2350;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk .otx{flex:1}.chk .mk{flex:none;display:flex}
+.chk[aria-disabled="true"]{cursor:default}
+.is-miss{border:2px dashed var(--ok)!important}
+.vbtn{position:absolute;display:flex;align-items:center;justify-content:center;gap:.35em;min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(207,221,242,.6);background:rgba(8,26,56,.85);font-weight:700;font-size:1em;padding:0 .4em}
+.vbtn:hover:not(:disabled){background:rgba(30,70,130,.9)}
+.vbtn[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.25)}
+.vbtn:disabled{cursor:default}
+.hs.gauge{justify-content:flex-start;padding-top:.2em}
+.dz .zn{text-transform:none;font-size:.82em;line-height:1.1}
+/* SVG moteur v2 */
+.lbl.sym{font-size:22px}
+.lbl.small{font-size:15px;fill:#CFDDF2}
+.sbs{font-size:70%}
+.fxbox{fill:rgba(6,24,56,.75);stroke:#55C2FB;stroke-width:1.5}
+.fxs{fill:#FFE3B8;font:700 21px Calibri,Arial,sans-serif}
+.sbox{fill:rgba(6,24,56,.6);stroke:rgba(170,210,255,.45);stroke-width:1.5}
+.sbox.empty{stroke-dasharray:6 5;stroke:#FA9035}
+.big1{fill:#fff;font:700 24px Calibri,Arial,sans-serif}
+.gnum{fill:#0B2350;font:700 15px Calibri,Arial,sans-serif}
+.gunit{fill:#36506F;font:700 14px Calibri,Arial,sans-serif}
+.lcd{fill:#8FE3FF;font:700 20px Calibri,Arial,sans-serif}
+.tagr{fill:rgba(8,26,56,.9);stroke:#55C2FB;stroke-width:1.5}
+.tagr.big{stroke:#FA9035;stroke-width:2.5}
+.tagr.q{stroke:#FA9035;stroke-dasharray:5 4}
+.flow.up{animation-duration:4.5s}
+.flow.slow2{animation-duration:6s}
+.bub{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-6px)}}
+.fill{transition:y .5s ease,height .5s ease}
+.rsteps.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp4 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp2 .rgrid{grid-template-columns:minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ===== Compléments moteur v3 ===== */
+.sy{white-space:nowrap}
+.sy sub{font-size:.72em;line-height:0}
+.dz .zv{font-size:1.15em}
+/* ===== Compléments moteur v4 ===== */
+.lbl.small2{font-size:17px;fill:#EEF5FF}
+.lbl.val{fill:#FFE3B8}
+.pline{fill:none;stroke:#FFD27A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.curve{fill:none;stroke:#55C2FB;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.curve.dash{stroke-dasharray:6 7;opacity:.8}
+.colr{fill:url(#gSteel);stroke:#5E7290;stroke-width:1.5}
+.hl{fill:none;stroke-width:24;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.hlA{stroke:#55C2FB}
+.hlB{stroke:#FFA24D;animation:hlp 2.4s ease-in-out infinite}
+@keyframes hlp{50%{opacity:.45}}
+.heat{animation:heat 2.6s ease-in-out infinite}
+@keyframes heat{50%{transform:translateY(-4px);opacity:.55}}
+.turb,.turb.d2,.turb.d3{animation:spin 2.8s linear infinite;transform-box:fill-box;transform-origin:center}
+.turb.d2{animation-duration:2.1s}.turb.d3{animation-duration:3.4s}
+/* Dernier palier d'ajustement : le visuel décoratif s'efface si l'interaction n'en dépend pas (évite un texte trop petit) */
+.step.c3:not(.needvis){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.step.c3:not(.needvis) .visual{display:none}
+/* Panneau large (paysage, grand écran) : lignes compactes */
+.arows{display:flex;flex-direction:column;gap:.42em}
+.step.c2 .inter .arow{flex-direction:row;align-items:center;gap:.6em}.step.c2 .inter .arow label{flex:0 0 38%}.step.c2 .inter .arow select{flex:1;min-width:0}
+@container (min-width:700px){
+ .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .grp{flex-direction:row;align-items:center;gap:.8em}.grp .glab{flex:0 0 34%}.grp .segs{flex:1}
+ .checks{grid-template-columns:1fr 1fr 1fr}
+ .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Paysage de faible hauteur (téléphone couché) : progression et outils sur une seule ligne */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #app{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  .prog{grid-column:1;grid-row:1;padding-top:4px;padding-bottom:4px}
+  .top{grid-column:2;grid-row:1}
+  .top .mod{display:none}
+  main,.nav{grid-column:1/-1}
+}
+/* Paliers compacts : mise en grille dès que le panneau le permet */
+@container (min-width:560px){
+ .step.c2 .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .step.c2 .grp{flex-direction:row;align-items:center;gap:.8em}.step.c2 .grp .glab{flex:0 0 34%}.step.c2 .grp .segs{flex:1}
+ .step.c2 .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+.step.c3 .checks{grid-template-columns:1fr 1fr}
+.step.c3.answered .q{display:none}
+.step.c3 .grp{padding:.2em .5em}.step.c3 .inter,.step.c3 .arows,.step.c3 .checks,.step.c3 .opts{gap:.28em}.step.c3 .qpanel{gap:.35em}
+@container (min-width:560px){.step.c2 .checks,.step.c3 .checks{grid-template-columns:1fr 1fr 1fr}}
+.dz .zn{font-size:1em;color:#fff}.dz .zv{font-size:1.05em;color:var(--cyan)}.dz.filled .zv{color:#fff}
+/* ===== Compléments moteur v7 ===== */
+.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-aspect-ratio:1/1),(max-width:560px){.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Zones de dépôt dans le panneau (lignes) */
+.dzrows{display:flex;flex-direction:column;gap:.38em}
+.dz.row{position:static;flex-direction:row;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:44px;padding:.3em .7em;text-align:start;border-radius:12px;font-size:1em}
+.dz.row .zn{flex:0 1 48%;font-size:.92em;color:#fff;text-transform:none}
+.dz.row .zv{flex:1 1 52%;text-align:end;font-size:.95em;color:var(--cyan)}
+.dz.row.filled .zv{color:#fff}
+@container (max-width:380px){.dz.row{flex-direction:column;align-items:flex-start;gap:.1em}.dz.row .zv{text-align:start}}
+/* Repères cliquables sur schéma (sélection multiple) */
+.hs.hm{justify-content:flex-start;align-items:flex-start;padding:.2em;border-color:rgba(207,221,242,.45)}
+.hs.hm .ztag{font-size:1em;min-width:1.9em;justify-content:center;background:rgba(8,26,56,.92)}
+.hs.hm[aria-pressed="true"]{border:3px solid var(--orange);background:rgba(250,144,53,.16)}
+.hs.hm[aria-pressed="true"] .ztag{background:var(--orange);color:#0b1f3f;border-color:#FFC896}
+.hs.hm.is-miss{background:rgba(94,224,160,.08)!important}
+.legend{display:flex;flex-direction:column;gap:.25em}
+.leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2em .8em;font-size:.92em}
+.leg li{display:flex;align-items:center;gap:.4em;color:var(--muted)}
+.leg li.on{color:#fff;font-weight:700}
+.lbox{flex:none;width:1.05em;height:1.05em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center;color:#0b2350}
+.leg li.on .lbox{background:var(--orange);border-color:var(--orange)}
+.lbox svg{width:90%;height:90%}
+/* Classement : lettres de repères */
+.ord .let{background:#FFD27A}
+/* SVG moteur v7 */
+.obsr{fill:rgba(8,26,56,.92);stroke:#55C2FB;stroke-width:1.5}
+.obsr.w{stroke:#FA9035;stroke-width:2.2}
+.obst{fill:#fff;font:700 15px Calibri,Arial,sans-serif}
+.lbl.hd{fill:#8FE3FF}
+.bub.mb{animation-duration:1.8s}
+/* Paliers compacts moteur v7 : zones de dépôt et classement en grille quand le panneau est large */
+@container (min-width:560px){
+ .step.c2 .dzrows,.step.c3 .dzrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+ .step.c2 .dz.row,.step.c3 .dz.row{flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+ .step.c2 .dz.row .zv,.step.c3 .dz.row .zv{text-align:start}
+ .step.c3 .ord{display:grid;grid-template-columns:1fr 1fr;gap:.3em .6em}
+}
+.dz.row .zn,.dz.row .zv{min-width:0;overflow-wrap:anywhere}
+/* Téléphone couché : après validation, le schéma s'efface au dernier palier pour laisser la place au retour */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .step.c3.answered{grid-template-columns:minmax(0,1fr)}
+ .step.c3.answered .visual{display:none}
+}
+.gsel{display:flex;align-items:center;gap:.35em}
+.gsel.exp{color:var(--ok)}
+.leg li .ic{width:1em;height:1em}
+.leg li.good{color:#fff}
+/* Observations de l'inspection reprises dans la légende quand le schéma est petit (portrait, téléphone couché) */
+.leg .lo{display:none;font-weight:400;color:#FFE3B8}
+@media (max-aspect-ratio:1/1),(max-height:500px){.leg .lo{display:inline}.leg{font-size:.86em}}
+
+/* ===== Compléments F01-ELEC-04 ===== */
+.wire{fill:none;stroke:#DCE6F2;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pm{fill:#F4F8FF;font:700 18px Calibri,Arial,sans-serif}
+.pm.dk{fill:#0b1f3f}.pm.sm{font-size:15px}
+.mtr{fill:#F4F8FF;font:700 19px Calibri,Arial,sans-serif}
+.mtr.lt{font-size:22px}
+.lcd{fill:#1B2A41;font:700 28px Calibri,Arial,sans-serif;letter-spacing:2px}
+.big{fill:#FFFFFF;font:700 44px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px}
+.lbl.fx{font-size:25px}
+
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="700" height="460"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E6"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F9"/><stop offset="1" stop-color="#94A7BF"/></linearGradient>
+  <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#55C2FB"/></linearGradient>
+ </defs>
+</svg>
+<div id="app">
+ <header class="top">
+  <p class="mod" id="mod"></p>
+  <div class="tools">
+   <button type="button" class="tbtn" id="pauseBtn"></button>
+   <div class="langbox"><label for="langSel" id="langLbl">Langue</label><select id="langSel"></select></div>
+  </div>
+ </header>
+ <div class="prog" id="prog" role="group" hidden></div>
+ <main id="main"></main>
+ <footer class="nav" id="nav" hidden></footer>
+</div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script>
+(function(){
+"use strict";
+/* TRADUCTIONS F01-ELEC-04 — un objet par langue (fr = langue source).
+   Aucun jeton de formule ; lettres de repères (A…F), nombres, symboles (U, f, T), sigles (AC, DC) et unités (V, Hz, ms, s) inchangés. */
+const L = {
+fr: { name: "Français", ui: {
+  lang: "Langue", module: "F01-ELEC-04 | Courant continu et courant alternatif", start: "Commencer", prev: "Précédent", next: "Suivant",
+  validate: "Valider", result: "Voir mon résultat", pause: "Pause", resume: "Reprendre",
+  pauseAria: "Pause : mettre en pause les animations", resumeAria: "Reprendre les animations",
+  stepOf: "Étape {n} sur {t}", progress: "Progression du défi", stDone: "terminée", stCur: "en cours", stTodo: "à venir",
+  introTitle: "Relevez le défi de fin de module",
+  introLead: "Vous avez découvert les notions essentielles de ce module. À vous maintenant de les mettre en pratique !",
+  introCase: "Vous intervenez sur des équipements électriques : reconnaître une tension continue ou alternative, associer chaque convertisseur à sa conversion, retrouver la tension et la fréquence du réseau, régler la vitesse d'un moteur avec un variateur et repérer des affirmations fausses. Votre mission : justifier chaque réponse avant de la valider.",
+  introMeta: "5 étapes · 1 décision par étape · courant continu (DC) et courant alternatif (AC)",
+  introAlt: "Illustration : à gauche, une pile fournit une tension continue de 12 V, représentée par une droite ; à côté, une source alternative de 230 V à 50 Hz, représentée par une sinusoïde. À droite, les conversions AC vers DC et DC vers AC, et la relation T = 1 / f entre la période T, en secondes, et la fréquence f, en hertz.",
+  situation: "Situation", ok: "Bonne réponse", ko: "Réponse incorrecte", remember: "À retenir",
+  needAnswer: "Répondez, puis validez pour continuer.", selected: "Sélectionné", notSel: "Non sélectionné",
+  hDrag: "Glissez une carte sur une zone, ou sélectionnez-la puis choisissez la zone.", hMulti: "Plusieurs réponses possibles.",
+  hOrder: "Utilisez les boutons Monter et Descendre pour classer les étapes.", hSpots: "Plusieurs repères possibles : sélectionnez-les sur le schéma.",
+  up: "Monter", down: "Descendre", moved: "« {l} » déplacée en position {n}.",
+  legend: "Repères", selNone: "Aucun repère sélectionné",
+  choose: "Choisir…", zoneEmpty: "Déposez une carte", data: "Données",
+  labelSel: "Carte « {l} » sélectionnée. Choisissez maintenant une zone.", placed: "« {l} » placée dans « {z} ».", removed: "Zone « {z} » vidée.",
+  finalTitle: "Votre résultat", score: "Score", rate: "Taux de réussite", passed: "Étapes réussies",
+  toReview: "Notions à revoir", noneReview: "Aucune : toutes les notions sont acquises.",
+  lvl3t: "Maîtrise solide", lvl3m: "Excellent travail : vous distinguez le courant continu du courant alternatif, vous connaissez la tension et la fréquence du réseau, et vous associez chaque convertisseur à la conversion qu'il réalise.",
+  lvl2t: "Acquis satisfaisants, quelques notions à consolider", lvl2m: "Bonne base. Revoyez les notions signalées avant de poursuivre le parcours.",
+  lvl1t: "Révision recommandée", lvl1m: "Reprenez les séquences liées aux notions à revoir, puis relevez à nouveau le défi.",
+  review: "Revoir mes réponses", restart: "Recommencer le défi", back: "Retour au résultat", reviewTitle: "Synthèse de vos réponses",
+  success: "Réussie", fail: "À revoir", yours: "Votre réponse", expected: "Réponse attendue", noAnswer: "Sans réponse",
+  step: "Étape", page: "Page {n} sur {t}", prevPage: "Page précédente", nextPage: "Page suivante",
+  scoreAria: "Score : {s} sur {t}", multiAns: "{c} bonne(s) réponse(s) sur {n} · {w} erreur(s)"
+  }, steps: [
+ { title: "Continu ou alternatif ?",
+   sit: "Un oscilloscope affiche deux tensions relevées sur un équipement : la courbe A et la courbe B. L'axe vertical représente la tension U, l'axe horizontal le temps t.",
+   q: "Associez chaque description à la courbe qui lui correspond, ou à aucune des deux.",
+   items: ["1 · La tension garde toujours la même valeur", "2 · Le courant change de sens périodiquement", "3 · Un même motif se répète à chaque période T", "4 · La borne + reste toujours la borne +", "5 · La tension passe par 0 V à chaque demi-période", "6 · La tension est nulle en permanence"],
+   choices: ["Courbe A", "Courbe B", "Aucune des deux"],
+   svg: { c1: "Courbe A", c2: "Courbe B" },
+   ok: "La courbe A est une sinusoïde : c'est une tension alternative. Elle change de sens périodiquement, son motif se répète à chaque période T et elle passe par 0 V à chaque demi-période. La courbe B est une tension continue de 12 V : elle garde la même valeur et sa polarité ne change pas. Une tension nulle en permanence ne correspond à aucune des deux courbes.",
+   ko: "Observez l'allure : une droite horizontale, comme la courbe B, est une tension continue, de valeur et de polarité constantes. Une sinusoïde, comme la courbe A, est une tension alternative : elle change de sens périodiquement, se répète à chaque période T et passe par 0 V à chaque demi-période. Aucune des deux courbes n'est nulle en permanence.",
+   key: "Courant continu (DC) : sens constant, polarité + et − fixe. Courant alternatif (AC) : le sens change périodiquement ; la courbe se répète à chaque période T.",
+   notion: "Distinguer courant continu et courant alternatif",
+   alt: "Deux graphiques de la tension U en fonction du temps t. Courbe A : une sinusoïde qui passe au-dessus puis au-dessous de 0, sur deux périodes ; une période est repérée par la lettre T. Courbe B : une droite horizontale à 12 V, au-dessus de 0." },
+ { title: "Associer chaque convertisseur à sa conversion",
+   sit: "Dans une installation, des convertisseurs adaptent l'énergie électrique aux besoins des équipements : passer de l'alternatif au continu, du continu à l'alternatif, ou changer la valeur d'une tension alternative.",
+   q: "Placez sur chaque conversion le convertisseur qui la réalise. Une carte est un piège.",
+   zones: ["1 · AC → DC", "2 · DC → AC", "3 · 230 V AC → 24 V AC"],
+   labels: ["Redresseur", "Onduleur", "Transformateur", "Alternateur"],
+   svg: { inp: "Entrée", conv: "Convertisseur", out: "Sortie" },
+   ok: "Le redresseur transforme l'alternatif en continu. L'onduleur transforme le continu en alternatif. Le transformateur change la valeur d'une tension alternative, ici de 230 V AC à 24 V AC. La carte Alternateur est le piège : c'est une machine qui produit du courant alternatif à partir d'une rotation, pas un convertisseur entre deux formes de courant.",
+   ko: "Retenez le sens de chaque conversion : redresseur, AC → DC ; onduleur, DC → AC ; transformateur, AC → AC avec une autre tension, ici 230 V AC → 24 V AC. Un transformateur ne fonctionne pas en continu. L'alternateur produit du courant alternatif à partir d'une rotation : c'est une source, pas un convertisseur.",
+   key: "Redresseur : AC → DC. Onduleur : DC → AC. Transformateur : AC → AC, change la tension. Variateur de fréquence : AC → DC → AC, à fréquence variable.",
+   notion: "Rôle des convertisseurs électriques",
+   alt: "Trois conversions numérotées, chacune avec une entrée, un convertisseur inconnu et une sortie. 1 : entrée AC, sinusoïde ; sortie DC, droite. 2 : entrée DC, droite ; sortie AC, sinusoïde. 3 : entrée 230 V AC, grande sinusoïde ; sortie 24 V AC, petite sinusoïde." },
+ { title: "Tension et fréquence du réseau",
+   sit: "En France, le réseau de distribution fournit une tension alternative de fréquence 50 Hz : 50 périodes par seconde. La période T est la durée d'un motif : T = 1 / f.",
+   q: "Choisissez la valeur exacte pour chaque question.",
+   groups: [{ label: "1. Tension d'une prise de courant domestique : U = ?" }, { label: "2. Période du réseau à 50 Hz : T = 1 / f = ?" }, { label: "3. À 50 Hz, nombre de changements de sens du courant par seconde ?" }],
+   svg: { net: "Tension du réseau" },
+   ok: "Une prise domestique délivre 230 V alternatif ; 400 V est la tension entre deux phases. Période : T = 1 / 50 = 0,02 s = 20 ms. Le courant change de sens deux fois par période, soit 2 × 50 = 100 fois par seconde.",
+   ko: "La prise domestique délivre 230 V ; 400 V se mesure entre deux phases et 12 V est une très basse tension. Pour la période : T = 1 / f = 1 / 50 = 0,02 s, soit 20 ms. Chaque période contient deux changements de sens : à 50 Hz, le courant change donc de sens 100 fois par seconde, et non 50.",
+   key: "Réseau français : 230 V, 50 Hz. T = 1 / f = 20 ms. Deux changements de sens par période, soit 100 par seconde à 50 Hz.",
+   notion: "Tension, fréquence et période",
+   alt: "Graphique de la tension du réseau U en fonction du temps t : une sinusoïde sur deux périodes. Une période est repérée, sa durée T est inconnue. À côté : f = 50 Hz, et les rappels T = 1 / f et 1 s = 1\u00a0000 ms." },
+ { title: "Régler la vitesse d'un moteur",
+   sit: "Le moteur d'un ventilateur est alimenté par un variateur de fréquence. Le variateur redresse la tension du réseau, 230 V AC à 50 Hz, puis la transforme à nouveau en alternatif, à une fréquence réglable. Plus la fréquence est basse, plus le moteur tourne lentement.",
+   q: "Sélectionnez sur le schéma la fréquence à appliquer pour réduire la vitesse du moteur.",
+   svg: { grid: "Réseau", vfd: "Variateur de fréquence", mot: "Moteur", slow: "Vitesse à réduire" },
+   ok: "Pour ralentir le moteur, le variateur délivre une fréquence inférieure à celle du réseau : 35 Hz. À 50 Hz, le moteur tournerait à la même vitesse que sur le réseau ; à 75 Hz, il tournerait plus vite. Le variateur réalise deux conversions : AC → DC, puis DC → AC à fréquence variable.",
+   ko: "La vitesse du moteur suit la fréquence de sa tension d'alimentation. 50 Hz donne la même vitesse que sur le réseau et 75 Hz une vitesse plus élevée : pour réduire la vitesse, il faut une fréquence plus basse, ici 35 Hz. C'est le rôle du variateur : AC → DC, puis DC → AC à fréquence variable.",
+   key: "Variateur de fréquence : AC → DC → AC. Il fait varier la fréquence, et donc la vitesse d'un moteur : fréquence plus basse, vitesse plus faible.",
+   notion: "Variateur de fréquence et vitesse d'un moteur",
+   alt: "Schéma : le réseau, 230 V AC à 50 Hz, alimente un variateur de fréquence composé de deux blocs, AC → DC puis DC → AC, reliés par une liaison DC. Le variateur alimente un moteur M dont la vitesse doit être réduite ; la fréquence de sortie est inconnue. À droite, trois valeurs à choisir : 50 Hz, 75 Hz et 35 Hz." },
+ { title: "Repérer les affirmations fausses",
+   sit: "Un collègue a préparé six affirmations sur le courant continu, le courant alternatif et les convertisseurs, pour une fiche de formation. Certaines sont fausses.",
+   q: "Sélectionnez sur la fiche toutes les affirmations fausses.",
+   items: ["A · Un transformateur fonctionne en courant continu", "B · Les cartes électroniques de régulation sont alimentées en courant continu basse tension, par exemple 24 V DC", "C · À 50 Hz, le courant change de sens 50 fois par seconde", "D · Les batteries d'un onduleur stockent l'énergie en courant continu", "E · Une pile délivre une tension alternative de 230 V", "F · Un redresseur transforme le courant alternatif en courant continu"],
+   spots: ["Affirmation A : un transformateur fonctionne en courant continu.", "Affirmation B : les cartes de régulation sont alimentées en courant continu basse tension, par exemple 24 V DC.", "Affirmation C : à 50 Hz, le courant change de sens 50 fois par seconde.", "Affirmation D : les batteries d'un onduleur stockent l'énergie en courant continu.", "Affirmation E : une pile délivre une tension alternative de 230 V.", "Affirmation F : un redresseur transforme le courant alternatif en courant continu."],
+   svg: {},
+   ok: "Trois affirmations sont fausses : A, C et E. A : un transformateur ne fonctionne qu'en alternatif. C : à 50 Hz, le courant change de sens deux fois par période, soit 100 fois par seconde. E : une pile délivre une tension continue de faible valeur, par exemple 1,5 V. B, D et F sont exactes.",
+   ko: "Les affirmations fausses sont A, C et E. A : un transformateur fonctionne en alternatif, pas en continu. C : 50 Hz correspond à 50 périodes par seconde, donc à 100 changements de sens. E : une pile fournit du courant continu basse tension, par exemple 1,5 V, et non 230 V alternatif. B, D et F sont exactes.",
+   key: "Pile et batterie : courant continu. Réseau : 230 V alternatif à 50 Hz, soit 100 changements de sens par seconde. Transformateur : alternatif uniquement.",
+   notion: "Sources, usages et convertisseurs",
+   alt: "Fiche de six affirmations, A à F, illustrées par des pictogrammes. A : transformateur, DC. B : carte électronique, 24 V DC. C : sinusoïde, 50 Hz : 50 par seconde. D : batterie, DC. E : pile, 230 V AC. F : diode de redressement, AC → DC." }
+ ]},
+en: {
+ name: "English",
+ ui: {
+  "lang": "Language",
+  "module": "F01-ELEC-04 | Direct current and alternating current",
+  "start": "Start",
+  "prev": "Previous",
+  "next": "Next",
+  "validate": "Submit",
+  "result": "See my result",
+  "pause": "Pause",
+  "resume": "Resume",
+  "pauseAria": "Pause the animations",
+  "resumeAria": "Resume the animations",
+  "stepOf": "Step {n} of {t}",
+  "progress": "Challenge progress",
+  "stDone": "completed",
+  "stCur": "current",
+  "stTodo": "upcoming",
+  "introTitle": "Take on the end-of-module challenge",
+  "introLead": "You have discovered the key concepts of this module. Now it's your turn to put them into practice!",
+  "introCase": "You are working on electrical equipment: recognizing a DC or AC voltage, matching each converter to its conversion, finding the mains voltage and frequency, adjusting a motor's speed with a drive and spotting false statements. Your mission: justify each answer before submitting it.",
+  "introMeta": "5 steps · 1 decision per step · direct current (DC) and alternating current (AC)",
+  "introAlt": "Illustration: on the left, a battery supplies a 12 V DC voltage, shown as a straight line; next to it, a 230 V, 50 Hz AC source, shown as a sine wave. On the right, the AC to DC and DC to AC conversions, and the relation T = 1 / f between the period T, in seconds, and the frequency f, in hertz.",
+  "situation": "Situation",
+  "ok": "Correct answer",
+  "ko": "Incorrect answer",
+  "remember": "Key point",
+  "needAnswer": "Answer, then submit to continue.",
+  "selected": "Selected",
+  "notSel": "Not selected",
+  "hDrag": "Drag a card onto a zone, or select it and then choose the zone.",
+  "hMulti": "Several answers possible.",
+  "hOrder": "Use the Move up and Move down buttons to order the steps.",
+  "hSpots": "Several markers possible: select them on the diagram.",
+  "up": "Move up",
+  "down": "Move down",
+  "moved": "“{l}” moved to position {n}.",
+  "legend": "Markers",
+  "selNone": "No marker selected",
+  "choose": "Choose…",
+  "zoneEmpty": "Drop a card here",
+  "data": "Data",
+  "labelSel": "Card “{l}” selected. Now choose a zone.",
+  "placed": "“{l}” placed in “{z}”.",
+  "removed": "Zone “{z}” emptied.",
+  "finalTitle": "Your result",
+  "score": "Score",
+  "rate": "Success rate",
+  "passed": "Steps passed",
+  "toReview": "Concepts to review",
+  "noneReview": "None: all concepts are mastered.",
+  "lvl3t": "Solid mastery",
+  "lvl3m": "Excellent work: you can tell direct current from alternating current, you know the mains voltage and frequency, and you match each converter to the conversion it performs.",
+  "lvl2t": "Satisfactory knowledge, a few concepts to consolidate",
+  "lvl2m": "Good foundation. Review the flagged concepts before continuing the learning path.",
+  "lvl1t": "Review recommended",
+  "lvl1m": "Go back over the sequences linked to the concepts to review, then take the challenge again.",
+  "review": "Review my answers",
+  "restart": "Restart the challenge",
+  "back": "Back to result",
+  "reviewTitle": "Summary of your answers",
+  "success": "Passed",
+  "fail": "To review",
+  "yours": "Your answer",
+  "expected": "Expected answer",
+  "noAnswer": "No answer",
+  "step": "Step",
+  "page": "Page {n} of {t}",
+  "prevPage": "Previous page",
+  "nextPage": "Next page",
+  "scoreAria": "Score: {s} out of {t}",
+  "multiAns": "{c} correct answer(s) out of {n} · {w} error(s)"
+ },
+ steps: [
+  {
+   "title": "Direct or alternating?",
+   "sit": "An oscilloscope displays two voltages measured on a piece of equipment: curve A and curve B. The vertical axis shows the voltage U, the horizontal axis shows the time t.",
+   "q": "Match each description to the curve it fits, or to neither.",
+   "items": [
+    "1 · The voltage always keeps the same value",
+    "2 · The current reverses direction periodically",
+    "3 · The same pattern repeats every period T",
+    "4 · The + terminal always stays the + terminal",
+    "5 · The voltage passes through 0 V every half-period",
+    "6 · The voltage is permanently zero"
+   ],
+   "choices": [
+    "Curve A",
+    "Curve B",
+    "Neither"
+   ],
+   "svg": {
+    "c1": "Curve A",
+    "c2": "Curve B"
+   },
+   "ok": "Curve A is a sine wave: it is an AC voltage. It reverses direction periodically, its pattern repeats every period T and it passes through 0 V every half-period. Curve B is a 12 V DC voltage: it keeps the same value and its polarity does not change. A voltage that is permanently zero matches neither curve.",
+   "ko": "Look at the shape: a horizontal line, like curve B, is a DC voltage with constant value and polarity. A sine wave, like curve A, is an AC voltage: it reverses direction periodically, repeats every period T and passes through 0 V every half-period. Neither curve is permanently zero.",
+   "key": "Direct current (DC): constant direction, fixed + and − polarity. Alternating current (AC): the direction reverses periodically; the curve repeats every period T.",
+   "notion": "Distinguishing direct current from alternating current",
+   "alt": "Two graphs of the voltage U versus time t. Curve A: a sine wave that goes above then below 0, over two periods; one period is marked with the letter T. Curve B: a horizontal line at 12 V, above 0."
+  },
+  {
+   "title": "Match each converter to its conversion",
+   "sit": "In an installation, converters adapt electrical energy to the needs of the equipment: going from AC to DC, from DC to AC, or changing the value of an AC voltage.",
+   "q": "Place on each conversion the converter that performs it. One card is a trap.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Rectifier",
+    "Inverter",
+    "Transformer",
+    "Alternator"
+   ],
+   "svg": {
+    "inp": "Input",
+    "conv": "Converter",
+    "out": "Output"
+   },
+   "ok": "The rectifier converts AC to DC. The inverter converts DC to AC. The transformer changes the value of an AC voltage, here from 230 V AC to 24 V AC. The Alternator card is the trap: it is a machine that produces alternating current from a rotation, not a converter between two forms of current.",
+   "ko": "Remember the direction of each conversion: rectifier, AC → DC; inverter, DC → AC; transformer, AC → AC with a different voltage, here 230 V AC → 24 V AC. A transformer does not work on DC. The alternator produces alternating current from a rotation: it is a source, not a converter.",
+   "key": "Rectifier: AC → DC. Inverter: DC → AC. Transformer: AC → AC, changes the voltage. Variable frequency drive: AC → DC → AC, at variable frequency.",
+   "notion": "Role of electrical converters",
+   "alt": "Three numbered conversions, each with an input, an unknown converter and an output. 1: AC input, sine wave; DC output, straight line. 2: DC input, straight line; AC output, sine wave. 3: 230 V AC input, large sine wave; 24 V AC output, small sine wave."
+  },
+  {
+   "title": "Mains voltage and frequency",
+   "sit": "In France, the distribution grid supplies an AC voltage at a frequency of 50 Hz: 50 periods per second. The period T is the duration of one pattern: T = 1 / f.",
+   "q": "Choose the exact value for each question.",
+   "groups": [
+    {
+     "label": "1. Voltage of a household socket: U = ?"
+    },
+    {
+     "label": "2. Period of the 50 Hz mains: T = 1 / f = ?"
+    },
+    {
+     "label": "3. At 50 Hz, how many times per second does the current reverse direction?"
+    }
+   ],
+   "svg": {
+    "net": "Mains voltage"
+   },
+   "ok": "A household socket delivers 230 V AC; 400 V is the voltage between two phases. Period: T = 1 / 50 = 0.02 s = 20 ms. The current reverses direction twice per period, so 2 × 50 = 100 times per second.",
+   "ko": "The household socket delivers 230 V; 400 V is measured between two phases and 12 V is an extra-low voltage. For the period: T = 1 / f = 1 / 50 = 0.02 s, or 20 ms. Each period contains two reversals: at 50 Hz, the current therefore reverses direction 100 times per second, not 50.",
+   "key": "French mains: 230 V, 50 Hz. T = 1 / f = 20 ms. Two reversals per period, so 100 per second at 50 Hz.",
+   "notion": "Voltage, frequency and period",
+   "alt": "Graph of the mains voltage U versus time t: a sine wave over two periods. One period is marked, its duration T is unknown. Next to it: f = 50 Hz, and the reminders T = 1 / f and 1 s = 1 000 ms."
+  },
+  {
+   "title": "Adjusting a motor's speed",
+   "sit": "A fan motor is powered by a variable frequency drive. The drive rectifies the mains voltage, 230 V AC at 50 Hz, then converts it back to AC at an adjustable frequency. The lower the frequency, the slower the motor runs.",
+   "q": "Select on the diagram the frequency to apply to reduce the motor speed.",
+   "svg": {
+    "grid": "Mains",
+    "vfd": "Variable frequency drive",
+    "mot": "Motor",
+    "slow": "Speed to reduce"
+   },
+   "ok": "To slow the motor down, the drive delivers a frequency lower than the mains: 35 Hz. At 50 Hz, the motor would run at the same speed as on the mains; at 75 Hz, it would run faster. The drive performs two conversions: AC → DC, then DC → AC at variable frequency.",
+   "ko": "The motor speed follows the frequency of its supply voltage. 50 Hz gives the same speed as on the mains and 75 Hz a higher speed: to reduce the speed, a lower frequency is needed, here 35 Hz. That is the role of the drive: AC → DC, then DC → AC at variable frequency.",
+   "key": "Variable frequency drive: AC → DC → AC. It varies the frequency, and therefore the speed of a motor: lower frequency, lower speed.",
+   "notion": "Variable frequency drive and motor speed",
+   "alt": "Diagram: the mains, 230 V AC at 50 Hz, supplies a variable frequency drive made of two blocks, AC → DC then DC → AC, linked by a DC link. The drive supplies a motor M whose speed must be reduced; the output frequency is unknown. On the right, three values to choose from: 50 Hz, 75 Hz and 35 Hz."
+  },
+  {
+   "title": "Spotting the false statements",
+   "sit": "A colleague has prepared six statements about direct current, alternating current and converters for a training sheet. Some are false.",
+   "q": "Select on the sheet all the false statements.",
+   "items": [
+    "A · A transformer works on direct current",
+    "B · Electronic control boards are powered by low-voltage direct current, for example 24 V DC",
+    "C · At 50 Hz, the current reverses direction 50 times per second",
+    "D · The batteries of an inverter store energy as direct current",
+    "E · A battery delivers a 230 V alternating voltage",
+    "F · A rectifier converts alternating current to direct current"
+   ],
+   "spots": [
+    "Statement A: a transformer works on direct current.",
+    "Statement B: control boards are powered by low-voltage direct current, for example 24 V DC.",
+    "Statement C: at 50 Hz, the current reverses direction 50 times per second.",
+    "Statement D: the batteries of an inverter store energy as direct current.",
+    "Statement E: a battery delivers a 230 V alternating voltage.",
+    "Statement F: a rectifier converts alternating current to direct current."
+   ],
+   "svg": {},
+   "ok": "Three statements are false: A, C and E. A: a transformer only works on AC. C: at 50 Hz, the current reverses direction twice per period, so 100 times per second. E: a battery delivers a low DC voltage, for example 1.5 V. B, D and F are correct.",
+   "ko": "The false statements are A, C and E. A: a transformer works on AC, not on DC. C: 50 Hz means 50 periods per second, so 100 reversals. E: a battery supplies low-voltage direct current, for example 1.5 V, not 230 V AC. B, D and F are correct.",
+   "key": "Battery and cell: direct current. Mains: 230 V AC at 50 Hz, i.e. 100 reversals per second. Transformer: AC only.",
+   "notion": "Sources, uses and converters",
+   "alt": "Sheet of six statements, A to F, illustrated with pictograms. A: transformer, DC. B: electronic board, 24 V DC. C: sine wave, 50 Hz: 50 per second. D: battery, DC. E: cell, 230 V AC. F: rectifier diode, AC → DC."
+  }
+ ]
+},
+es: {
+ name: "Español",
+ ui: {
+  "lang": "Idioma",
+  "module": "F01-ELEC-04 | Corriente continua y corriente alterna",
+  "start": "Comenzar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "validate": "Validar",
+  "result": "Ver mi resultado",
+  "pause": "Pausa",
+  "resume": "Reanudar",
+  "pauseAria": "Pausa: detener las animaciones",
+  "resumeAria": "Reanudar las animaciones",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progreso del reto",
+  "stDone": "completada",
+  "stCur": "en curso",
+  "stTodo": "pendiente",
+  "introTitle": "Acepte el reto de fin de módulo",
+  "introLead": "Ha descubierto las nociones esenciales de este módulo. ¡Ahora le toca ponerlas en práctica!",
+  "introCase": "Usted interviene en equipos eléctricos: reconocer una tensión continua o alterna, asociar cada convertidor a su conversión, hallar la tensión y la frecuencia de la red, regular la velocidad de un motor con un variador y detectar afirmaciones falsas. Su misión: justificar cada respuesta antes de validarla.",
+  "introMeta": "5 etapas · 1 decisión por etapa · corriente continua (DC) y corriente alterna (AC)",
+  "introAlt": "Ilustración: a la izquierda, una pila suministra una tensión continua de 12 V, representada por una recta; al lado, una fuente alterna de 230 V a 50 Hz, representada por una sinusoide. A la derecha, las conversiones de AC a DC y de DC a AC, y la relación T = 1 / f entre el período T, en segundos, y la frecuencia f, en hercios.",
+  "situation": "Situación",
+  "ok": "Respuesta correcta",
+  "ko": "Respuesta incorrecta",
+  "remember": "Para recordar",
+  "needAnswer": "Responda y valide para continuar.",
+  "selected": "Seleccionado",
+  "notSel": "Sin seleccionar",
+  "hDrag": "Arrastre una tarjeta a una zona, o selecciónela y luego elija la zona.",
+  "hMulti": "Varias respuestas posibles.",
+  "hOrder": "Use los botones Subir y Bajar para ordenar las etapas.",
+  "hSpots": "Varios puntos posibles: selecciónelos en el esquema.",
+  "up": "Subir",
+  "down": "Bajar",
+  "moved": "«{l}» movida a la posición {n}.",
+  "legend": "Puntos",
+  "selNone": "Ningún punto seleccionado",
+  "choose": "Elegir…",
+  "zoneEmpty": "Suelte una tarjeta",
+  "data": "Datos",
+  "labelSel": "Tarjeta «{l}» seleccionada. Elija ahora una zona.",
+  "placed": "«{l}» colocada en «{z}».",
+  "removed": "Zona «{z}» vaciada.",
+  "finalTitle": "Su resultado",
+  "score": "Puntuación",
+  "rate": "Tasa de acierto",
+  "passed": "Etapas superadas",
+  "toReview": "Nociones a repasar",
+  "noneReview": "Ninguna: domina todas las nociones.",
+  "lvl3t": "Dominio sólido",
+  "lvl3m": "Excelente trabajo: distingue la corriente continua de la corriente alterna, conoce la tensión y la frecuencia de la red, y asocia cada convertidor a la conversión que realiza.",
+  "lvl2t": "Conocimientos satisfactorios, algunas nociones por consolidar",
+  "lvl2m": "Buena base. Repase las nociones señaladas antes de continuar el itinerario.",
+  "lvl1t": "Repaso recomendado",
+  "lvl1m": "Vuelva a las secuencias de las nociones a repasar y luego intente de nuevo el reto.",
+  "review": "Revisar mis respuestas",
+  "restart": "Reiniciar el reto",
+  "back": "Volver al resultado",
+  "reviewTitle": "Resumen de sus respuestas",
+  "success": "Superada",
+  "fail": "A repasar",
+  "yours": "Su respuesta",
+  "expected": "Respuesta esperada",
+  "noAnswer": "Sin respuesta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página siguiente",
+  "scoreAria": "Puntuación: {s} de {t}",
+  "multiAns": "{c} respuesta(s) correcta(s) de {n} · {w} error(es)"
+ },
+ steps: [
+  {
+   "title": "¿Continua o alterna?",
+   "sit": "Un osciloscopio muestra dos tensiones medidas en un equipo: la curva A y la curva B. El eje vertical representa la tensión U y el eje horizontal el tiempo t.",
+   "q": "Asocie cada descripción a la curva que le corresponde, o a ninguna de las dos.",
+   "items": [
+    "1 · La tensión mantiene siempre el mismo valor",
+    "2 · La corriente cambia de sentido periódicamente",
+    "3 · El mismo patrón se repite en cada período T",
+    "4 · El borne + sigue siendo siempre el borne +",
+    "5 · La tensión pasa por 0 V en cada semiperíodo",
+    "6 · La tensión es nula permanentemente"
+   ],
+   "choices": [
+    "Curva A",
+    "Curva B",
+    "Ninguna de las dos"
+   ],
+   "svg": {
+    "c1": "Curva A",
+    "c2": "Curva B"
+   },
+   "ok": "La curva A es una sinusoide: es una tensión alterna. Cambia de sentido periódicamente, su patrón se repite en cada período T y pasa por 0 V en cada semiperíodo. La curva B es una tensión continua de 12 V: mantiene el mismo valor y su polaridad no cambia. Una tensión nula permanentemente no corresponde a ninguna de las dos curvas.",
+   "ko": "Observe la forma: una recta horizontal, como la curva B, es una tensión continua, de valor y polaridad constantes. Una sinusoide, como la curva A, es una tensión alterna: cambia de sentido periódicamente, se repite en cada período T y pasa por 0 V en cada semiperíodo. Ninguna de las dos curvas es nula permanentemente.",
+   "key": "Corriente continua (DC): sentido constante, polaridad + y − fija. Corriente alterna (AC): el sentido cambia periódicamente; la curva se repite en cada período T.",
+   "notion": "Distinguir corriente continua y corriente alterna",
+   "alt": "Dos gráficos de la tensión U en función del tiempo t. Curva A: una sinusoide que pasa por encima y luego por debajo de 0, durante dos períodos; un período está señalado con la letra T. Curva B: una recta horizontal a 12 V, por encima de 0."
+  },
+  {
+   "title": "Asociar cada convertidor a su conversión",
+   "sit": "En una instalación, los convertidores adaptan la energía eléctrica a las necesidades de los equipos: pasar de alterna a continua, de continua a alterna, o cambiar el valor de una tensión alterna.",
+   "q": "Coloque en cada conversión el convertidor que la realiza. Una tarjeta es una trampa.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Rectificador",
+    "Inversor",
+    "Transformador",
+    "Alternador"
+   ],
+   "svg": {
+    "inp": "Entrada",
+    "conv": "Convertidor",
+    "out": "Salida"
+   },
+   "ok": "El rectificador transforma la alterna en continua. El inversor transforma la continua en alterna. El transformador cambia el valor de una tensión alterna, aquí de 230 V AC a 24 V AC. La tarjeta Alternador es la trampa: es una máquina que produce corriente alterna a partir de una rotación, no un convertidor entre dos formas de corriente.",
+   "ko": "Recuerde el sentido de cada conversión: rectificador, AC → DC; inversor, DC → AC; transformador, AC → AC con otra tensión, aquí 230 V AC → 24 V AC. Un transformador no funciona en continua. El alternador produce corriente alterna a partir de una rotación: es una fuente, no un convertidor.",
+   "key": "Rectificador: AC → DC. Inversor: DC → AC. Transformador: AC → AC, cambia la tensión. Variador de frecuencia: AC → DC → AC, a frecuencia variable.",
+   "notion": "Función de los convertidores eléctricos",
+   "alt": "Tres conversiones numeradas, cada una con una entrada, un convertidor desconocido y una salida. 1: entrada AC, sinusoide; salida DC, recta. 2: entrada DC, recta; salida AC, sinusoide. 3: entrada 230 V AC, sinusoide grande; salida 24 V AC, sinusoide pequeña."
+  },
+  {
+   "title": "Tensión y frecuencia de la red",
+   "sit": "En Francia, la red de distribución suministra una tensión alterna de frecuencia 50 Hz: 50 períodos por segundo. El período T es la duración de un patrón: T = 1 / f.",
+   "q": "Elija el valor exacto para cada pregunta.",
+   "groups": [
+    {
+     "label": "1. Tensión de una toma de corriente doméstica: U = ?"
+    },
+    {
+     "label": "2. Período de la red a 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. A 50 Hz, ¿cuántos cambios de sentido de la corriente por segundo?"
+    }
+   ],
+   "svg": {
+    "net": "Tensión de red"
+   },
+   "ok": "Una toma doméstica suministra 230 V alterna; 400 V es la tensión entre dos fases. Período: T = 1 / 50 = 0,02 s = 20 ms. La corriente cambia de sentido dos veces por período, es decir 2 × 50 = 100 veces por segundo.",
+   "ko": "La toma doméstica suministra 230 V; 400 V se mide entre dos fases y 12 V es una tensión muy baja. Para el período: T = 1 / f = 1 / 50 = 0,02 s, es decir 20 ms. Cada período contiene dos cambios de sentido: a 50 Hz, la corriente cambia por tanto de sentido 100 veces por segundo, y no 50.",
+   "key": "Red francesa: 230 V, 50 Hz. T = 1 / f = 20 ms. Dos cambios de sentido por período, es decir 100 por segundo a 50 Hz.",
+   "notion": "Tensión, frecuencia y período",
+   "alt": "Gráfico de la tensión de red U en función del tiempo t: una sinusoide durante dos períodos. Un período está señalado, su duración T es desconocida. Al lado: f = 50 Hz, y los recordatorios T = 1 / f y 1 s = 1 000 ms."
+  },
+  {
+   "title": "Regular la velocidad de un motor",
+   "sit": "El motor de un ventilador se alimenta con un variador de frecuencia. El variador rectifica la tensión de la red, 230 V AC a 50 Hz, y luego la transforma de nuevo en alterna, a una frecuencia ajustable. Cuanto más baja es la frecuencia, más lento gira el motor.",
+   "q": "Seleccione en el esquema la frecuencia que se debe aplicar para reducir la velocidad del motor.",
+   "svg": {
+    "grid": "Red",
+    "vfd": "Variador de frecuencia",
+    "mot": "Motor",
+    "slow": "Velocidad a reducir"
+   },
+   "ok": "Para ralentizar el motor, el variador entrega una frecuencia inferior a la de la red: 35 Hz. A 50 Hz, el motor giraría a la misma velocidad que en la red; a 75 Hz, giraría más rápido. El variador realiza dos conversiones: AC → DC, y luego DC → AC a frecuencia variable.",
+   "ko": "La velocidad del motor sigue la frecuencia de su tensión de alimentación. 50 Hz da la misma velocidad que en la red y 75 Hz una velocidad mayor: para reducir la velocidad hace falta una frecuencia más baja, aquí 35 Hz. Es la función del variador: AC → DC, y luego DC → AC a frecuencia variable.",
+   "key": "Variador de frecuencia: AC → DC → AC. Hace variar la frecuencia, y por tanto la velocidad de un motor: frecuencia más baja, velocidad menor.",
+   "notion": "Variador de frecuencia y velocidad de un motor",
+   "alt": "Esquema: la red, 230 V AC a 50 Hz, alimenta un variador de frecuencia compuesto por dos bloques, AC → DC y luego DC → AC, unidos por un enlace DC. El variador alimenta un motor M cuya velocidad debe reducirse; la frecuencia de salida es desconocida. A la derecha, tres valores para elegir: 50 Hz, 75 Hz y 35 Hz."
+  },
+  {
+   "title": "Detectar las afirmaciones falsas",
+   "sit": "Un compañero ha preparado seis afirmaciones sobre la corriente continua, la corriente alterna y los convertidores, para una ficha de formación. Algunas son falsas.",
+   "q": "Seleccione en la ficha todas las afirmaciones falsas.",
+   "items": [
+    "A · Un transformador funciona en corriente continua",
+    "B · Las tarjetas electrónicas de regulación se alimentan con corriente continua de baja tensión, por ejemplo 24 V DC",
+    "C · A 50 Hz, la corriente cambia de sentido 50 veces por segundo",
+    "D · Las baterías de un inversor almacenan la energía en corriente continua",
+    "E · Una pila suministra una tensión alterna de 230 V",
+    "F · Un rectificador transforma la corriente alterna en corriente continua"
+   ],
+   "spots": [
+    "Afirmación A: un transformador funciona en corriente continua.",
+    "Afirmación B: las tarjetas de regulación se alimentan con corriente continua de baja tensión, por ejemplo 24 V DC.",
+    "Afirmación C: a 50 Hz, la corriente cambia de sentido 50 veces por segundo.",
+    "Afirmación D: las baterías de un inversor almacenan la energía en corriente continua.",
+    "Afirmación E: una pila suministra una tensión alterna de 230 V.",
+    "Afirmación F: un rectificador transforma la corriente alterna en corriente continua."
+   ],
+   "svg": {},
+   "ok": "Tres afirmaciones son falsas: A, C y E. A: un transformador solo funciona en alterna. C: a 50 Hz, la corriente cambia de sentido dos veces por período, es decir 100 veces por segundo. E: una pila suministra una tensión continua de bajo valor, por ejemplo 1,5 V. B, D y F son correctas.",
+   "ko": "Las afirmaciones falsas son A, C y E. A: un transformador funciona en alterna, no en continua. C: 50 Hz corresponde a 50 períodos por segundo, es decir 100 cambios de sentido. E: una pila suministra corriente continua de baja tensión, por ejemplo 1,5 V, y no 230 V alterna. B, D y F son correctas.",
+   "key": "Pila y batería: corriente continua. Red: 230 V alterna a 50 Hz, es decir 100 cambios de sentido por segundo. Transformador: solo alterna.",
+   "notion": "Fuentes, usos y convertidores",
+   "alt": "Ficha de seis afirmaciones, A a F, ilustradas con pictogramas. A: transformador, DC. B: tarjeta electrónica, 24 V DC. C: sinusoide, 50 Hz: 50 por segundo. D: batería, DC. E: pila, 230 V AC. F: diodo de rectificación, AC → DC."
+  }
+ ]
+},
+pt: {
+ name: "Português",
+ ui: {
+  "lang": "Idioma",
+  "module": "F01-ELEC-04 | Corrente contínua e corrente alternada",
+  "start": "Começar",
+  "prev": "Anterior",
+  "next": "Seguinte",
+  "validate": "Validar",
+  "result": "Ver o meu resultado",
+  "pause": "Pausa",
+  "resume": "Retomar",
+  "pauseAria": "Pausa: parar as animações",
+  "resumeAria": "Retomar as animações",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progresso do desafio",
+  "stDone": "concluída",
+  "stCur": "em curso",
+  "stTodo": "por fazer",
+  "introTitle": "Aceite o desafio de fim de módulo",
+  "introLead": "Descobriu as noções essenciais deste módulo. Agora é a sua vez de as pôr em prática!",
+  "introCase": "Você intervém em equipamentos elétricos: reconhecer uma tensão contínua ou alternada, associar cada conversor à sua conversão, encontrar a tensão e a frequência da rede, regular a velocidade de um motor com um variador e identificar afirmações falsas. Sua missão: justificar cada resposta antes de validá-la.",
+  "introMeta": "5 etapas · 1 decisão por etapa · corrente contínua (DC) e corrente alternada (AC)",
+  "introAlt": "Ilustração: à esquerda, uma pilha fornece uma tensão contínua de 12 V, representada por uma reta; ao lado, uma fonte alternada de 230 V a 50 Hz, representada por uma senoide. À direita, as conversões de AC para DC e de DC para AC, e a relação T = 1 / f entre o período T, em segundos, e a frequência f, em hertz.",
+  "situation": "Situação",
+  "ok": "Resposta correta",
+  "ko": "Resposta incorreta",
+  "remember": "A reter",
+  "needAnswer": "Responda e valide para continuar.",
+  "selected": "Selecionado",
+  "notSel": "Não selecionado",
+  "hDrag": "Arraste um cartão para uma zona, ou selecione-o e escolha depois a zona.",
+  "hMulti": "Várias respostas possíveis.",
+  "hOrder": "Use os botões Subir e Descer para ordenar as etapas.",
+  "hSpots": "Vários pontos possíveis: selecione-os no esquema.",
+  "up": "Subir",
+  "down": "Descer",
+  "moved": "«{l}» movida para a posição {n}.",
+  "legend": "Pontos",
+  "selNone": "Nenhum ponto selecionado",
+  "choose": "Escolher…",
+  "zoneEmpty": "Coloque um cartão",
+  "data": "Dados",
+  "labelSel": "Cartão «{l}» selecionado. Escolha agora uma zona.",
+  "placed": "«{l}» colocado em «{z}».",
+  "removed": "Zona «{z}» esvaziada.",
+  "finalTitle": "O seu resultado",
+  "score": "Pontuação",
+  "rate": "Taxa de sucesso",
+  "passed": "Etapas concluídas com sucesso",
+  "toReview": "Noções a rever",
+  "noneReview": "Nenhuma: domina todas as noções.",
+  "lvl3t": "Domínio sólido",
+  "lvl3m": "Excelente trabalho: você distingue a corrente contínua da corrente alternada, conhece a tensão e a frequência da rede e associa cada conversor à conversão que ele realiza.",
+  "lvl2t": "Conhecimentos satisfatórios, algumas noções a consolidar",
+  "lvl2m": "Boa base. Reveja as noções assinaladas antes de continuar o percurso.",
+  "lvl1t": "Revisão recomendada",
+  "lvl1m": "Retome as sequências ligadas às noções a rever e volte a fazer o desafio.",
+  "review": "Rever as minhas respostas",
+  "restart": "Recomeçar o desafio",
+  "back": "Voltar ao resultado",
+  "reviewTitle": "Síntese das suas respostas",
+  "success": "Concluída",
+  "fail": "A rever",
+  "yours": "A sua resposta",
+  "expected": "Resposta esperada",
+  "noAnswer": "Sem resposta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página seguinte",
+  "scoreAria": "Pontuação: {s} em {t}",
+  "multiAns": "{c} resposta(s) correta(s) em {n} · {w} erro(s)"
+ },
+ steps: [
+  {
+   "title": "Contínua ou alternada?",
+   "sit": "Um osciloscópio exibe duas tensões medidas em um equipamento: a curva A e a curva B. O eixo vertical representa a tensão U e o eixo horizontal o tempo t.",
+   "q": "Associe cada descrição à curva que lhe corresponde, ou a nenhuma das duas.",
+   "items": [
+    "1 · A tensão mantém sempre o mesmo valor",
+    "2 · A corrente muda de sentido periodicamente",
+    "3 · Um mesmo padrão se repete a cada período T",
+    "4 · O terminal + permanece sempre o terminal +",
+    "5 · A tensão passa por 0 V a cada meio período",
+    "6 · A tensão é nula permanentemente"
+   ],
+   "choices": [
+    "Curva A",
+    "Curva B",
+    "Nenhuma das duas"
+   ],
+   "svg": {
+    "c1": "Curva A",
+    "c2": "Curva B"
+   },
+   "ok": "A curva A é uma senoide: é uma tensão alternada. Ela muda de sentido periodicamente, seu padrão se repete a cada período T e ela passa por 0 V a cada meio período. A curva B é uma tensão contínua de 12 V: mantém o mesmo valor e sua polaridade não muda. Uma tensão nula permanentemente não corresponde a nenhuma das duas curvas.",
+   "ko": "Observe o formato: uma reta horizontal, como a curva B, é uma tensão contínua, de valor e polaridade constantes. Uma senoide, como a curva A, é uma tensão alternada: muda de sentido periodicamente, repete-se a cada período T e passa por 0 V a cada meio período. Nenhuma das duas curvas é nula permanentemente.",
+   "key": "Corrente contínua (DC): sentido constante, polaridade + e − fixa. Corrente alternada (AC): o sentido muda periodicamente; a curva se repete a cada período T.",
+   "notion": "Distinguir corrente contínua e corrente alternada",
+   "alt": "Dois gráficos da tensão U em função do tempo t. Curva A: uma senoide que passa acima e depois abaixo de 0, ao longo de dois períodos; um período é indicado pela letra T. Curva B: uma reta horizontal em 12 V, acima de 0."
+  },
+  {
+   "title": "Associar cada conversor à sua conversão",
+   "sit": "Em uma instalação, os conversores adaptam a energia elétrica às necessidades dos equipamentos: passar de alternada para contínua, de contínua para alternada, ou mudar o valor de uma tensão alternada.",
+   "q": "Coloque em cada conversão o conversor que a realiza. Um cartão é uma armadilha.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Retificador",
+    "Inversor",
+    "Transformador",
+    "Alternador"
+   ],
+   "svg": {
+    "inp": "Entrada",
+    "conv": "Conversor",
+    "out": "Saída"
+   },
+   "ok": "O retificador transforma a alternada em contínua. O inversor transforma a contínua em alternada. O transformador muda o valor de uma tensão alternada, aqui de 230 V AC para 24 V AC. O cartão Alternador é a armadilha: é uma máquina que produz corrente alternada a partir de uma rotação, não um conversor entre duas formas de corrente.",
+   "ko": "Lembre o sentido de cada conversão: retificador, AC → DC; inversor, DC → AC; transformador, AC → AC com outra tensão, aqui 230 V AC → 24 V AC. Um transformador não funciona em contínua. O alternador produz corrente alternada a partir de uma rotação: é uma fonte, não um conversor.",
+   "key": "Retificador: AC → DC. Inversor: DC → AC. Transformador: AC → AC, muda a tensão. Variador de frequência: AC → DC → AC, a frequência variável.",
+   "notion": "Função dos conversores elétricos",
+   "alt": "Três conversões numeradas, cada uma com uma entrada, um conversor desconhecido e uma saída. 1: entrada AC, senoide; saída DC, reta. 2: entrada DC, reta; saída AC, senoide. 3: entrada 230 V AC, senoide grande; saída 24 V AC, senoide pequena."
+  },
+  {
+   "title": "Tensão e frequência da rede",
+   "sit": "Na França, a rede de distribuição fornece uma tensão alternada de frequência 50 Hz: 50 períodos por segundo. O período T é a duração de um padrão: T = 1 / f.",
+   "q": "Escolha o valor exato para cada pergunta.",
+   "groups": [
+    {
+     "label": "1. Tensão de uma tomada doméstica: U = ?"
+    },
+    {
+     "label": "2. Período da rede a 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. A 50 Hz, quantas mudanças de sentido da corrente por segundo?"
+    }
+   ],
+   "svg": {
+    "net": "Tensão da rede"
+   },
+   "ok": "Uma tomada doméstica fornece 230 V alternada; 400 V é a tensão entre duas fases. Período: T = 1 / 50 = 0,02 s = 20 ms. A corrente muda de sentido duas vezes por período, ou seja, 2 × 50 = 100 vezes por segundo.",
+   "ko": "A tomada doméstica fornece 230 V; 400 V mede-se entre duas fases e 12 V é uma tensão muito baixa. Para o período: T = 1 / f = 1 / 50 = 0,02 s, ou seja, 20 ms. Cada período contém duas mudanças de sentido: a 50 Hz, a corrente muda portanto de sentido 100 vezes por segundo, e não 50.",
+   "key": "Rede francesa: 230 V, 50 Hz. T = 1 / f = 20 ms. Duas mudanças de sentido por período, ou seja, 100 por segundo a 50 Hz.",
+   "notion": "Tensão, frequência e período",
+   "alt": "Gráfico da tensão da rede U em função do tempo t: uma senoide ao longo de dois períodos. Um período é indicado, sua duração T é desconhecida. Ao lado: f = 50 Hz, e os lembretes T = 1 / f e 1 s = 1 000 ms."
+  },
+  {
+   "title": "Regular a velocidade de um motor",
+   "sit": "O motor de um ventilador é alimentado por um variador de frequência. O variador retifica a tensão da rede, 230 V AC a 50 Hz, e depois a transforma novamente em alternada, a uma frequência ajustável. Quanto mais baixa a frequência, mais lentamente o motor gira.",
+   "q": "Selecione no esquema a frequência a aplicar para reduzir a velocidade do motor.",
+   "svg": {
+    "grid": "Rede",
+    "vfd": "Variador de frequência",
+    "mot": "Motor",
+    "slow": "Velocidade a reduzir"
+   },
+   "ok": "Para desacelerar o motor, o variador fornece uma frequência inferior à da rede: 35 Hz. A 50 Hz, o motor giraria na mesma velocidade que na rede; a 75 Hz, giraria mais rápido. O variador realiza duas conversões: AC → DC, depois DC → AC a frequência variável.",
+   "ko": "A velocidade do motor acompanha a frequência da sua tensão de alimentação. 50 Hz dá a mesma velocidade que na rede e 75 Hz uma velocidade mais alta: para reduzir a velocidade, é preciso uma frequência mais baixa, aqui 35 Hz. É a função do variador: AC → DC, depois DC → AC a frequência variável.",
+   "key": "Variador de frequência: AC → DC → AC. Faz variar a frequência e, portanto, a velocidade de um motor: frequência mais baixa, velocidade menor.",
+   "notion": "Variador de frequência e velocidade de um motor",
+   "alt": "Esquema: a rede, 230 V AC a 50 Hz, alimenta um variador de frequência composto por dois blocos, AC → DC e depois DC → AC, ligados por um barramento DC. O variador alimenta um motor M cuja velocidade deve ser reduzida; a frequência de saída é desconhecida. À direita, três valores para escolher: 50 Hz, 75 Hz e 35 Hz."
+  },
+  {
+   "title": "Identificar as afirmações falsas",
+   "sit": "Um colega preparou seis afirmações sobre a corrente contínua, a corrente alternada e os conversores, para uma ficha de formação. Algumas são falsas.",
+   "q": "Selecione na ficha todas as afirmações falsas.",
+   "items": [
+    "A · Um transformador funciona em corrente contínua",
+    "B · As placas eletrônicas de regulação são alimentadas em corrente contínua de baixa tensão, por exemplo 24 V DC",
+    "C · A 50 Hz, a corrente muda de sentido 50 vezes por segundo",
+    "D · As baterias de um inversor armazenam a energia em corrente contínua",
+    "E · Uma pilha fornece uma tensão alternada de 230 V",
+    "F · Um retificador transforma a corrente alternada em corrente contínua"
+   ],
+   "spots": [
+    "Afirmação A: um transformador funciona em corrente contínua.",
+    "Afirmação B: as placas de regulação são alimentadas em corrente contínua de baixa tensão, por exemplo 24 V DC.",
+    "Afirmação C: a 50 Hz, a corrente muda de sentido 50 vezes por segundo.",
+    "Afirmação D: as baterias de um inversor armazenam a energia em corrente contínua.",
+    "Afirmação E: uma pilha fornece uma tensão alternada de 230 V.",
+    "Afirmação F: um retificador transforma a corrente alternada em corrente contínua."
+   ],
+   "svg": {},
+   "ok": "Três afirmações são falsas: A, C e E. A: um transformador só funciona em alternada. C: a 50 Hz, a corrente muda de sentido duas vezes por período, ou seja, 100 vezes por segundo. E: uma pilha fornece uma tensão contínua de baixo valor, por exemplo 1,5 V. B, D e F estão corretas.",
+   "ko": "As afirmações falsas são A, C e E. A: um transformador funciona em alternada, não em contínua. C: 50 Hz corresponde a 50 períodos por segundo, ou seja, 100 mudanças de sentido. E: uma pilha fornece corrente contínua de baixa tensão, por exemplo 1,5 V, e não 230 V alternada. B, D e F estão corretas.",
+   "key": "Pilha e bateria: corrente contínua. Rede: 230 V alternada a 50 Hz, ou seja, 100 mudanças de sentido por segundo. Transformador: somente alternada.",
+   "notion": "Fontes, usos e conversores",
+   "alt": "Ficha de seis afirmações, A a F, ilustradas por pictogramas. A: transformador, DC. B: placa eletrônica, 24 V DC. C: senoide, 50 Hz: 50 por segundo. D: bateria, DC. E: pilha, 230 V AC. F: diodo de retificação, AC → DC."
+  }
+ ]
+},
+it: {
+ name: "Italiano",
+ ui: {
+  "lang": "Lingua",
+  "module": "F01-ELEC-04 | Corrente continua e corrente alternata",
+  "start": "Inizia",
+  "prev": "Indietro",
+  "next": "Avanti",
+  "validate": "Conferma",
+  "result": "Vedi il mio risultato",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "pauseAria": "Pausa: ferma le animazioni",
+  "resumeAria": "Riprendi le animazioni",
+  "stepOf": "Tappa {n} di {t}",
+  "progress": "Avanzamento della sfida",
+  "stDone": "completata",
+  "stCur": "in corso",
+  "stTodo": "da fare",
+  "introTitle": "Accetta la sfida di fine modulo",
+  "introLead": "Hai scoperto i concetti essenziali di questo modulo. Ora tocca a te metterli in pratica!",
+  "introCase": "Lei interviene su apparecchiature elettriche: riconoscere una tensione continua o alternata, associare ogni convertitore alla sua conversione, ritrovare la tensione e la frequenza di rete, regolare la velocità di un motore con un inverter e individuare affermazioni false. La sua missione: giustificare ogni risposta prima di confermarla.",
+  "introMeta": "5 fasi · 1 decisione per fase · corrente continua (DC) e corrente alternata (AC)",
+  "introAlt": "Illustrazione: a sinistra, una pila fornisce una tensione continua di 12 V, rappresentata da una retta; accanto, una sorgente alternata di 230 V a 50 Hz, rappresentata da una sinusoide. A destra, le conversioni da AC a DC e da DC ad AC, e la relazione T = 1 / f tra il periodo T, in secondi, e la frequenza f, in hertz.",
+  "situation": "Situazione",
+  "ok": "Risposta corretta",
+  "ko": "Risposta errata",
+  "remember": "Da ricordare",
+  "needAnswer": "Rispondi, poi conferma per continuare.",
+  "selected": "Selezionato",
+  "notSel": "Non selezionato",
+  "hDrag": "Trascina una carta su una zona, oppure selezionala e scegli poi la zona.",
+  "hMulti": "Più risposte possibili.",
+  "hOrder": "Usa i pulsanti Su e Giù per ordinare le fasi.",
+  "hSpots": "Più punti possibili: selezionali sullo schema.",
+  "up": "Su",
+  "down": "Giù",
+  "moved": "«{l}» spostata in posizione {n}.",
+  "legend": "Punti",
+  "selNone": "Nessun punto selezionato",
+  "choose": "Scegli…",
+  "zoneEmpty": "Inserisci una carta",
+  "data": "Dati",
+  "labelSel": "Carta «{l}» selezionata. Ora scegli una zona.",
+  "placed": "«{l}» inserita in «{z}».",
+  "removed": "Zona «{z}» svuotata.",
+  "finalTitle": "Il tuo risultato",
+  "score": "Punteggio",
+  "rate": "Percentuale di successo",
+  "passed": "Tappe superate",
+  "toReview": "Concetti da ripassare",
+  "noneReview": "Nessuno: padroneggi tutti i concetti.",
+  "lvl3t": "Padronanza solida",
+  "lvl3m": "Ottimo lavoro: distingue la corrente continua dalla corrente alternata, conosce la tensione e la frequenza di rete e associa ogni convertitore alla conversione che realizza.",
+  "lvl2t": "Conoscenze soddisfacenti, alcuni concetti da consolidare",
+  "lvl2m": "Buona base. Ripassa i concetti segnalati prima di proseguire il percorso.",
+  "lvl1t": "Ripasso consigliato",
+  "lvl1m": "Riprendi le sequenze legate ai concetti da ripassare, poi affronta di nuovo la sfida.",
+  "review": "Rivedi le mie risposte",
+  "restart": "Ricomincia la sfida",
+  "back": "Torna al risultato",
+  "reviewTitle": "Sintesi delle tue risposte",
+  "success": "Superata",
+  "fail": "Da ripassare",
+  "yours": "La tua risposta",
+  "expected": "Risposta attesa",
+  "noAnswer": "Nessuna risposta",
+  "step": "Tappa",
+  "page": "Pagina {n} di {t}",
+  "prevPage": "Pagina precedente",
+  "nextPage": "Pagina successiva",
+  "scoreAria": "Punteggio: {s} su {t}",
+  "multiAns": "{c} risposta/e corretta/e su {n} · {w} errore/i"
+ },
+ steps: [
+  {
+   "title": "Continua o alternata?",
+   "sit": "Un oscilloscopio mostra due tensioni rilevate su un'apparecchiatura: la curva A e la curva B. L'asse verticale rappresenta la tensione U, l'asse orizzontale il tempo t.",
+   "q": "Associ ogni descrizione alla curva corrispondente, oppure a nessuna delle due.",
+   "items": [
+    "1 · La tensione mantiene sempre lo stesso valore",
+    "2 · La corrente cambia verso periodicamente",
+    "3 · Lo stesso andamento si ripete a ogni periodo T",
+    "4 · Il morsetto + resta sempre il morsetto +",
+    "5 · La tensione passa per 0 V a ogni semiperiodo",
+    "6 · La tensione è sempre nulla"
+   ],
+   "choices": [
+    "Curva A",
+    "Curva B",
+    "Nessuna delle due"
+   ],
+   "svg": {
+    "c1": "Curva A",
+    "c2": "Curva B"
+   },
+   "ok": "La curva A è una sinusoide: è una tensione alternata. Cambia verso periodicamente, il suo andamento si ripete a ogni periodo T e passa per 0 V a ogni semiperiodo. La curva B è una tensione continua di 12 V: mantiene lo stesso valore e la sua polarità non cambia. Una tensione sempre nulla non corrisponde a nessuna delle due curve.",
+   "ko": "Osservi l'andamento: una retta orizzontale, come la curva B, è una tensione continua, di valore e polarità costanti. Una sinusoide, come la curva A, è una tensione alternata: cambia verso periodicamente, si ripete a ogni periodo T e passa per 0 V a ogni semiperiodo. Nessuna delle due curve è sempre nulla.",
+   "key": "Corrente continua (DC): verso costante, polarità + e − fissa. Corrente alternata (AC): il verso cambia periodicamente; la curva si ripete a ogni periodo T.",
+   "notion": "Distinguere corrente continua e corrente alternata",
+   "alt": "Due grafici della tensione U in funzione del tempo t. Curva A: una sinusoide che passa sopra e poi sotto lo 0, su due periodi; un periodo è indicato dalla lettera T. Curva B: una retta orizzontale a 12 V, sopra lo 0."
+  },
+  {
+   "title": "Associare ogni convertitore alla sua conversione",
+   "sit": "In un impianto, i convertitori adattano l'energia elettrica alle esigenze delle apparecchiature: passare da alternata a continua, da continua ad alternata, o cambiare il valore di una tensione alternata.",
+   "q": "Collochi su ogni conversione il convertitore che la realizza. Una carta è una trappola.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Raddrizzatore",
+    "Inverter",
+    "Trasformatore",
+    "Alternatore"
+   ],
+   "svg": {
+    "inp": "Ingresso",
+    "conv": "Convertitore",
+    "out": "Uscita"
+   },
+   "ok": "Il raddrizzatore trasforma l'alternata in continua. L'inverter trasforma la continua in alternata. Il trasformatore cambia il valore di una tensione alternata, qui da 230 V AC a 24 V AC. La carta Alternatore è la trappola: è una macchina che produce corrente alternata a partire da una rotazione, non un convertitore tra due forme di corrente.",
+   "ko": "Ricordi il verso di ogni conversione: raddrizzatore, AC → DC; inverter, DC → AC; trasformatore, AC → AC con un'altra tensione, qui 230 V AC → 24 V AC. Un trasformatore non funziona in continua. L'alternatore produce corrente alternata a partire da una rotazione: è una sorgente, non un convertitore.",
+   "key": "Raddrizzatore: AC → DC. Inverter: DC → AC. Trasformatore: AC → AC, cambia la tensione. Variatore di frequenza: AC → DC → AC, a frequenza variabile.",
+   "notion": "Ruolo dei convertitori elettrici",
+   "alt": "Tre conversioni numerate, ciascuna con un ingresso, un convertitore sconosciuto e un'uscita. 1: ingresso AC, sinusoide; uscita DC, retta. 2: ingresso DC, retta; uscita AC, sinusoide. 3: ingresso 230 V AC, sinusoide grande; uscita 24 V AC, sinusoide piccola."
+  },
+  {
+   "title": "Tensione e frequenza di rete",
+   "sit": "In Francia, la rete di distribuzione fornisce una tensione alternata di frequenza 50 Hz: 50 periodi al secondo. Il periodo T è la durata di un andamento: T = 1 / f.",
+   "q": "Scelga il valore esatto per ogni domanda.",
+   "groups": [
+    {
+     "label": "1. Tensione di una presa di corrente domestica: U = ?"
+    },
+    {
+     "label": "2. Periodo della rete a 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. A 50 Hz, quanti cambi di verso della corrente al secondo?"
+    }
+   ],
+   "svg": {
+    "net": "Tensione di rete"
+   },
+   "ok": "Una presa domestica fornisce 230 V alternata; 400 V è la tensione tra due fasi. Periodo: T = 1 / 50 = 0,02 s = 20 ms. La corrente cambia verso due volte per periodo, cioè 2 × 50 = 100 volte al secondo.",
+   "ko": "La presa domestica fornisce 230 V; 400 V si misura tra due fasi e 12 V è una tensione molto bassa. Per il periodo: T = 1 / f = 1 / 50 = 0,02 s, cioè 20 ms. Ogni periodo contiene due cambi di verso: a 50 Hz, la corrente cambia quindi verso 100 volte al secondo, e non 50.",
+   "key": "Rete francese: 230 V, 50 Hz. T = 1 / f = 20 ms. Due cambi di verso per periodo, cioè 100 al secondo a 50 Hz.",
+   "notion": "Tensione, frequenza e periodo",
+   "alt": "Grafico della tensione di rete U in funzione del tempo t: una sinusoide su due periodi. Un periodo è indicato, la sua durata T è sconosciuta. Accanto: f = 50 Hz, e i richiami T = 1 / f e 1 s = 1 000 ms."
+  },
+  {
+   "title": "Regolare la velocità di un motore",
+   "sit": "Il motore di un ventilatore è alimentato da un variatore di frequenza. Il variatore raddrizza la tensione di rete, 230 V AC a 50 Hz, poi la trasforma di nuovo in alternata, a una frequenza regolabile. Più la frequenza è bassa, più il motore gira lentamente.",
+   "q": "Selezioni sullo schema la frequenza da applicare per ridurre la velocità del motore.",
+   "svg": {
+    "grid": "Rete",
+    "vfd": "Variatore di frequenza",
+    "mot": "Motore",
+    "slow": "Velocità da ridurre"
+   },
+   "ok": "Per rallentare il motore, il variatore fornisce una frequenza inferiore a quella di rete: 35 Hz. A 50 Hz, il motore girerebbe alla stessa velocità che in rete; a 75 Hz, girerebbe più veloce. Il variatore realizza due conversioni: AC → DC, poi DC → AC a frequenza variabile.",
+   "ko": "La velocità del motore segue la frequenza della sua tensione di alimentazione. 50 Hz dà la stessa velocità che in rete e 75 Hz una velocità più alta: per ridurre la velocità serve una frequenza più bassa, qui 35 Hz. È il ruolo del variatore: AC → DC, poi DC → AC a frequenza variabile.",
+   "key": "Variatore di frequenza: AC → DC → AC. Fa variare la frequenza, e quindi la velocità di un motore: frequenza più bassa, velocità minore.",
+   "notion": "Variatore di frequenza e velocità di un motore",
+   "alt": "Schema: la rete, 230 V AC a 50 Hz, alimenta un variatore di frequenza composto da due blocchi, AC → DC poi DC → AC, collegati da un collegamento DC. Il variatore alimenta un motore M di cui occorre ridurre la velocità; la frequenza di uscita è sconosciuta. A destra, tre valori tra cui scegliere: 50 Hz, 75 Hz e 35 Hz."
+  },
+  {
+   "title": "Individuare le affermazioni false",
+   "sit": "Un collega ha preparato sei affermazioni sulla corrente continua, la corrente alternata e i convertitori, per una scheda di formazione. Alcune sono false.",
+   "q": "Selezioni sulla scheda tutte le affermazioni false.",
+   "items": [
+    "A · Un trasformatore funziona in corrente continua",
+    "B · Le schede elettroniche di regolazione sono alimentate in corrente continua a bassa tensione, ad esempio 24 V DC",
+    "C · A 50 Hz, la corrente cambia verso 50 volte al secondo",
+    "D · Le batterie di un inverter accumulano l'energia in corrente continua",
+    "E · Una pila fornisce una tensione alternata di 230 V",
+    "F · Un raddrizzatore trasforma la corrente alternata in corrente continua"
+   ],
+   "spots": [
+    "Affermazione A: un trasformatore funziona in corrente continua.",
+    "Affermazione B: le schede di regolazione sono alimentate in corrente continua a bassa tensione, ad esempio 24 V DC.",
+    "Affermazione C: a 50 Hz, la corrente cambia verso 50 volte al secondo.",
+    "Affermazione D: le batterie di un inverter accumulano l'energia in corrente continua.",
+    "Affermazione E: una pila fornisce una tensione alternata di 230 V.",
+    "Affermazione F: un raddrizzatore trasforma la corrente alternata in corrente continua."
+   ],
+   "svg": {},
+   "ok": "Tre affermazioni sono false: A, C ed E. A: un trasformatore funziona solo in alternata. C: a 50 Hz, la corrente cambia verso due volte per periodo, cioè 100 volte al secondo. E: una pila fornisce una tensione continua di basso valore, ad esempio 1,5 V. B, D ed F sono corrette.",
+   "ko": "Le affermazioni false sono A, C ed E. A: un trasformatore funziona in alternata, non in continua. C: 50 Hz corrisponde a 50 periodi al secondo, quindi a 100 cambi di verso. E: una pila fornisce corrente continua a bassa tensione, ad esempio 1,5 V, e non 230 V alternata. B, D ed F sono corrette.",
+   "key": "Pila e batteria: corrente continua. Rete: 230 V alternata a 50 Hz, cioè 100 cambi di verso al secondo. Trasformatore: solo alternata.",
+   "notion": "Sorgenti, usi e convertitori",
+   "alt": "Scheda di sei affermazioni, da A a F, illustrate da pittogrammi. A: trasformatore, DC. B: scheda elettronica, 24 V DC. C: sinusoide, 50 Hz: 50 al secondo. D: batteria, DC. E: pila, 230 V AC. F: diodo di raddrizzamento, AC → DC."
+  }
+ ]
+},
+ro: {
+ "name": "Română",
+ "ui": {
+  "lang": "Limbă",
+  "module": "F01-ELEC-04 | Curent continuu și curent alternativ",
+  "start": "Începe",
+  "prev": "Înapoi",
+  "next": "Următorul",
+  "validate": "Validează",
+  "result": "Vezi rezultatul meu",
+  "pause": "Pauză",
+  "resume": "Reia",
+  "pauseAria": "Pauză: oprește animațiile",
+  "resumeAria": "Reia animațiile",
+  "stepOf": "Etapa {n} din {t}",
+  "progress": "Progresul provocării",
+  "stDone": "finalizată",
+  "stCur": "în curs",
+  "stTodo": "urmează",
+  "introTitle": "Acceptă provocarea de final de modul",
+  "introLead": "Ai descoperit noțiunile esențiale ale acestui modul. Acum este rândul tău să le pui în practică!",
+  "introCase": "Intervenți asupra unor echipamente electrice: recunoașteți o tensiune continuă sau alternativă, asociați fiecare convertor cu conversia sa, regăsiți tensiunea și frecvența rețelei, reglați viteza unui motor cu un variator și identificați afirmațiile false. Misiunea dumneavoastră: justificați fiecare răspuns înainte de a-l valida.",
+  "introMeta": "5 etape · 1 decizie pe etapă · curent continuu (DC) și curent alternativ (AC)",
+  "introAlt": "Ilustrație: în stânga, o pilă furnizează o tensiune continuă de 12 V, reprezentată printr-o dreaptă; alături, o sursă alternativă de 230 V la 50 Hz, reprezentată printr-o sinusoidă. În dreapta, conversiile AC în DC și DC în AC, precum și relația T = 1 / f între perioada T, în secunde, și frecvența f, în herți.",
+  "situation": "Situație",
+  "ok": "Răspuns corect",
+  "ko": "Răspuns incorect",
+  "remember": "De reținut",
+  "needAnswer": "Răspunde, apoi validează pentru a continua.",
+  "selected": "Selectat",
+  "notSel": "Neselectat",
+  "hDrag": "Trage un card pe o zonă sau selectează-l și alege apoi zona.",
+  "hMulti": "Sunt posibile mai multe răspunsuri.",
+  "hOrder": "Folosește butoanele Sus și Jos pentru a ordona etapele.",
+  "hSpots": "Sunt posibile mai multe repere: selectează-le pe schemă.",
+  "up": "Sus",
+  "down": "Jos",
+  "moved": "„{l}” mutată pe poziția {n}.",
+  "legend": "Repere",
+  "selNone": "Niciun reper selectat",
+  "choose": "Alege…",
+  "zoneEmpty": "Plasează un card",
+  "data": "Date",
+  "labelSel": "Cardul „{l}” a fost selectat. Alege acum o zonă.",
+  "placed": "„{l}” plasat în „{z}”.",
+  "removed": "Zona „{z}” a fost golită.",
+  "finalTitle": "Rezultatul tău",
+  "score": "Scor",
+  "rate": "Rată de reușită",
+  "passed": "Etape reușite",
+  "toReview": "Noțiuni de recapitulat",
+  "noneReview": "Niciuna: stăpânești toate noțiunile.",
+  "lvl3t": "Stăpânire solidă",
+  "lvl3m": "Muncă excelentă: distingeți curentul continuu de cel alternativ, cunoașteți tensiunea și frecvența rețelei și asociați fiecare convertor cu conversia pe care o realizează.",
+  "lvl2t": "Cunoștințe satisfăcătoare, câteva noțiuni de consolidat",
+  "lvl2m": "Bază bună. Recapitulează noțiunile semnalate înainte de a continua parcursul.",
+  "lvl1t": "Recapitulare recomandată",
+  "lvl1m": "Reia secvențele legate de noțiunile de recapitulat, apoi încearcă din nou provocarea.",
+  "review": "Revezi răspunsurile",
+  "restart": "Reia provocarea",
+  "back": "Înapoi la rezultat",
+  "reviewTitle": "Sinteza răspunsurilor tale",
+  "success": "Reușită",
+  "fail": "De recapitulat",
+  "yours": "Răspunsul tău",
+  "expected": "Răspuns așteptat",
+  "noAnswer": "Fără răspuns",
+  "step": "Etapa",
+  "page": "Pagina {n} din {t}",
+  "prevPage": "Pagina anterioară",
+  "nextPage": "Pagina următoare",
+  "scoreAria": "Scor: {s} din {t}",
+  "multiAns": "{c} răspunsuri corecte din {n} · {w} erori"
+ },
+ "steps": [
+  {
+   "title": "Continuu sau alternativ?",
+   "sit": "Un osciloscop afișează două tensiuni măsurate pe un echipament: curba A și curba B. Axa verticală reprezintă tensiunea U, axa orizontală timpul t.",
+   "q": "Asociați fiecare descriere cu curba corespunzătoare sau cu niciuna dintre cele două.",
+   "items": [
+    "1 · Tensiunea își păstrează mereu aceeași valoare",
+    "2 · Curentul își schimbă periodic sensul",
+    "3 · Același model se repetă la fiecare perioadă T",
+    "4 · Borna + rămâne mereu borna +",
+    "5 · Tensiunea trece prin 0 V la fiecare semiperioadă",
+    "6 · Tensiunea este permanent nulă"
+   ],
+   "choices": [
+    "Curba A",
+    "Curba B",
+    "Niciuna dintre cele două"
+   ],
+   "svg": {
+    "c1": "Curba A",
+    "c2": "Curba B"
+   },
+   "ok": "Curba A este o sinusoidă: este o tensiune alternativă. Își schimbă periodic sensul, modelul se repetă la fiecare perioadă T și trece prin 0 V la fiecare semiperioadă. Curba B este o tensiune continuă de 12 V: își păstrează valoarea, iar polaritatea nu se schimbă. O tensiune permanent nulă nu corespunde niciuneia dintre curbe.",
+   "ko": "Observați forma: o dreaptă orizontală, ca la curba B, este o tensiune continuă, cu valoare și polaritate constante. O sinusoidă, ca la curba A, este o tensiune alternativă: își schimbă periodic sensul, se repetă la fiecare perioadă T și trece prin 0 V la fiecare semiperioadă. Nicio curbă nu este permanent nulă.",
+   "key": "Curent continuu (DC): sens constant, polaritate + și − fixă. Curent alternativ (AC): sensul se schimbă periodic; curba se repetă la fiecare perioadă T.",
+   "notion": "Deosebirea dintre curentul continuu și cel alternativ",
+   "alt": "Două grafice ale tensiunii U în funcție de timpul t. Curba A: o sinusoidă care trece deasupra, apoi dedesubtul lui 0, pe două perioade; o perioadă este marcată cu litera T. Curba B: o dreaptă orizontală la 12 V, deasupra lui 0."
+  },
+  {
+   "title": "Fiecare convertor cu conversia sa",
+   "sit": "Într-o instalație, convertoarele adaptează energia electrică la nevoile echipamentelor: trecerea de la alternativ la continuu, de la continuu la alternativ sau schimbarea valorii unei tensiuni alternative.",
+   "q": "Plasați pe fiecare conversie convertorul care o realizează. O carte este o capcană.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Redresor",
+    "Invertor",
+    "Transformator",
+    "Alternator"
+   ],
+   "svg": {
+    "inp": "Intrare",
+    "conv": "Convertor",
+    "out": "Ieșire"
+   },
+   "ok": "Redresorul transformă curentul alternativ în curent continuu. Invertorul transformă curentul continuu în curent alternativ. Transformatorul schimbă valoarea unei tensiuni alternative, aici de la 230 V AC la 24 V AC. Cartea Alternator este capcana: este o mașină care produce curent alternativ dintr-o rotație, nu un convertor între două forme de curent.",
+   "ko": "Rețineți sensul fiecărei conversii: redresor, AC → DC; invertor, DC → AC; transformator, AC → AC cu altă tensiune, aici 230 V AC → 24 V AC. Un transformator nu funcționează în curent continuu. Alternatorul produce curent alternativ dintr-o rotație: este o sursă, nu un convertor.",
+   "key": "Redresor: AC → DC. Invertor: DC → AC. Transformator: AC → AC, schimbă tensiunea. Variator de frecvență: AC → DC → AC, cu frecvență variabilă.",
+   "notion": "Rolul convertoarelor electrice",
+   "alt": "Trei conversii numerotate, fiecare cu o intrare, un convertor necunoscut și o ieșire. 1: intrare AC, sinusoidă; ieșire DC, dreaptă. 2: intrare DC, dreaptă; ieșire AC, sinusoidă. 3: intrare 230 V AC, sinusoidă mare; ieșire 24 V AC, sinusoidă mică."
+  },
+  {
+   "title": "Tensiunea și frecvența rețelei",
+   "sit": "În Franța, rețeaua de distribuție furnizează o tensiune alternativă cu frecvența de 50 Hz: 50 de perioade pe secundă. Perioada T este durata unui model: T = 1 / f.",
+   "q": "Alegeți valoarea exactă pentru fiecare întrebare.",
+   "groups": [
+    {
+     "label": "1. Tensiunea unei prize casnice: U = ?"
+    },
+    {
+     "label": "2. Perioada rețelei la 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. La 50 Hz, de câte ori își schimbă curentul sensul pe secundă?"
+    }
+   ],
+   "svg": {
+    "net": "Tensiunea rețelei"
+   },
+   "ok": "O priză casnică furnizează 230 V alternativ; 400 V este tensiunea dintre două faze. Perioada: T = 1 / 50 = 0,02 s = 20 ms. Curentul își schimbă sensul de două ori pe perioadă, adică 2 × 50 = 100 de ori pe secundă.",
+   "ko": "Priza casnică furnizează 230 V; 400 V se măsoară între două faze, iar 12 V este o tensiune foarte joasă. Pentru perioadă: T = 1 / f = 1 / 50 = 0,02 s, adică 20 ms. Fiecare perioadă conține două schimbări de sens: la 50 Hz, curentul își schimbă deci sensul de 100 de ori pe secundă, nu de 50.",
+   "key": "Rețeaua franceză: 230 V, 50 Hz. T = 1 / f = 20 ms. Două schimbări de sens pe perioadă, adică 100 pe secundă la 50 Hz.",
+   "notion": "Tensiune, frecvență și perioadă",
+   "alt": "Grafic al tensiunii rețelei U în funcție de timpul t: o sinusoidă pe două perioade. O perioadă este marcată, durata ei T este necunoscută. Alături: f = 50 Hz și reperele T = 1 / f și 1 s = 1 000 ms."
+  },
+  {
+   "title": "Reglarea vitezei unui motor",
+   "sit": "Motorul unui ventilator este alimentat printr-un variator de frecvență. Variatorul redresează tensiunea rețelei, 230 V AC la 50 Hz, apoi o transformă din nou în alternativ, la o frecvență reglabilă. Cu cât frecvența este mai mică, cu atât motorul se rotește mai încet.",
+   "q": "Selectați pe schemă frecvența de aplicat pentru a reduce viteza motorului.",
+   "svg": {
+    "grid": "Rețea",
+    "vfd": "Variator de frecvență",
+    "mot": "Motor",
+    "slow": "Viteză de redus"
+   },
+   "ok": "Pentru a încetini motorul, variatorul furnizează o frecvență mai mică decât cea a rețelei: 35 Hz. La 50 Hz, motorul s-ar roti la aceeași viteză ca pe rețea; la 75 Hz, s-ar roti mai repede. Variatorul realizează două conversii: AC → DC, apoi DC → AC cu frecvență variabilă.",
+   "ko": "Viteza motorului urmează frecvența tensiunii de alimentare. 50 Hz dă aceeași viteză ca pe rețea, iar 75 Hz o viteză mai mare: pentru a reduce viteza, este nevoie de o frecvență mai mică, aici 35 Hz. Acesta este rolul variatorului: AC → DC, apoi DC → AC cu frecvență variabilă.",
+   "key": "Variator de frecvență: AC → DC → AC. Face să varieze frecvența și, prin urmare, viteza unui motor: frecvență mai mică, viteză mai mică.",
+   "notion": "Variatorul de frecvență și viteza unui motor",
+   "alt": "Schemă: rețeaua, 230 V AC la 50 Hz, alimentează un variator de frecvență format din două blocuri, AC → DC apoi DC → AC, legate printr-o legătură DC. Variatorul alimentează un motor M a cărui viteză trebuie redusă; frecvența de ieșire este necunoscută. În dreapta, trei valori de ales: 50 Hz, 75 Hz și 35 Hz."
+  },
+  {
+   "title": "Identificarea afirmațiilor false",
+   "sit": "Un coleg a pregătit șase afirmații despre curentul continuu, curentul alternativ și convertoare, pentru o fișă de instruire. Unele sunt false.",
+   "q": "Selectați pe fișă toate afirmațiile false.",
+   "items": [
+    "A · Un transformator funcționează în curent continuu",
+    "B · Plăcile electronice de reglare sunt alimentate în curent continuu de joasă tensiune, de exemplu 24 V DC",
+    "C · La 50 Hz, curentul își schimbă sensul de 50 de ori pe secundă",
+    "D · Bateriile unui invertor stochează energia în curent continuu",
+    "E · O pilă furnizează o tensiune alternativă de 230 V",
+    "F · Un redresor transformă curentul alternativ în curent continuu"
+   ],
+   "spots": [
+    "Afirmația A: un transformator funcționează în curent continuu.",
+    "Afirmația B: plăcile de reglare sunt alimentate în curent continuu de joasă tensiune, de exemplu 24 V DC.",
+    "Afirmația C: la 50 Hz, curentul își schimbă sensul de 50 de ori pe secundă.",
+    "Afirmația D: bateriile unui invertor stochează energia în curent continuu.",
+    "Afirmația E: o pilă furnizează o tensiune alternativă de 230 V.",
+    "Afirmația F: un redresor transformă curentul alternativ în curent continuu."
+   ],
+   "svg": {},
+   "ok": "Trei afirmații sunt false: A, C și E. A: un transformator funcționează numai în alternativ. C: la 50 Hz, curentul își schimbă sensul de două ori pe perioadă, adică de 100 de ori pe secundă. E: o pilă furnizează o tensiune continuă de valoare mică, de exemplu 1,5 V. B, D și F sunt corecte.",
+   "ko": "Afirmațiile false sunt A, C și E. A: un transformator funcționează în alternativ, nu în continuu. C: 50 Hz înseamnă 50 de perioade pe secundă, deci 100 de schimbări de sens. E: o pilă furnizează curent continuu de joasă tensiune, de exemplu 1,5 V, și nu 230 V alternativ. B, D și F sunt corecte.",
+   "key": "Pilă și baterie: curent continuu. Rețea: 230 V alternativ la 50 Hz, adică 100 de schimbări de sens pe secundă. Transformator: numai alternativ.",
+   "notion": "Surse, utilizări și convertoare",
+   "alt": "Fișă cu șase afirmații, A–F, ilustrate prin pictograme. A: transformator, DC. B: placă electronică, 24 V DC. C: sinusoidă, 50 Hz: 50 pe secundă. D: baterie, DC. E: pilă, 230 V AC. F: diodă de redresare, AC → DC."
+  }
+ ]
+},
+pl: {
+ "name": "Polski",
+ "ui": {
+  "lang": "Język",
+  "module": "F01-ELEC-04 | Prąd stały i prąd przemienny",
+  "start": "Rozpocznij",
+  "prev": "Wstecz",
+  "next": "Dalej",
+  "validate": "Zatwierdź",
+  "result": "Zobacz mój wynik",
+  "pause": "Pauza",
+  "resume": "Wznów",
+  "pauseAria": "Pauza: wstrzymaj animacje",
+  "resumeAria": "Wznów animacje",
+  "stepOf": "Etap {n} z {t}",
+  "progress": "Postęp wyzwania",
+  "stDone": "ukończony",
+  "stCur": "bieżący",
+  "stTodo": "następny",
+  "introTitle": "Podejmij wyzwanie na zakończenie modułu",
+  "introLead": "Znasz już najważniejsze zagadnienia tego modułu. Teraz czas zastosować je w praktyce!",
+  "introCase": "Pracujesz przy urządzeniach elektrycznych: rozpoznajesz napięcie stałe i przemienne, przypisujesz każdy przekształtnik do jego przemiany, odnajdujesz napięcie i częstotliwość sieci, regulujesz prędkość silnika przemiennikiem częstotliwości i wskazujesz fałszywe stwierdzenia. Twoje zadanie: uzasadnij każdą odpowiedź przed jej zatwierdzeniem.",
+  "introMeta": "5 etapów · 1 decyzja na etap · prąd stały (DC) i prąd przemienny (AC)",
+  "introAlt": "Ilustracja: po lewej bateria daje napięcie stałe 12 V, przedstawione jako prosta; obok źródło przemienne 230 V o częstotliwości 50 Hz, przedstawione jako sinusoida. Po prawej przemiany AC na DC i DC na AC oraz zależność T = 1 / f między okresem T, w sekundach, a częstotliwością f, w hercach.",
+  "situation": "Sytuacja",
+  "ok": "Dobra odpowiedź",
+  "ko": "Błędna odpowiedź",
+  "remember": "Do zapamiętania",
+  "needAnswer": "Odpowiedz, a następnie zatwierdź, aby przejść dalej.",
+  "selected": "Wybrano",
+  "notSel": "Nie wybrano",
+  "hDrag": "Przeciągnij kartę na strefę albo wybierz ją, a potem wskaż strefę.",
+  "hMulti": "Możliwych jest kilka odpowiedzi.",
+  "hOrder": "Użyj przycisków W górę i W dół, aby uporządkować etapy.",
+  "hSpots": "Możliwych jest kilka punktów: zaznacz je na schemacie.",
+  "up": "W górę",
+  "down": "W dół",
+  "moved": "„{l}” przeniesiono na pozycję {n}.",
+  "legend": "Punkty",
+  "selNone": "Nie wybrano żadnego punktu",
+  "choose": "Wybierz…",
+  "zoneEmpty": "Upuść kartę",
+  "data": "Dane",
+  "labelSel": "Wybrano kartę „{l}”. Teraz wskaż strefę.",
+  "placed": "„{l}” umieszczono w strefie „{z}”.",
+  "removed": "Strefa „{z}” opróżniona.",
+  "finalTitle": "Twój wynik",
+  "score": "Wynik",
+  "rate": "Skuteczność",
+  "passed": "Zaliczone etapy",
+  "toReview": "Zagadnienia do powtórki",
+  "noneReview": "Brak: wszystkie zagadnienia opanowane.",
+  "lvl3t": "Solidne opanowanie",
+  "lvl3m": "Świetna robota: odróżniasz prąd stały od przemiennego, znasz napięcie i częstotliwość sieci oraz przypisujesz każdy przekształtnik do przemiany, którą wykonuje.",
+  "lvl2t": "Zadowalająca wiedza, kilka zagadnień do utrwalenia",
+  "lvl2m": "Dobra podstawa. Powtórz wskazane zagadnienia, zanim przejdziesz dalej.",
+  "lvl1t": "Zalecana powtórka",
+  "lvl1m": "Wróć do sekwencji związanych z zagadnieniami do powtórki, a potem ponownie podejmij wyzwanie.",
+  "review": "Przejrzyj odpowiedzi",
+  "restart": "Zacznij od nowa",
+  "back": "Powrót do wyniku",
+  "reviewTitle": "Podsumowanie odpowiedzi",
+  "success": "Zaliczony",
+  "fail": "Do powtórki",
+  "yours": "Twoja odpowiedź",
+  "expected": "Oczekiwana odpowiedź",
+  "noAnswer": "Brak odpowiedzi",
+  "step": "Etap",
+  "page": "Strona {n} z {t}",
+  "prevPage": "Poprzednia strona",
+  "nextPage": "Następna strona",
+  "scoreAria": "Wynik: {s} z {t}",
+  "multiAns": "Poprawne: {c} z {n} · błędy: {w}"
+ },
+ "steps": [
+  {
+   "title": "Stały czy przemienny?",
+   "sit": "Oscyloskop pokazuje dwa napięcia zmierzone w urządzeniu: krzywą A i krzywą B. Oś pionowa przedstawia napięcie U, oś pozioma czas t.",
+   "q": "Przypisz każdy opis do krzywej, która mu odpowiada, albo do żadnej z nich.",
+   "items": [
+    "1 · Napięcie zawsze ma tę samą wartość",
+    "2 · Prąd okresowo zmienia kierunek",
+    "3 · Ten sam przebieg powtarza się w każdym okresie T",
+    "4 · Zacisk + zawsze pozostaje zaciskiem +",
+    "5 · Napięcie przechodzi przez 0 V co pół okresu",
+    "6 · Napięcie jest stale równe zero"
+   ],
+   "choices": [
+    "Krzywa A",
+    "Krzywa B",
+    "Żadna z nich"
+   ],
+   "svg": {
+    "c1": "Krzywa A",
+    "c2": "Krzywa B"
+   },
+   "ok": "Krzywa A to sinusoida: jest to napięcie przemienne. Okresowo zmienia kierunek, jej przebieg powtarza się w każdym okresie T i przechodzi przez 0 V co pół okresu. Krzywa B to napięcie stałe 12 V: ma stałą wartość, a biegunowość się nie zmienia. Napięcie stale równe zero nie odpowiada żadnej z krzywych.",
+   "ko": "Przyjrzyj się kształtowi: pozioma prosta, jak krzywa B, to napięcie stałe o stałej wartości i biegunowości. Sinusoida, jak krzywa A, to napięcie przemienne: okresowo zmienia kierunek, powtarza się w każdym okresie T i przechodzi przez 0 V co pół okresu. Żadna z krzywych nie jest stale równa zero.",
+   "key": "Prąd stały (DC): stały kierunek, stała biegunowość + i −. Prąd przemienny (AC): kierunek zmienia się okresowo; krzywa powtarza się w każdym okresie T.",
+   "notion": "Odróżnianie prądu stałego od przemiennego",
+   "alt": "Dwa wykresy napięcia U w funkcji czasu t. Krzywa A: sinusoida przechodząca nad 0, potem pod 0, na dwóch okresach; jeden okres oznaczono literą T. Krzywa B: pozioma prosta na poziomie 12 V, nad 0."
+  },
+  {
+   "title": "Przekształtnik i jego przemiana",
+   "sit": "W instalacji przekształtniki dostosowują energię elektryczną do potrzeb urządzeń: z przemiennej na stałą, ze stałej na przemienną albo zmieniają wartość napięcia przemiennego.",
+   "q": "Umieść przy każdej przemianie przekształtnik, który ją wykonuje. Jedna karta to pułapka.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Prostownik",
+    "Falownik",
+    "Transformator",
+    "Alternator"
+   ],
+   "svg": {
+    "inp": "Wejście",
+    "conv": "Przekształtnik",
+    "out": "Wyjście"
+   },
+   "ok": "Prostownik zamienia prąd przemienny na stały. Falownik zamienia prąd stały na przemienny. Transformator zmienia wartość napięcia przemiennego, tutaj z 230 V AC na 24 V AC. Karta Alternator to pułapka: to maszyna wytwarzająca prąd przemienny z ruchu obrotowego, a nie przekształtnik między dwoma rodzajami prądu.",
+   "ko": "Zapamiętaj kierunek każdej przemiany: prostownik, AC → DC; falownik, DC → AC; transformator, AC → AC o innym napięciu, tutaj 230 V AC → 24 V AC. Transformator nie działa na prądzie stałym. Alternator wytwarza prąd przemienny z ruchu obrotowego: jest źródłem, a nie przekształtnikiem.",
+   "key": "Prostownik: AC → DC. Falownik: DC → AC. Transformator: AC → AC, zmienia napięcie. Przemiennik częstotliwości: AC → DC → AC, o zmiennej częstotliwości.",
+   "notion": "Rola przekształtników elektrycznych",
+   "alt": "Trzy ponumerowane przemiany, każda z wejściem, nieznanym przekształtnikiem i wyjściem. 1: wejście AC, sinusoida; wyjście DC, prosta. 2: wejście DC, prosta; wyjście AC, sinusoida. 3: wejście 230 V AC, duża sinusoida; wyjście 24 V AC, mała sinusoida."
+  },
+  {
+   "title": "Napięcie i częstotliwość sieci",
+   "sit": "We Francji sieć dystrybucyjna dostarcza napięcie przemienne o częstotliwości 50 Hz: 50 okresów na sekundę. Okres T to czas trwania jednego przebiegu: T = 1 / f.",
+   "q": "Wybierz dokładną wartość dla każdego pytania.",
+   "groups": [
+    {
+     "label": "1. Napięcie domowego gniazdka: U = ?"
+    },
+    {
+     "label": "2. Okres sieci 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. Ile razy na sekundę prąd zmienia kierunek przy 50 Hz?"
+    }
+   ],
+   "svg": {
+    "net": "Napięcie sieci"
+   },
+   "ok": "Domowe gniazdko daje 230 V prądu przemiennego; 400 V to napięcie między dwiema fazami. Okres: T = 1 / 50 = 0,02 s = 20 ms. Prąd zmienia kierunek dwa razy w okresie, czyli 2 × 50 = 100 razy na sekundę.",
+   "ko": "Domowe gniazdko daje 230 V; 400 V mierzy się między dwiema fazami, a 12 V to bardzo niskie napięcie. Okres: T = 1 / f = 1 / 50 = 0,02 s, czyli 20 ms. Każdy okres zawiera dwie zmiany kierunku: przy 50 Hz prąd zmienia więc kierunek 100 razy na sekundę, a nie 50.",
+   "key": "Sieć we Francji: 230 V, 50 Hz. T = 1 / f = 20 ms. Dwie zmiany kierunku w okresie, czyli 100 na sekundę przy 50 Hz.",
+   "notion": "Napięcie, częstotliwość i okres",
+   "alt": "Wykres napięcia sieci U w funkcji czasu t: sinusoida na dwóch okresach. Jeden okres jest zaznaczony, jego czas T jest nieznany. Obok: f = 50 Hz oraz przypomnienia T = 1 / f i 1 s = 1 000 ms."
+  },
+  {
+   "title": "Regulacja prędkości silnika",
+   "sit": "Silnik wentylatora jest zasilany przez przemiennik częstotliwości. Przemiennik prostuje napięcie sieci, 230 V AC o częstotliwości 50 Hz, a następnie ponownie zamienia je na przemienne o regulowanej częstotliwości. Im niższa częstotliwość, tym wolniej obraca się silnik.",
+   "q": "Wybierz na schemacie częstotliwość, którą należy zastosować, aby zmniejszyć prędkość silnika.",
+   "svg": {
+    "grid": "Sieć",
+    "vfd": "Przemiennik częstotliwości",
+    "mot": "Silnik",
+    "slow": "Prędkość do obniżenia"
+   },
+   "ok": "Aby zwolnić silnik, przemiennik podaje częstotliwość niższą niż w sieci: 35 Hz. Przy 50 Hz silnik obracałby się z tą samą prędkością co w sieci; przy 75 Hz szybciej. Przemiennik wykonuje dwie przemiany: AC → DC, a potem DC → AC o zmiennej częstotliwości.",
+   "ko": "Prędkość silnika zależy od częstotliwości napięcia zasilania. 50 Hz daje taką samą prędkość jak w sieci, a 75 Hz wyższą: aby ją zmniejszyć, potrzeba niższej częstotliwości, tutaj 35 Hz. Na tym polega rola przemiennika: AC → DC, a potem DC → AC o zmiennej częstotliwości.",
+   "key": "Przemiennik częstotliwości: AC → DC → AC. Zmienia częstotliwość, a więc prędkość silnika: niższa częstotliwość, mniejsza prędkość.",
+   "notion": "Przemiennik częstotliwości i prędkość silnika",
+   "alt": "Schemat: sieć, 230 V AC o częstotliwości 50 Hz, zasila przemiennik częstotliwości złożony z dwóch bloków, AC → DC i DC → AC, połączonych obwodem DC. Przemiennik zasila silnik M, którego prędkość trzeba zmniejszyć; częstotliwość wyjściowa jest nieznana. Po prawej trzy wartości do wyboru: 50 Hz, 75 Hz i 35 Hz."
+  },
+  {
+   "title": "Wskazywanie fałszywych stwierdzeń",
+   "sit": "Kolega przygotował sześć stwierdzeń o prądzie stałym, prądzie przemiennym i przekształtnikach, na kartę szkoleniową. Niektóre są fałszywe.",
+   "q": "Zaznacz na karcie wszystkie fałszywe stwierdzenia.",
+   "items": [
+    "A · Transformator działa na prądzie stałym",
+    "B · Elektroniczne karty regulacji są zasilane niskim napięciem stałym, na przykład 24 V DC",
+    "C · Przy 50 Hz prąd zmienia kierunek 50 razy na sekundę",
+    "D · Akumulatory falownika magazynują energię w postaci prądu stałego",
+    "E · Bateria daje napięcie przemienne 230 V",
+    "F · Prostownik zamienia prąd przemienny na prąd stały"
+   ],
+   "spots": [
+    "Stwierdzenie A: transformator działa na prądzie stałym.",
+    "Stwierdzenie B: karty regulacji są zasilane niskim napięciem stałym, na przykład 24 V DC.",
+    "Stwierdzenie C: przy 50 Hz prąd zmienia kierunek 50 razy na sekundę.",
+    "Stwierdzenie D: akumulatory falownika magazynują energię w postaci prądu stałego.",
+    "Stwierdzenie E: bateria daje napięcie przemienne 230 V.",
+    "Stwierdzenie F: prostownik zamienia prąd przemienny na prąd stały."
+   ],
+   "svg": {},
+   "ok": "Fałszywe są trzy stwierdzenia: A, C i E. A: transformator działa tylko na prądzie przemiennym. C: przy 50 Hz prąd zmienia kierunek dwa razy w okresie, czyli 100 razy na sekundę. E: bateria daje niskie napięcie stałe, na przykład 1,5 V. B, D i F są prawdziwe.",
+   "ko": "Fałszywe stwierdzenia to A, C i E. A: transformator działa na prądzie przemiennym, nie stałym. C: 50 Hz to 50 okresów na sekundę, czyli 100 zmian kierunku. E: bateria daje niskie napięcie stałe, na przykład 1,5 V, a nie 230 V przemiennego. B, D i F są prawdziwe.",
+   "key": "Bateria i akumulator: prąd stały. Sieć: 230 V przemiennego, 50 Hz, czyli 100 zmian kierunku na sekundę. Transformator: tylko prąd przemienny.",
+   "notion": "Źródła, zastosowania i przekształtniki",
+   "alt": "Karta z sześcioma stwierdzeniami, A–F, ilustrowanymi piktogramami. A: transformator, DC. B: karta elektroniczna, 24 V DC. C: sinusoida, 50 Hz: 50 na sekundę. D: akumulator, DC. E: bateria, 230 V AC. F: dioda prostownicza, AC → DC."
+  }
+ ]
+},
+nl: {
+ "name": "Nederlands",
+ "ui": {
+  "lang": "Taal",
+  "module": "F01-ELEC-04 | Gelijkstroom en wisselstroom",
+  "start": "Beginnen",
+  "prev": "Vorige",
+  "next": "Volgende",
+  "validate": "Bevestigen",
+  "result": "Bekijk mijn resultaat",
+  "pause": "Pauzeren",
+  "resume": "Hervatten",
+  "pauseAria": "Pauzeren: animaties stoppen",
+  "resumeAria": "Animaties hervatten",
+  "stepOf": "Stap {n} van {t}",
+  "progress": "Voortgang van de uitdaging",
+  "stDone": "voltooid",
+  "stCur": "bezig",
+  "stTodo": "nog te doen",
+  "introTitle": "Ga de eindopdracht van de module aan",
+  "introLead": "Je hebt de belangrijkste begrippen van deze module ontdekt. Nu is het jouw beurt om ze in de praktijk te brengen!",
+  "introCase": "U werkt aan elektrische installaties: u herkent gelijk- en wisselspanning, koppelt elke omvormer aan zijn conversie, bepaalt de spanning en frequentie van het net, regelt de snelheid van een motor met een frequentieregelaar en spoort onjuiste uitspraken op. Uw opdracht: onderbouw elk antwoord voordat u het bevestigt.",
+  "introMeta": "5 stappen · 1 beslissing per stap · gelijkstroom (DC) en wisselstroom (AC)",
+  "introAlt": "Illustratie: links levert een batterij een gelijkspanning van 12 V, weergegeven als een rechte lijn; ernaast een wisselspanningsbron van 230 V bij 50 Hz, weergegeven als een sinusgolf. Rechts de conversies AC naar DC en DC naar AC, en de relatie T = 1 / f tussen de periode T, in seconden, en de frequentie f, in hertz.",
+  "situation": "Situatie",
+  "ok": "Juist antwoord",
+  "ko": "Onjuist antwoord",
+  "remember": "Om te onthouden",
+  "needAnswer": "Beantwoord de vraag en bevestig om verder te gaan.",
+  "selected": "Geselecteerd",
+  "notSel": "Niet geselecteerd",
+  "hDrag": "Sleep een kaart naar een zone, of selecteer ze en kies daarna de zone.",
+  "hMulti": "Meerdere antwoorden mogelijk.",
+  "hOrder": "Gebruik de knoppen Omhoog en Omlaag om de stappen te ordenen.",
+  "hSpots": "Meerdere markeringen mogelijk: selecteer ze op het schema.",
+  "up": "Omhoog",
+  "down": "Omlaag",
+  "moved": "‘{l}’ verplaatst naar positie {n}.",
+  "legend": "Markeringen",
+  "selNone": "Geen markering geselecteerd",
+  "choose": "Kiezen…",
+  "zoneEmpty": "Plaats een kaart",
+  "data": "Gegevens",
+  "labelSel": "Kaart ‘{l}’ geselecteerd. Kies nu een zone.",
+  "placed": "‘{l}’ geplaatst in ‘{z}’.",
+  "removed": "Zone ‘{z}’ leeggemaakt.",
+  "finalTitle": "Jouw resultaat",
+  "score": "Score",
+  "rate": "Slagingspercentage",
+  "passed": "Geslaagde stappen",
+  "toReview": "Te herhalen begrippen",
+  "noneReview": "Geen: je beheerst alle begrippen.",
+  "lvl3t": "Grondige beheersing",
+  "lvl3m": "Uitstekend werk: u onderscheidt gelijkstroom van wisselstroom, kent de netspanning en netfrequentie en koppelt elke omvormer aan de conversie die hij uitvoert.",
+  "lvl2t": "Voldoende kennis, enkele begrippen om te versterken",
+  "lvl2m": "Goede basis. Herhaal de aangegeven begrippen voordat je verdergaat met het traject.",
+  "lvl1t": "Herhaling aanbevolen",
+  "lvl1m": "Neem de sequenties over de te herhalen begrippen opnieuw door en ga daarna de uitdaging opnieuw aan.",
+  "review": "Mijn antwoorden bekijken",
+  "restart": "Uitdaging opnieuw starten",
+  "back": "Terug naar resultaat",
+  "reviewTitle": "Overzicht van je antwoorden",
+  "success": "Geslaagd",
+  "fail": "Te herhalen",
+  "yours": "Jouw antwoord",
+  "expected": "Verwacht antwoord",
+  "noAnswer": "Geen antwoord",
+  "step": "Stap",
+  "page": "Pagina {n} van {t}",
+  "prevPage": "Vorige pagina",
+  "nextPage": "Volgende pagina",
+  "scoreAria": "Score: {s} van {t}",
+  "multiAns": "{c} juist(e) antwoord(en) van {n} · {w} fout(en)"
+ },
+ "steps": [
+  {
+   "title": "Gelijk of wissel?",
+   "sit": "Een oscilloscoop toont twee spanningen gemeten op een installatie: curve A en curve B. De verticale as stelt de spanning U voor, de horizontale as de tijd t.",
+   "q": "Koppel elke beschrijving aan de curve die erbij hoort, of aan geen van beide.",
+   "items": [
+    "1 · De spanning houdt steeds dezelfde waarde",
+    "2 · De stroom verandert periodiek van richting",
+    "3 · Hetzelfde patroon herhaalt zich elke periode T",
+    "4 · De + klem blijft altijd de + klem",
+    "5 · De spanning gaat elke halve periode door 0 V",
+    "6 · De spanning is voortdurend nul"
+   ],
+   "choices": [
+    "Curve A",
+    "Curve B",
+    "Geen van beide"
+   ],
+   "svg": {
+    "c1": "Curve A",
+    "c2": "Curve B"
+   },
+   "ok": "Curve A is een sinusgolf: dit is een wisselspanning. Ze verandert periodiek van richting, haar patroon herhaalt zich elke periode T en ze gaat elke halve periode door 0 V. Curve B is een gelijkspanning van 12 V: ze houdt dezelfde waarde en de polariteit verandert niet. Een voortdurend nul-spanning past bij geen van beide curves.",
+   "ko": "Kijk naar de vorm: een horizontale lijn, zoals curve B, is een gelijkspanning met constante waarde en polariteit. Een sinusgolf, zoals curve A, is een wisselspanning: ze verandert periodiek van richting, herhaalt zich elke periode T en gaat elke halve periode door 0 V. Geen van beide curves is voortdurend nul.",
+   "key": "Gelijkstroom (DC): constante richting, vaste polariteit + en −. Wisselstroom (AC): de richting verandert periodiek; de curve herhaalt zich elke periode T.",
+   "notion": "Gelijkstroom en wisselstroom onderscheiden",
+   "alt": "Twee grafieken van de spanning U als functie van de tijd t. Curve A: een sinusgolf die boven en dan onder 0 komt, over twee perioden; één periode is aangeduid met de letter T. Curve B: een horizontale lijn op 12 V, boven 0."
+  },
+  {
+   "title": "Elke omvormer bij zijn conversie",
+   "sit": "In een installatie passen omvormers de elektrische energie aan op de behoeften van de apparaten: van wissel naar gelijk, van gelijk naar wissel, of de waarde van een wisselspanning wijzigen.",
+   "q": "Plaats bij elke conversie de omvormer die ze uitvoert. Eén kaart is een valstrik.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Gelijkrichter",
+    "Omvormer",
+    "Transformator",
+    "Alternator"
+   ],
+   "svg": {
+    "inp": "Ingang",
+    "conv": "Omvormer",
+    "out": "Uitgang"
+   },
+   "ok": "De gelijkrichter zet wisselstroom om in gelijkstroom. De omvormer zet gelijkstroom om in wisselstroom. De transformator wijzigt de waarde van een wisselspanning, hier van 230 V AC naar 24 V AC. De kaart Alternator is de valstrik: dit is een machine die wisselstroom opwekt uit een rotatie, geen omvormer tussen twee stroomsoorten.",
+   "ko": "Onthoud de richting van elke conversie: gelijkrichter, AC → DC; omvormer, DC → AC; transformator, AC → AC met een andere spanning, hier 230 V AC → 24 V AC. Een transformator werkt niet op gelijkstroom. De alternator wekt wisselstroom op uit een rotatie: hij is een bron, geen omvormer.",
+   "key": "Gelijkrichter: AC → DC. Omvormer: DC → AC. Transformator: AC → AC, wijzigt de spanning. Frequentieregelaar: AC → DC → AC, met variabele frequentie.",
+   "notion": "Rol van elektrische omvormers",
+   "alt": "Drie genummerde conversies, elk met een ingang, een onbekende omvormer en een uitgang. 1: ingang AC, sinusgolf; uitgang DC, rechte lijn. 2: ingang DC, rechte lijn; uitgang AC, sinusgolf. 3: ingang 230 V AC, grote sinusgolf; uitgang 24 V AC, kleine sinusgolf."
+  },
+  {
+   "title": "Spanning en frequentie van het net",
+   "sit": "In Frankrijk levert het distributienet een wisselspanning met een frequentie van 50 Hz: 50 perioden per seconde. De periode T is de duur van één patroon: T = 1 / f.",
+   "q": "Kies de juiste waarde bij elke vraag.",
+   "groups": [
+    {
+     "label": "1. Spanning van een huishoudelijk stopcontact: U = ?"
+    },
+    {
+     "label": "2. Periode van het net bij 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. Hoe vaak per seconde verandert de stroom bij 50 Hz van richting?"
+    }
+   ],
+   "svg": {
+    "net": "Netspanning"
+   },
+   "ok": "Een huishoudelijk stopcontact levert 230 V wisselspanning; 400 V is de spanning tussen twee fasen. Periode: T = 1 / 50 = 0,02 s = 20 ms. De stroom verandert twee keer per periode van richting, dus 2 × 50 = 100 keer per seconde.",
+   "ko": "Het huishoudelijk stopcontact levert 230 V; 400 V meet je tussen twee fasen en 12 V is een zeer lage spanning. Voor de periode: T = 1 / f = 1 / 50 = 0,02 s, dus 20 ms. Elke periode bevat twee richtingsveranderingen: bij 50 Hz verandert de stroom dus 100 keer per seconde van richting, niet 50 keer.",
+   "key": "Frans net: 230 V, 50 Hz. T = 1 / f = 20 ms. Twee richtingsveranderingen per periode, dus 100 per seconde bij 50 Hz.",
+   "notion": "Spanning, frequentie en periode",
+   "alt": "Grafiek van de netspanning U als functie van de tijd t: een sinusgolf over twee perioden. Eén periode is aangeduid, de duur T is onbekend. Ernaast: f = 50 Hz en de geheugensteuntjes T = 1 / f en 1 s = 1 000 ms."
+  },
+  {
+   "title": "De snelheid van een motor regelen",
+   "sit": "De motor van een ventilator wordt gevoed door een frequentieregelaar. De regelaar gelijkricht de netspanning, 230 V AC bij 50 Hz, en zet ze daarna weer om in wisselspanning met een instelbare frequentie. Hoe lager de frequentie, hoe langzamer de motor draait.",
+   "q": "Selecteer op het schema de frequentie die nodig is om de motorsnelheid te verlagen.",
+   "svg": {
+    "grid": "Net",
+    "vfd": "Frequentieregelaar",
+    "mot": "Motor",
+    "slow": "Snelheid verlagen"
+   },
+   "ok": "Om de motor te vertragen levert de frequentieregelaar een lagere frequentie dan het net: 35 Hz. Bij 50 Hz zou de motor even snel draaien als op het net; bij 75 Hz sneller. De regelaar voert twee conversies uit: AC → DC, daarna DC → AC met variabele frequentie.",
+   "ko": "De motorsnelheid volgt de frequentie van de voedingsspanning. 50 Hz geeft dezelfde snelheid als op het net en 75 Hz een hogere snelheid: om de snelheid te verlagen is een lagere frequentie nodig, hier 35 Hz. Dat is de rol van de regelaar: AC → DC, daarna DC → AC met variabele frequentie.",
+   "key": "Frequentieregelaar: AC → DC → AC. Hij varieert de frequentie en dus de snelheid van een motor: lagere frequentie, lagere snelheid.",
+   "notion": "Frequentieregelaar en motorsnelheid",
+   "alt": "Schema: het net, 230 V AC bij 50 Hz, voedt een frequentieregelaar die uit twee blokken bestaat, AC → DC en daarna DC → AC, verbonden door een DC-tussenkring. De regelaar voedt een motor M waarvan de snelheid verlaagd moet worden; de uitgangsfrequentie is onbekend. Rechts drie waarden om uit te kiezen: 50 Hz, 75 Hz en 35 Hz."
+  },
+  {
+   "title": "Onjuiste uitspraken opsporen",
+   "sit": "Een collega heeft zes uitspraken opgesteld over gelijkstroom, wisselstroom en omvormers, voor een opleidingsfiche. Sommige zijn onjuist.",
+   "q": "Selecteer op de fiche alle onjuiste uitspraken.",
+   "items": [
+    "A · Een transformator werkt op gelijkstroom",
+    "B · Elektronische regelkaarten worden gevoed met laagspanning gelijkstroom, bijvoorbeeld 24 V DC",
+    "C · Bij 50 Hz verandert de stroom 50 keer per seconde van richting",
+    "D · De accu's van een omvormer slaan energie op als gelijkstroom",
+    "E · Een batterij levert een wisselspanning van 230 V",
+    "F · Een gelijkrichter zet wisselstroom om in gelijkstroom"
+   ],
+   "spots": [
+    "Uitspraak A: een transformator werkt op gelijkstroom.",
+    "Uitspraak B: regelkaarten worden gevoed met laagspanning gelijkstroom, bijvoorbeeld 24 V DC.",
+    "Uitspraak C: bij 50 Hz verandert de stroom 50 keer per seconde van richting.",
+    "Uitspraak D: de accu's van een omvormer slaan energie op als gelijkstroom.",
+    "Uitspraak E: een batterij levert een wisselspanning van 230 V.",
+    "Uitspraak F: een gelijkrichter zet wisselstroom om in gelijkstroom."
+   ],
+   "svg": {},
+   "ok": "Drie uitspraken zijn onjuist: A, C en E. A: een transformator werkt alleen op wisselstroom. C: bij 50 Hz verandert de stroom twee keer per periode van richting, dus 100 keer per seconde. E: een batterij levert een lage gelijkspanning, bijvoorbeeld 1,5 V. B, D en F zijn juist.",
+   "ko": "De onjuiste uitspraken zijn A, C en E. A: een transformator werkt op wisselstroom, niet op gelijkstroom. C: 50 Hz is 50 perioden per seconde, dus 100 richtingsveranderingen. E: een batterij levert laagspanning gelijkstroom, bijvoorbeeld 1,5 V, en geen 230 V wisselspanning. B, D en F zijn juist.",
+   "key": "Batterij en accu: gelijkstroom. Net: 230 V wisselspanning bij 50 Hz, dus 100 richtingsveranderingen per seconde. Transformator: alleen wisselstroom.",
+   "notion": "Bronnen, toepassingen en omvormers",
+   "alt": "Fiche met zes uitspraken, A tot F, geïllustreerd met pictogrammen. A: transformator, DC. B: elektronische kaart, 24 V DC. C: sinusgolf, 50 Hz: 50 per seconde. D: accu, DC. E: batterij, 230 V AC. F: gelijkrichtdiode, AC → DC."
+  }
+ ]
+},
+de: {
+ "name": "Deutsch",
+ "ui": {
+  "lang": "Sprache",
+  "module": "F01-ELEC-04 | Gleichstrom und Wechselstrom",
+  "start": "Starten",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "validate": "Bestätigen",
+  "result": "Mein Ergebnis anzeigen",
+  "pause": "Pause",
+  "resume": "Fortsetzen",
+  "pauseAria": "Pause: Animationen anhalten",
+  "resumeAria": "Animationen fortsetzen",
+  "stepOf": "Schritt {n} von {t}",
+  "progress": "Fortschritt der Aufgabe",
+  "stDone": "abgeschlossen",
+  "stCur": "aktuell",
+  "stTodo": "ausstehend",
+  "introTitle": "Stellen Sie sich der Abschlussaufgabe des Moduls",
+  "introLead": "Sie haben die wesentlichen Inhalte dieses Moduls kennengelernt. Jetzt sind Sie an der Reihe, sie in die Praxis umzusetzen!",
+  "introCase": "Sie arbeiten an elektrischen Anlagen: Sie erkennen Gleich- und Wechselspannung, ordnen jeden Umrichter seiner Umwandlung zu, bestimmen Spannung und Frequenz des Netzes, regeln die Drehzahl eines Motors mit einem Frequenzumrichter und finden falsche Aussagen. Ihre Aufgabe: Begründen Sie jede Antwort, bevor Sie sie bestätigen.",
+  "introMeta": "5 Schritte · 1 Entscheidung pro Schritt · Gleichstrom (DC) und Wechselstrom (AC)",
+  "introAlt": "Illustration: Links liefert eine Batterie eine Gleichspannung von 12 V, dargestellt als Gerade; daneben eine Wechselspannungsquelle mit 230 V bei 50 Hz, dargestellt als Sinuskurve. Rechts die Umwandlungen AC in DC und DC in AC sowie die Beziehung T = 1 / f zwischen der Periodendauer T, in Sekunden, und der Frequenz f, in Hertz.",
+  "situation": "Situation",
+  "ok": "Richtige Antwort",
+  "ko": "Falsche Antwort",
+  "remember": "Merke",
+  "needAnswer": "Antworten Sie und bestätigen Sie, um fortzufahren.",
+  "selected": "Ausgewählt",
+  "notSel": "Nicht ausgewählt",
+  "hDrag": "Ziehen Sie eine Karte auf eine Zone, oder wählen Sie sie aus und wählen Sie dann die Zone.",
+  "hMulti": "Mehrere Antworten möglich.",
+  "hOrder": "Ordnen Sie die Schritte mit den Schaltflächen Nach oben und Nach unten.",
+  "hSpots": "Mehrere Punkte möglich: Wählen Sie sie im Schema aus.",
+  "up": "Nach oben",
+  "down": "Nach unten",
+  "moved": "„{l}“ an Position {n} verschoben.",
+  "legend": "Prüfpunkte",
+  "selNone": "Kein Punkt ausgewählt",
+  "choose": "Auswählen…",
+  "zoneEmpty": "Karte hier ablegen",
+  "data": "Daten",
+  "labelSel": "Karte „{l}“ ausgewählt. Wählen Sie jetzt eine Zone.",
+  "placed": "„{l}“ in „{z}“ abgelegt.",
+  "removed": "Zone „{z}“ geleert.",
+  "finalTitle": "Ihr Ergebnis",
+  "score": "Punktzahl",
+  "rate": "Erfolgsquote",
+  "passed": "Bestandene Schritte",
+  "toReview": "Zu wiederholende Inhalte",
+  "noneReview": "Keine: Sie beherrschen alle Inhalte.",
+  "lvl3t": "Sichere Beherrschung",
+  "lvl3m": "Ausgezeichnete Arbeit: Sie unterscheiden Gleich- und Wechselstrom, kennen Spannung und Frequenz des Netzes und ordnen jeden Umrichter der Umwandlung zu, die er ausführt.",
+  "lvl2t": "Zufriedenstellende Kenntnisse, einige Inhalte zu festigen",
+  "lvl2m": "Gute Grundlage. Wiederholen Sie die markierten Inhalte, bevor Sie den Lernpfad fortsetzen.",
+  "lvl1t": "Wiederholung empfohlen",
+  "lvl1m": "Bearbeiten Sie die Sequenzen zu den markierten Inhalten erneut und stellen Sie sich dann noch einmal der Aufgabe.",
+  "review": "Meine Antworten ansehen",
+  "restart": "Aufgabe neu starten",
+  "back": "Zurück zum Ergebnis",
+  "reviewTitle": "Übersicht Ihrer Antworten",
+  "success": "Bestanden",
+  "fail": "Wiederholen",
+  "yours": "Ihre Antwort",
+  "expected": "Erwartete Antwort",
+  "noAnswer": "Keine Antwort",
+  "step": "Schritt",
+  "page": "Seite {n} von {t}",
+  "prevPage": "Vorherige Seite",
+  "nextPage": "Nächste Seite",
+  "scoreAria": "Punktzahl: {s} von {t}",
+  "multiAns": "{c} richtige Antwort(en) von {n} · {w} Fehler"
+ },
+ "steps": [
+  {
+   "title": "Gleich oder Wechsel?",
+   "sit": "Ein Oszilloskop zeigt zwei an einer Anlage gemessene Spannungen: Kurve A und Kurve B. Die senkrechte Achse stellt die Spannung U dar, die waagerechte Achse die Zeit t.",
+   "q": "Ordnen Sie jede Beschreibung der passenden Kurve zu oder keiner von beiden.",
+   "items": [
+    "1 · Die Spannung behält immer denselben Wert",
+    "2 · Der Strom wechselt periodisch die Richtung",
+    "3 · Dasselbe Muster wiederholt sich in jeder Periode T",
+    "4 · Der Pluspol bleibt immer der Pluspol",
+    "5 · Die Spannung geht in jeder Halbperiode durch 0 V",
+    "6 · Die Spannung ist dauerhaft null"
+   ],
+   "choices": [
+    "Kurve A",
+    "Kurve B",
+    "Keine von beiden"
+   ],
+   "svg": {
+    "c1": "Kurve A",
+    "c2": "Kurve B"
+   },
+   "ok": "Kurve A ist eine Sinuskurve: Das ist eine Wechselspannung. Sie wechselt periodisch die Richtung, ihr Muster wiederholt sich in jeder Periode T und sie geht in jeder Halbperiode durch 0 V. Kurve B ist eine Gleichspannung von 12 V: Sie behält ihren Wert und die Polarität ändert sich nicht. Eine dauerhaft auf null liegende Spannung passt zu keiner der beiden Kurven.",
+   "ko": "Achten Sie auf den Verlauf: Eine waagerechte Gerade wie Kurve B ist eine Gleichspannung mit konstantem Wert und konstanter Polarität. Eine Sinuskurve wie Kurve A ist eine Wechselspannung: Sie wechselt periodisch die Richtung, wiederholt sich in jeder Periode T und geht in jeder Halbperiode durch 0 V. Keine der beiden Kurven ist dauerhaft null.",
+   "key": "Gleichstrom (DC): konstante Richtung, feste Polarität + und −. Wechselstrom (AC): Die Richtung wechselt periodisch; die Kurve wiederholt sich in jeder Periode T.",
+   "notion": "Gleichstrom und Wechselstrom unterscheiden",
+   "alt": "Zwei Diagramme der Spannung U über der Zeit t. Kurve A: eine Sinuskurve, die über zwei Perioden oberhalb und dann unterhalb von 0 verläuft; eine Periode ist mit dem Buchstaben T markiert. Kurve B: eine waagerechte Gerade bei 12 V, oberhalb von 0."
+  },
+  {
+   "title": "Jeden Umrichter seiner Umwandlung zuordnen",
+   "sit": "In einer Anlage passen Umrichter die elektrische Energie an die Bedürfnisse der Geräte an: von Wechsel- auf Gleichstrom, von Gleich- auf Wechselstrom oder den Wert einer Wechselspannung ändern.",
+   "q": "Legen Sie auf jede Umwandlung das Gerät, das sie ausführt. Eine Karte ist eine Falle.",
+   "zones": [
+    "1 · AC → DC",
+    "2 · DC → AC",
+    "3 · 230 V AC → 24 V AC"
+   ],
+   "labels": [
+    "Gleichrichter",
+    "Wechselrichter",
+    "Transformator",
+    "Generator"
+   ],
+   "svg": {
+    "inp": "Eingang",
+    "conv": "Umrichter",
+    "out": "Ausgang"
+   },
+   "ok": "Der Gleichrichter wandelt Wechselstrom in Gleichstrom um. Der Wechselrichter wandelt Gleichstrom in Wechselstrom um. Der Transformator ändert den Wert einer Wechselspannung, hier von 230 V AC auf 24 V AC. Die Karte Generator ist die Falle: Das ist eine Maschine, die aus einer Drehbewegung Wechselstrom erzeugt, kein Umrichter zwischen zwei Stromarten.",
+   "ko": "Merken Sie sich die Richtung jeder Umwandlung: Gleichrichter, AC → DC; Wechselrichter, DC → AC; Transformator, AC → AC mit anderer Spannung, hier 230 V AC → 24 V AC. Ein Transformator funktioniert nicht mit Gleichstrom. Der Generator erzeugt aus einer Drehbewegung Wechselstrom: Er ist eine Quelle, kein Umrichter.",
+   "key": "Gleichrichter: AC → DC. Wechselrichter: DC → AC. Transformator: AC → AC, ändert die Spannung. Frequenzumrichter: AC → DC → AC, mit variabler Frequenz.",
+   "notion": "Rolle der elektrischen Umrichter",
+   "alt": "Drei nummerierte Umwandlungen, jeweils mit Eingang, unbekanntem Umrichter und Ausgang. 1: Eingang AC, Sinuskurve; Ausgang DC, Gerade. 2: Eingang DC, Gerade; Ausgang AC, Sinuskurve. 3: Eingang 230 V AC, große Sinuskurve; Ausgang 24 V AC, kleine Sinuskurve."
+  },
+  {
+   "title": "Spannung und Frequenz des Netzes",
+   "sit": "In Frankreich liefert das Verteilnetz eine Wechselspannung mit einer Frequenz von 50 Hz: 50 Perioden pro Sekunde. Die Periodendauer T ist die Dauer eines Musters: T = 1 / f.",
+   "q": "Wählen Sie bei jeder Frage den exakten Wert.",
+   "groups": [
+    {
+     "label": "1. Spannung einer Haushaltssteckdose: U = ?"
+    },
+    {
+     "label": "2. Periodendauer des Netzes bei 50 Hz: T = 1 / f = ?"
+    },
+    {
+     "label": "3. Wie oft pro Sekunde wechselt der Strom bei 50 Hz die Richtung?"
+    }
+   ],
+   "svg": {
+    "net": "Netzspannung"
+   },
+   "ok": "Eine Haushaltssteckdose liefert 230 V Wechselspannung; 400 V ist die Spannung zwischen zwei Phasen. Periodendauer: T = 1 / 50 = 0,02 s = 20 ms. Der Strom wechselt zweimal pro Periode die Richtung, also 2 × 50 = 100 Mal pro Sekunde.",
+   "ko": "Die Haushaltssteckdose liefert 230 V; 400 V misst man zwischen zwei Phasen und 12 V ist eine Kleinspannung. Periodendauer: T = 1 / f = 1 / 50 = 0,02 s, also 20 ms. Jede Periode enthält zwei Richtungswechsel: Bei 50 Hz wechselt der Strom daher 100 Mal pro Sekunde die Richtung, nicht 50 Mal.",
+   "key": "Französisches Netz: 230 V, 50 Hz. T = 1 / f = 20 ms. Zwei Richtungswechsel pro Periode, also 100 pro Sekunde bei 50 Hz.",
+   "notion": "Spannung, Frequenz und Periodendauer",
+   "alt": "Diagramm der Netzspannung U über der Zeit t: eine Sinuskurve über zwei Perioden. Eine Periode ist markiert, ihre Dauer T ist unbekannt. Daneben: f = 50 Hz sowie die Merkhilfen T = 1 / f und 1 s = 1 000 ms."
+  },
+  {
+   "title": "Die Drehzahl eines Motors regeln",
+   "sit": "Der Motor eines Lüfters wird von einem Frequenzumrichter gespeist. Der Umrichter gleichrichtet die Netzspannung, 230 V AC bei 50 Hz, und wandelt sie dann wieder in Wechselspannung mit einstellbarer Frequenz um. Je niedriger die Frequenz, desto langsamer dreht der Motor.",
+   "q": "Wählen Sie im Schema die Frequenz aus, mit der die Drehzahl des Motors verringert wird.",
+   "svg": {
+    "grid": "Netz",
+    "vfd": "Frequenzumrichter",
+    "mot": "Motor",
+    "slow": "Drehzahl senken"
+   },
+   "ok": "Um den Motor zu verlangsamen, liefert der Umrichter eine niedrigere Frequenz als das Netz: 35 Hz. Bei 50 Hz würde der Motor so schnell drehen wie am Netz; bei 75 Hz schneller. Der Umrichter führt zwei Umwandlungen aus: AC → DC, dann DC → AC mit variabler Frequenz.",
+   "ko": "Die Drehzahl des Motors folgt der Frequenz seiner Versorgungsspannung. 50 Hz ergibt dieselbe Drehzahl wie am Netz und 75 Hz eine höhere: Um die Drehzahl zu senken, braucht es eine niedrigere Frequenz, hier 35 Hz. Das ist die Aufgabe des Umrichters: AC → DC, dann DC → AC mit variabler Frequenz.",
+   "key": "Frequenzumrichter: AC → DC → AC. Er variiert die Frequenz und damit die Drehzahl eines Motors: niedrigere Frequenz, geringere Drehzahl.",
+   "notion": "Frequenzumrichter und Motordrehzahl",
+   "alt": "Schema: Das Netz, 230 V AC bei 50 Hz, speist einen Frequenzumrichter aus zwei Blöcken, AC → DC und dann DC → AC, verbunden durch einen DC-Zwischenkreis. Der Umrichter speist einen Motor M, dessen Drehzahl gesenkt werden soll; die Ausgangsfrequenz ist unbekannt. Rechts drei Werte zur Auswahl: 50 Hz, 75 Hz und 35 Hz."
+  },
+  {
+   "title": "Falsche Aussagen erkennen",
+   "sit": "Ein Kollege hat für ein Schulungsblatt sechs Aussagen zu Gleichstrom, Wechselstrom und Umrichtern vorbereitet. Einige sind falsch.",
+   "q": "Wählen Sie auf dem Blatt alle falschen Aussagen aus.",
+   "items": [
+    "A · Ein Transformator funktioniert mit Gleichstrom",
+    "B · Elektronische Regelkarten werden mit Gleichstrom in Kleinspannung versorgt, zum Beispiel 24 V DC",
+    "C · Bei 50 Hz wechselt der Strom 50 Mal pro Sekunde die Richtung",
+    "D · Die Akkus einer USV speichern Energie als Gleichstrom",
+    "E · Eine Batterie liefert eine Wechselspannung von 230 V",
+    "F · Ein Gleichrichter wandelt Wechselstrom in Gleichstrom um"
+   ],
+   "spots": [
+    "Aussage A: Ein Transformator funktioniert mit Gleichstrom.",
+    "Aussage B: Regelkarten werden mit Gleichstrom in Kleinspannung versorgt, zum Beispiel 24 V DC.",
+    "Aussage C: Bei 50 Hz wechselt der Strom 50 Mal pro Sekunde die Richtung.",
+    "Aussage D: Die Akkus einer USV speichern Energie als Gleichstrom.",
+    "Aussage E: Eine Batterie liefert eine Wechselspannung von 230 V.",
+    "Aussage F: Ein Gleichrichter wandelt Wechselstrom in Gleichstrom um."
+   ],
+   "svg": {},
+   "ok": "Drei Aussagen sind falsch: A, C und E. A: Ein Transformator funktioniert nur mit Wechselstrom. C: Bei 50 Hz wechselt der Strom zweimal pro Periode die Richtung, also 100 Mal pro Sekunde. E: Eine Batterie liefert eine niedrige Gleichspannung, zum Beispiel 1,5 V. B, D und F sind richtig.",
+   "ko": "Die falschen Aussagen sind A, C und E. A: Ein Transformator funktioniert mit Wechselstrom, nicht mit Gleichstrom. C: 50 Hz entsprechen 50 Perioden pro Sekunde, also 100 Richtungswechseln. E: Eine Batterie liefert Gleichstrom in Kleinspannung, zum Beispiel 1,5 V, und keine 230 V Wechselspannung. B, D und F sind richtig.",
+   "key": "Batterie und Akku: Gleichstrom. Netz: 230 V Wechselspannung bei 50 Hz, also 100 Richtungswechsel pro Sekunde. Transformator: nur Wechselstrom.",
+   "notion": "Quellen, Anwendungen und Umrichter",
+   "alt": "Blatt mit sechs Aussagen, A bis F, mit Piktogrammen. A: Transformator, DC. B: Elektronikkarte, 24 V DC. C: Sinuskurve, 50 Hz: 50 pro Sekunde. D: Akku, DC. E: Batterie, 230 V AC. F: Gleichrichterdiode, AC → DC."
+  }
+ ]
+}
+};
+
+/* ==========================================================
+   LOGIQUE DE L'ACTIVITÉ F01-ELEC-04 | Courant continu et courant alternatif
+   ========================================================== */
+const LANGS = Object.keys(L);
+const N = 5;
+const NB = "\u00a0";
+/* Bonnes réponses (indépendantes de la langue) */
+const CFG = [
+  /* 1 — description → courbe A (sinusoïde, alternatif) (0), courbe B (12 V constants, continu) (1) ou aucune des deux (2) */
+  { type: "assoc", correct: [1, 0, 0, 1, 0, 2], order: [0, 1, 2] },
+  /* 2 — conversion → convertisseur : AC → DC = redresseur ; DC → AC = onduleur ; 230 V AC → 24 V AC = transformateur ; étiquette 3 (alternateur : source, pas convertisseur) = piège */
+  { type: "drag", correct: [0, 1, 2] },
+  /* 3 — réseau français : 230 V ; T = 1 / 50 Hz = 0,02 s = 20 ms ; 2 changements de sens par période → 2 × 50 = 100 par seconde */
+  { type: "groups", groups: [{ vals: ["12 V", "230 V", "400 V"], correct: 1 }, { vals: ["50 ms", "20 ms", "2 ms"], correct: 1 }, { vals: ["25", "50", "100"], correct: 2 }] },
+  /* 4 — variateur de fréquence (AC → DC → AC) : vitesse du moteur réduite → fréquence de sortie inférieure à 50 Hz (valeurs à choisir sur le schéma, non traduites) */
+  { type: "valpick", correct: 2, vals: ["50 Hz", "75 Hz", "35 Hz"] },
+  /* 5 — affirmations fausses : A (transformateur en DC), C (50 Hz = 100 changements de sens par seconde, pas 50), E (une pile délivre du DC basse tension) ; B, D et F exactes */
+  { type: "hsmulti", correct: [0, 2, 4], letters: ["A", "B", "C", "D", "E", "F"], obs: [null, null, null, null, null, null],
+    spots: [[6, 6, 291, 112], [303, 6, 291, 112], [6, 124, 291, 112], [303, 124, 291, 112], [6, 242, 291, 112], [303, 242, 291, 112]] }
+];
+const S = { lang: "fr", view: "intro", i: 0, resp: [], done: [], ok: [], paused: false, sel: null, page: 0 };
+
+function initResp() {
+  S.resp = CFG.map(c => c.type === "drag" ? c.correct.map(() => null) : c.type === "assoc" ? c.correct.map(() => "") :
+    c.type === "groups" ? c.groups.map(() => null) : (c.type === "multi" || c.type === "hsmulti") ? [] : c.type === "order" ? c.init.slice() : null);
+  S.done = Array(N).fill(false); S.ok = Array(N).fill(false); S.sel = null; S.page = 0;
+}
+initResp();
+
+const U = k => L[S.lang].ui[k];
+const ST = i => L[S.lang].steps[i];
+const fmtT = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nv = s => (S.lang === "en" ? s.replace(/(\d),(\d)/g, "$1.$2") : s);
+const pctTxt = p => (["fr", "es", "de", "pt"].indexOf(S.lang) >= 0 ? p + NB + "%" : p + "%");
+/* Aucun jeton de formule : symboles (U, f, T), sigles (AC, DC) et unités (V, Hz, ms, s) restent écrits tels quels dans les textes */
+const tx = s => esc(s);
+const plain = s => String(s);
+
+function complete(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": return r.every(v => v !== null);
+    case "assoc": return r.every(v => v !== "");
+    case "groups": return r.every(v => v !== null);
+    case "multi": case "hsmulti": return r.length > 0;
+    case "order": return true;
+    default: return r !== null;
+  }
+}
+function check(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": case "order": return r.join() === c.correct.join();
+    case "assoc": return r.every((v, k) => Number(v) === c.correct[k]);
+    case "groups": return r.every((v, k) => v === c.groups[k].correct);
+    case "multi": case "hsmulti": return r.length === c.correct.length && c.correct.every(x => r.indexOf(x) >= 0);
+    default: return r === c.correct;
+  }
+}
+function groupOpts(i, g) {
+  const c = CFG[i], st = ST(i);
+  if (st.groups[g].opts) return st.groups[g].opts;
+  return c.groups[g].vals.map(nv);
+}
+function singleOpts(i) { const c = CFG[i]; return c.vals ? c.vals.map(v => (c.pre || "") + nv(v)) : ST(i).opts; }
+function ansText(i, r, isCorrect) {
+  const c = CFG[i], st = ST(i);
+  switch (c.type) {
+    case "single": return r == null ? null : singleOpts(i)[r];
+    case "valpick": return r == null ? null : (c.pre || "") + nv(c.vals[r]);
+    case "assoc": return r.every(v => v === "") ? null : r.map((v, k) => st.items[k] + " → " + (v === "" ? "—" : st.choices[+v])).join(" · ");
+    case "groups": return r.every(v => v == null) ? null : r.map((v, g) => (v == null ? "—" : groupOpts(i, g)[v])).join(" · ");
+    case "drag": return r.every(v => v == null) ? null : r.map((l, z) => st.zones[z] + " = " + (l == null ? "—" : st.labels[l])).join(" · ");
+    case "order": return r.map((k, p) => (p + 1) + ". " + st.order[k] + " (" + c.letters[k] + ")").join(" → ");
+    case "hsmulti": return r.length ? r.slice().sort((a, b) => a - b).map(k => st.items[k]).join(" ; ") : null;
+    case "multi": {
+      if (isCorrect) return c.correct.map(k => st.items[k]).join(" ; ");
+      if (!r.length) return null;
+      const good = r.filter(x => c.correct.indexOf(x) >= 0).length, bad = r.length - good + (c.correct.length - good);
+      return fmtT(U("multiAns"), { c: good, n: c.correct.length, w: bad });
+    }
+  }
+  return null;
+}
+function corrText(i) {
+  const c = CFG[i];
+  if (c.type === "drag" || c.type === "assoc" || c.type === "order") return ansText(i, c.correct.map(x => c.type === "assoc" ? String(x) : x));
+  if (c.type === "groups") return ansText(i, c.groups.map(g => g.correct));
+  if (c.type === "multi") return ansText(i, c.correct, true);
+  return ansText(i, c.correct);
+}
+
+/* ---------- Icônes ---------- */
+const IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#5EE0A0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#06331F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_KO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#FF9A8C"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4A0E08" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_R = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_U = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_D = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+const IC_PLAY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+
+/* ---------- Dessins SVG ---------- */
+const BG = "#0E2C5A";
+const G = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const T = (x, y, t, a = "middle", cls = "lbl") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const NT = (x, y, t, a = "middle", cls = "lbl val") => T(x, y, nv(t), a, cls);
+function tag(x, y, t, cls = "") { const w = Math.max(70, t.length * 9.2 + 28); return G(x, y, `<rect class="tagr ${cls}" x="${-w / 2}" y="-17" width="${w}" height="34" rx="17"/><text class="tagt" y="6" text-anchor="middle">${esc(t)}</text>`); }
+const vtag = (x, y, t, cls = "") => tag(x, y, nv(t), cls);
+const mkL = (x, y, l) => G(x, y, `<circle r="16" fill="#FFD27A" stroke="#0b2350" stroke-width="2.5"/><text class="lett" y="7" text-anchor="middle">${l}</text>`);
+/* fils et circulation des électrons (animation pausable) */
+const W = d => `<path class="wire" d="${d}"/>`;
+const EF = d => `<path class="flow" d="${d}"/>`;
+const bgr = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BG}"/>`;
+/* pile / générateur continu : o = "v" (fil vertical) ou "h" ; borne + = grande plaque, côté haut (v) ou gauche (h) */
+function bat(x, y, o = "v", k = 1) {
+  const a = 18 * k, b = 9 * k, g = 5 * k;
+  if (o === "v") return `${bgr(x - a - 2, y - g - 3, 2 * a + 4, 2 * g + 6)}<path d="M${x - a} ${y - g}H${x + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - b} ${y + g}H${x + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x + a + 4}" y="${y - g - 2}">+</text><text class="pm" x="${x + b + 6}" y="${y + g + 14}">−</text>`;
+  return `${bgr(x - g - 3, y - a - 2, 2 * g + 6, 2 * a + 4)}<path d="M${x - g} ${y - a}V${y + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x + g} ${y - b}V${y + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x - g - 14}" y="${y - a + 4}">+</text><text class="pm" x="${x + g + 4}" y="${y - b - 2}">−</text>`;
+}
+/* lampe (cercle + croix) */
+const lamp = (x, y, on = true, r = 13) => `${on ? `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFD27A" opacity=".28" class="glow"/>` : ""}<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? "#FFE9A8" : BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x + r * 0.7} ${y - r * 0.7}L${x - r * 0.7} ${y + r * 0.7}" stroke="#0b2350" stroke-width="2.4"/>`;
+/* résistance (rectangle) */
+const res = (x, y, o = "v", L = 40, w = 16) => o === "v" ? `<rect x="${x - w / 2}" y="${y - L / 2}" width="${w}" height="${L}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>` : `<rect x="${x - L / 2}" y="${y - w / 2}" width="${L}" height="${w}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>`;
+/* interrupteur fermé, sur fil horizontal */
+const sw = (x, y) => `${bgr(x - 16, y - 10, 32, 14)}<circle cx="${x - 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><circle cx="${x + 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><path d="M${x - 13} ${y}L${x + 13} ${y - 3}" stroke="#F4F8FF" stroke-width="3" stroke-linecap="round"/>`;
+/* appareil de mesure : V, A ou Ω */
+const meter = (x, y, l, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/><text class="mtr" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${(r * 1.25).toFixed(0)}px">${l}</text>`;
+/* source alternative (cercle + ~) */
+const acSrc = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.55} ${y}q${r * 0.275} ${-r * 0.5} ${r * 0.55} 0t${r * 0.55} 0" fill="none" stroke="#FFD27A" stroke-width="3"/>`;
+const sine = (x, y, w, a, n = 2) => { let d = `M${x} ${y}`; const q = w / (n * 2); for (let k = 0; k < n * 2; k++) d += `q${q / 2} ${(k % 2 ? a : -a) * 1.3} ${q} 0`; return `<path d="${d}" fill="none" stroke="#FFD27A" stroke-width="3"/>`; };
+const panelR = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${BG}" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/>`;
+
+/* étiquette de valeur avec son repère numéroté, à droite (d = 1) ou à gauche (d = -1) */
+const tagW = t => Math.max(70, t.length * 9.2 + 28);
+const ntag = (x, y, t, n, d) => vtag(x, y, t) + mkL(x + d * (tagW(t) / 2 + 20), y, n);
+/* tracé de tension : "ac" = sinusoïde, "dc" = droite constante, au-dessus d'un axe 0 discret */
+const LN = (x, y, w, c = "#FFD27A") => `<path d="M${x} ${y}H${x + w}" stroke="${c}" stroke-width="3"/>`;
+const AX = (x, y, w) => `<path d="M${x} ${y}H${x + w}" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/>`;
+const trace = (t, x, y, w, a) => AX(x, y, w) + (t === "ac" ? sine(x, y, w, a, 2) : LN(x, y - a * 0.65, w));
+const arrowR = (x1, x2, y) => `<path d="M${x1} ${y}H${x2 - 10}" stroke="#55C2FB" stroke-width="3"/><path d="M${x2} ${y}l-12 -7v14z" fill="#55C2FB"/>`;
+const arrowD = (x, y1, y2) => `<path d="M${x} ${y1}V${y2 - 10}" stroke="#55C2FB" stroke-width="3"/><path d="M${x} ${y2}l-7 -12h14z" fill="#55C2FB"/>`;
+/* étape 1 : graphique U(t) avec axes ; k = "ac" (deux périodes, repère T) ou "dc" (12 V constants) */
+function graphPanel(x0, t, k) {
+  const ox = x0 + 44, oy = 210, w = 210;
+  let h = `${panelR(x0, 8, 288, 344)}${T(x0 + 144, 44, t, "middle", "lbl small2")}` +
+    `<path d="M${ox} 300V84" stroke="#F4F8FF" stroke-width="2"/><path d="M${ox} 76l-6 10h12z" fill="#F4F8FF"/>` +
+    `<path d="M${ox} ${oy}H${ox + w + 8}" stroke="#F4F8FF" stroke-width="2"/><path d="M${ox + w + 16} ${oy}l-10 -6v12z" fill="#F4F8FF"/>` +
+    `<text class="pm" x="${ox - 22}" y="96">U</text><text class="pm" x="${ox + w + 2}" y="${oy + 24}">t</text><text class="pm sm" x="${ox - 16}" y="${oy + 5}">0</text>`;
+  if (k === "ac") h += sine(ox, oy, 200, 110, 2) + `<text class="pm" x="${ox - 20}" y="148">+</text><text class="pm" x="${ox - 20}" y="282">−</text>` +
+    `<path d="M${ox} 314v14M${ox + 100} 314v14M${ox} 321H${ox + 100}" stroke="#55C2FB" stroke-width="2.5"/>${T(ox + 50, 344, "T", "middle", "lbl val")}`;
+  else h += LN(ox, 130, 200) + `<text class="pm" x="${ox - 20}" y="136">+</text>${NT(ox + 150, 118, "12 V")}`;
+  return h;
+}
+/* pictogrammes de l'étape 5 */
+const transfo = (x, y) => `<circle cx="${x - 10}" cy="${y}" r="16" fill="none" stroke="#F4F8FF" stroke-width="3"/><circle cx="${x + 10}" cy="${y}" r="16" fill="none" stroke="#F4F8FF" stroke-width="3"/>`;
+const chip = (x, y) => `<rect x="${x - 24}" y="${y - 15}" width="48" height="30" rx="4" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/>${[-14, -2, 10].map(d => `<path d="M${x + d} ${y - 22}v7M${x + d + 4} ${y + 15}v7" stroke="#55C2FB" stroke-width="3"/>`).join("")}`;
+const diode = (x, y) => `<path d="M${x - 34} ${y}H${x + 34}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - 11} ${y - 13}V${y + 13}L${x + 11} ${y}Z" fill="#F4F8FF"/><path d="M${x + 13} ${y - 13}V${y + 13}" stroke="#F4F8FF" stroke-width="3.5"/>`;
+
+const VIS = [
+  /* 1 — deux courbes U(t) : A = sinusoïde (alternatif), B = 12 V constants (continu) */
+  s => graphPanel(8, s.c1, "ac") + graphPanel(304, s.c2, "dc"),
+  /* 2 — trois conversions : entrée → convertisseur ? → sortie */
+  s => `${T(125, 30, s.inp, "middle", "lbl small")}${T(300, 30, s.conv, "middle", "lbl small")}${T(480, 30, s.out, "middle", "lbl small")}
+    ${[["ac", "AC", "dc", "DC", 40, 40], ["dc", "DC", "ac", "AC", 40, 40], ["ac", "230 V AC", "ac", "24 V AC", 44, 18]].map((r, k) => { const y = 44 + k * 104;
+      return `${panelR(8, y, 584, 96)}${mkL(36, y + 48, k + 1)}${trace(r[0], 72, y + 40, 106, r[4])}${NT(125, y + 84, r[1], "middle", "lbl small2 val")}${arrowR(190, 226, y + 48)}${tag(300, y + 48, "?", "q")}${arrowR(374, 410, y + 48)}${trace(r[2], 428, y + 40, 106, r[5])}${NT(481, y + 84, r[3], "middle", "lbl small2 val")}`; }).join("")}`,
+  /* 3 — tension du réseau : sinusoïde, période T à trouver, f = 50 Hz, T = 1 / f */
+  s => `${panelR(8, 8, 584, 344)}${T(300, 40, s.net, "middle", "lbl small2")}
+    <path d="M60 260V70" stroke="#F4F8FF" stroke-width="2"/><path d="M60 62l-6 10h12z" fill="#F4F8FF"/><path d="M60 165H470" stroke="#F4F8FF" stroke-width="2"/><path d="M478 165l-10 -6v12z" fill="#F4F8FF"/>
+    <text class="pm" x="34" y="80">U</text><text class="pm" x="466" y="190">t</text>${sine(60, 165, 400, 130, 2)}
+    <path d="M60 270v16M260 270v16M60 278H260" stroke="#55C2FB" stroke-width="2.5"/>${tag(160, 312, "T = ?", "q")}
+    ${tag(530, 110, "f = 50 Hz")}<rect x="300" y="250" width="276" height="86" rx="12" class="sbox"/>${NT(438, 284, "T = 1 / f")}${NT(438, 318, "1 s = 1\u00a0000 ms")}`,
+  /* 4 — variateur de fréquence : réseau 230 V AC 50 Hz → AC → DC → AC → moteur à vitesse réduite, f = ? */
+  s => `${panelR(8, 8, 432, 344)}${T(28, 44, s.grid, "start", "lbl small2")}${NT(420, 45, "230 V AC · 50 Hz", "end")}${arrowD(224, 58, 92)}
+    <rect x="24" y="96" width="400" height="124" rx="12" fill="rgba(240,246,255,.08)" stroke="#55C2FB" stroke-width="2"/>${T(224, 124, s.vfd, "middle", "lbl small2")}
+    <rect x="40" y="140" width="150" height="64" rx="10" class="sbox"/>${NT(115, 179, "AC → DC")}<rect x="258" y="140" width="150" height="64" rx="10" class="sbox"/>${NT(333, 179, "DC → AC")}${arrowR(194, 254, 172)}${NT(224, 160, "DC", "middle", "lbl small val")}
+    ${arrowD(224, 222, 250)}<circle cx="62" cy="294" r="28" fill="#0b2350" stroke="#F4F8FF" stroke-width="3"/><text class="mtr lt" x="62" y="302" text-anchor="middle">M</text>
+    ${T(104, 288, s.mot, "start", "lbl small2")}${T(104, 316, s.slow, "start", "lbl small")}${tag(370, 336, "f = ? Hz", "q")}`,
+  /* 5 — six affirmations A…F sous forme de pictogrammes */
+  () => [[transfo, "DC"], [chip, "24 V DC"], [(x, y) => sine(x - 50, y, 100, 26, 2), "50 Hz : 50 / s"], [(x, y) => bat(x, y, "h"), "DC"], [(x, y) => bat(x, y, "h"), "230 V AC"], [diode, "AC → DC"]]
+    .map((c, k) => { const x = 6 + (k % 2) * 297, y = 6 + Math.floor(k / 2) * 118; return `${panelR(x + 4, y + 4, 283, 104)}${c[0](x + 150, y + 44)}${NT(x + 150, y + 92, c[1], "middle", "lbl small2 val")}`; }).join("")
+];
+
+/* ---------- Éléments de la page ---------- */
+const $ = s => document.querySelector(s);
+let main, nav, prog, live;
+let suppressClick = false, drag = null;
+function announce(msg) { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 60); }
+
+function render(focusSel) {
+  const u = L[S.lang].ui;
+  document.documentElement.lang = S.lang;
+  document.title = u.module + " – " + u.introTitle;
+  $("#mod").textContent = u.module;
+  $("#langLbl").textContent = u.lang;
+  $("#langSel").value = S.lang;
+  renderPause(); renderProg();
+  if (S.view === "intro") renderIntro();
+  else if (S.view === "step") renderStep();
+  else if (S.view === "result") renderResult();
+  else renderReview();
+  renderNav();
+  requestAnimationFrame(() => {
+    fit();
+    if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+  });
+}
+function renderPause() {
+  const b = $("#pauseBtn");
+  document.body.classList.toggle("paused", S.paused);
+  b.innerHTML = (S.paused ? IC_PLAY : IC_PAUSE) + '<span class="btxt">' + esc(S.paused ? U("resume") : U("pause")) + "</span>";
+  b.setAttribute("aria-label", S.paused ? U("resumeAria") : U("pauseAria"));
+}
+function renderProg() {
+  if (S.view === "intro") { prog.hidden = true; prog.innerHTML = ""; return; }
+  prog.hidden = false;
+  const cur = S.view === "step" ? S.i : -1, n = S.view === "step" ? S.i + 1 : N;
+  prog.setAttribute("aria-label", U("progress"));
+  let h = `<p class="ptxt">${esc(fmtT(U("stepOf"), { n: n, t: N }))}</p><ol class="dots">`;
+  for (let k = 0; k < N; k++) {
+    const st = k === cur ? "cur" : (S.done[k] ? "done" : "todo");
+    const t = k === cur ? U("stCur") : (S.done[k] ? U("stDone") : U("stTodo"));
+    h += `<li><span class="dot ${st}" aria-hidden="true">${S.done[k] && k !== cur ? CHK : (k + 1)}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(t)}</span>${k < N - 1 ? `<span class="seg${S.done[k] ? " done" : ""}" aria-hidden="true"></span>` : ""}</li>`;
+  }
+  prog.innerHTML = h + "</ol>";
+}
+function renderIntro() {
+  const hero = `<svg class="hero" viewBox="0 0 980 230" role="img" aria-label="${esc(U("introAlt"))}"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6CB8"/><stop offset="1" stop-color="#123F7C"/></linearGradient></defs>
+    <rect width="980" height="230" rx="14" fill="url(#hb)"/><rect x="30" y="18" width="560" height="194" rx="12" fill="${BG}" opacity=".55"/>
+    ${bat(80, 115, "v")}${trace("dc", 130, 140, 150, 60)}${NT(205, 186, "12 V DC", "middle", "lbl small2 val")}
+    ${acSrc(350, 115, 24)}${trace("ac", 400, 115, 150, 60)}${NT(475, 186, "230 V AC · 50 Hz", "middle", "lbl small2 val")}
+    <rect x="620" y="22" width="330" height="186" rx="12" fill="rgba(240,246,255,.12)" stroke="#BFD6EE" stroke-width="2"/>
+    <text class="big" x="785" y="80" text-anchor="middle">DC · AC</text><text class="lbl val" x="785" y="112" text-anchor="middle">AC → DC · DC → AC</text>
+    <path d="M650 128H920" stroke="rgba(191,214,238,.45)" stroke-width="1.5"/><text class="lbl" x="785" y="166" text-anchor="middle" style="font-size:30px">T = 1 / f</text><text class="lbl val" x="785" y="196" text-anchor="middle">f (Hz) · T (s)</text>
+    <circle cx="40" cy="24" r="3" fill="#FA9035"/><circle cx="950" cy="214" r="3" fill="#7EE8A8"/><circle cx="600" cy="24" r="2.5" fill="#FA9035"/></svg>`;
+  main.innerHTML = `<section class="intro" aria-labelledby="introTitle"><div class="icard card fit">${hero}
+    <h1 id="introTitle" tabindex="-1">${esc(U("introTitle"))}</h1>
+    <p class="lead">${esc(U("introLead"))}</p>
+    <p class="case">${esc(U("introCase"))}</p>
+    <p class="meta">${esc(U("introMeta"))}</p>
+    <button type="button" class="btn pri big" id="startBtn" data-act="start" data-key="start">${esc(U("start"))}${AR_R}</button>
+  </div></section>`;
+}
+function mark(isC, chosen) { return isC ? IC_OK : (chosen ? IC_KO : ""); }
+function stage(inner, ov) { return `<div class="stagewrap"><div class="stage"><svg viewBox="0 0 600 360" aria-hidden="true" focusable="false">${inner}</svg>${ov || ""}</div></div>`; }
+function box(x, y, w, h) { return `left:${(x / 6).toFixed(2)}%;top:${(y / 3.6).toFixed(2)}%;width:${(w / 6).toFixed(2)}%;height:${(h / 3.6).toFixed(2)}%`; }
+
+function renderStep() {
+  const i = S.i, c = CFG[i], st = ST(i), done = S.done[i], r = S.resp[i];
+  let vis = "", inter = "", hint = "", role = "img";
+  const cls = (isC, sel) => done ? (isC ? " is-ok" : (sel ? " is-ko" : "")) : "";
+  const seg = (g, opts, cur, corr, key) => opts.map((o, v) => { const sel = cur === v; return `<button type="button" class="opt sm${cls(v === corr, sel)}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="${key}-${g}-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === corr, sel)}</span>` : ""}</button>`; }).join("");
+  switch (c.type) {
+    case "assoc": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="arows">` + st.items.map((it, k) => { const v = r[k]; return `<div class="arow"><label for="as${k}">${done ? (Number(v) === c.correct[k] ? IC_OK : IC_KO) : ""}${tx(it)}</label><select id="as${k}" data-row="${k}" ${done ? "disabled" : ""}><option value="">${esc(U("choose"))}</option>${c.order.map(o => `<option value="${o}"${String(o) === v ? " selected" : ""}>${esc(st.choices[o])}</option>`).join("")}</select></div>`; }).join("") + `</div>`;
+      break;
+    }
+    case "single": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="opts" role="group" aria-labelledby="qText">` + singleOpts(i).map((o, v) => { const sel = r === v; return `<button type="button" class="opt${cls(v === c.correct, sel)}" data-act="pick" data-v="${v}" data-key="o-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === c.correct, sel)}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "valpick": {
+      role = "group";
+      const ov = c.vals.map((v, k) => { const sel = r === k; return `<button type="button" class="vbtn${cls(k === c.correct, sel)}" style="${box(452, 44 + k * 72, 136, 56)}" data-act="pick" data-v="${k}" data-key="v-${k}" aria-pressed="${sel}" ${done ? "disabled" : ""}>${done ? mark(k === c.correct, sel) : ""}<span>${esc((c.pre || "") + nv(v))}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = c.data ? `<div class="fxcard"><p class="fxl">${esc(U("data"))}</p><p class="fxm">${tx(c.data.m)}</p><p class="fxd">${esc(nv(c.data.d))}</p></div>` : "";
+      break;
+    }
+    case "groups": {
+      const show = g => !c.progressive || done || g === 0 || r[g - 1] != null;
+      let ov = "";
+      inter = c.groups.map((gr, g) => {
+        if (!show(g)) return "";
+        const lab = st.groups[g].label;
+        if (gr.visual) {
+          role = "group";
+          const names = st.groups[g].opts;
+          ov = names.map((nm, v) => { const sel = r[g] === v; const sp = gr.spots[v]; return `<button type="button" class="hs${cls(v === gr.correct, sel)}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="vg-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="ztag">${done ? mark(v === gr.correct, sel) : ""}${esc(nm)}</span></button>`; }).join("");
+          const okv = done && r[g] === gr.correct;
+          return `<div class="grp"><p class="glab">${tx(lab)}</p><p class="gsel">${done ? (okv ? IC_OK : IC_KO) : ""}${r[g] == null ? esc(U("notSel")) : esc(names[r[g]])}</p>${done && !okv ? `<p class="gsel exp">${IC_OK}<span class="sr">${esc(U("expected"))} : </span>${esc(names[gr.correct])}</p>` : ""}</div>`;
+        }
+        return `<div class="grp" role="group" aria-label="${esc(plain(lab))}"><p class="glab">${tx(lab)}</p><div class="segs">${seg(g, groupOpts(i, g), r[g], gr.correct, "g")}</div></div>`;
+      }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      break;
+    }
+    case "drag": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hDrag");
+      inter = `<div class="dzrows">` + st.zones.map((zn, z) => { const l = r[z]; const okz = done && l === c.correct[z]; return `<button type="button" class="dz row${l != null ? " filled" : ""}${done ? (okz ? " is-ok" : " is-ko") : ""}" data-act="dz" data-z="${z}" data-key="dz-${z}" ${done ? "disabled" : ""}><span class="zn">${done ? (okz ? IC_OK : IC_KO) : ""}${esc(zn)}</span><span class="zv">${l != null ? esc(st.labels[l]) : esc(U("zoneEmpty"))}</span></button>`; }).join("") + `</div>`;
+      inter += `<div class="chips" role="group" aria-labelledby="qText">` + st.labels.map((lab, l) => { const z = r.indexOf(l); return `<button type="button" class="chip" data-act="chip" data-l="${l}" data-key="chip-${l}" aria-pressed="${S.sel === l}" ${done ? "disabled" : ""}>${esc(lab)}${z >= 0 ? `<span class="where"> → ${z + 1}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "order": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hOrder");
+      inter = `<ol class="ord">` + r.map((item, p) => { const okp = done && item === c.correct[p]; const t = st.order[item];
+        return `<li class="${done ? (okp ? "is-ok" : "is-ko") : ""}"><span class="pos" aria-hidden="true">${p + 1}</span><span class="let" aria-hidden="true">${c.letters[item]}</span><span class="otx">${esc(t)}<span class="sr"> (${c.letters[item]})</span></span>${done ? `<span class="mk">${okp ? IC_OK : IC_KO}</span>` :
+        `<button type="button" class="mv" data-act="up" data-item="${item}" data-key="up-${item}" ${p === 0 ? "disabled" : ""} aria-label="${esc(U("up"))}, ${esc(t)}">${AR_U}</button><button type="button" class="mv" data-act="down" data-item="${item}" data-key="dn-${item}" ${p === r.length - 1 ? "disabled" : ""} aria-label="${esc(U("down"))}, ${esc(t)}">${AR_D}</button>`}</li>`; }).join("") + `</ol>`;
+      break;
+    }
+    case "hsmulti": {
+      role = "group"; hint = U("hSpots");
+      const ov = c.spots.map((sp, k) => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="hs hm${st2}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="htoggle" data-v="${k}" data-key="h-${k}" aria-pressed="${on}" aria-label="${esc(st.spots[k])}" ${done ? "disabled" : ""}><span class="ztag">${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}${c.letters[k]}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = `<div class="legend"><p class="glab">${esc(U("legend"))}</p><ul class="leg">` + st.items.map((it, k) => { const on = r.indexOf(k) >= 0; const good = c.correct.indexOf(k) >= 0;
+        return `<li class="${on ? "on" : ""}${done && good ? " good" : ""}"><span class="lbox" aria-hidden="true">${on ? CHK : ""}</span><span>${esc(it)}${c.obs[k] ? `<span class="lo"> : ${esc([].concat(c.obs[k]).map(o => st.svg[o]).join(" · "))}</span>` : ""}</span><span class="sr"> : ${esc(on ? U("selected") : U("notSel"))}</span>${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}</li>`; }).join("") + `</ul></div>`;
+      break;
+    }
+    case "multi": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hMulti");
+      inter = `<div class="checks" role="group" aria-labelledby="qText">` + c.order.map(k => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="chk${st2}" role="checkbox" aria-checked="${on}" data-act="toggle" data-v="${k}" data-key="c-${k}" ${done ? "aria-disabled=\"true\"" : ""}><span class="box" aria-hidden="true"></span><span class="otx">${tx(st.items[k])}</span>${done ? `<span class="mk">${good ? IC_OK : (on ? IC_KO : "")}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+  }
+  const fb = done ? `<div class="fb ${S.ok[i] ? "ok" : "ko"}" id="fb"><p class="fb-t">${S.ok[i] ? IC_OK : IC_KO}${esc(S.ok[i] ? U("ok") : U("ko"))}</p><p class="fb-x">${tx(S.ok[i] ? st.ok : st.ko)}</p><p class="fb-k"><span class="tag">${esc(U("remember"))}</span>${tx(st.key)}</p></div>` : "";
+  main.innerHTML = `<section class="step t-${c.type}${done ? " answered" : ""}${role === "group" ? " needvis" : ""}" aria-labelledby="stTitle">
+    <div class="qpanel card fit">
+      <div class="qhead"><span class="badge">${esc(U("step"))} ${i + 1}/${N}</span><h2 id="stTitle" tabindex="-1">${esc(st.title)}</h2></div>
+      <p class="sit"><span class="lab">${esc(U("situation"))}</span>${tx(st.sit)}</p>
+      <p class="q" id="qText">${tx(st.q)}</p>
+      ${hint && !done ? `<p class="hint">${esc(hint)}</p>` : ""}
+      <div class="inter">${inter}</div>
+      ${fb}
+    </div>
+    <div class="visual card fit" role="${role}" aria-label="${esc(st.alt)}">${vis}</div>
+  </section>`;
+}
+
+function notionsToReview() { const out = []; S.ok.forEach((o, k) => { if (!o) { const n = ST(k).notion; if (out.indexOf(n) < 0) out.push(n); } }); return out; }
+function renderResult() {
+  const s = S.ok.filter(Boolean).length, p = Math.round(s / N * 100);
+  const lvl = s >= 5 ? 3 : s >= 3 ? 2 : 1;
+  const C = 2 * Math.PI * 52, d = (C * s / N).toFixed(1);
+  const fails = notionsToReview();
+  main.innerHTML = `<section class="result" aria-labelledby="resTitle">
+    <div class="card rcard rsum fit">
+      <h2 id="resTitle" tabindex="-1">${esc(U("finalTitle"))}</h2>
+      <div class="rs-top">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(fmtT(U("scoreAria"), { s: s, t: N }))}"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>${s ? `<circle cx="60" cy="60" r="52" fill="none" stroke="url(#gRing)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${d} 400" transform="rotate(-90 60 60)"/>` : ""}<text x="60" y="66" text-anchor="middle" class="rnum">${s}/${N}</text></svg>
+        <div class="kpis"><p class="kpi"><span>${esc(U("score"))}</span><strong>${s} / ${N}</strong></p><p class="kpi"><span>${esc(U("rate"))}</span><strong>${pctTxt(p)}</strong></p></div>
+      </div>
+      <p class="lvl lvl${lvl}"><span class="lvlb" aria-hidden="true">${lvl > 1 ? IC_OK : IC_KO}</span>${esc(U("lvl" + lvl + "t"))}</p>
+      <p class="lmsg">${esc(U("lvl" + lvl + "m"))}</p>
+    </div>
+    <div class="card rcard rdet fit">
+      <h3>${esc(U("passed"))} (${s})</h3>
+      <ul class="rsteps n5" style="grid-template-columns:repeat(5,minmax(0,1fr))">${S.ok.map((o, k) => `<li class="${o ? "ok" : "ko"}">${o ? IC_OK : IC_KO}<span>${k + 1}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(o ? U("success") : U("fail"))}</span></li>`).join("")}</ul>
+      <h3>${esc(U("toReview"))}</h3>
+      ${fails.length ? `<ul class="notions">${fails.map(n => `<li><span class="nn" aria-hidden="true">!</span><span>${esc(n)}</span></li>`).join("")}</ul>` : `<p class="none">${esc(U("noneReview"))}</p>`}
+      <div class="rbtns"><button type="button" class="btn pri" data-act="review" data-key="review">${esc(U("review"))}</button><button type="button" class="btn" data-act="restart" data-key="restart">${esc(U("restart"))}</button></div>
+    </div>
+  </section>`;
+}
+function perPage() {
+  if (window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 520px)").matches) return 8;
+  if (window.matchMedia("(min-width: 600px) and (min-height: 520px)").matches) return 4;
+  return 2;
+}
+function pageCount() { return Math.ceil(N / perPage()); }
+function renderReview() {
+  const pp = perPage(), pages = Math.ceil(N / pp);
+  if (S.page > pages - 1) S.page = pages - 1;
+  const ks = []; for (let k = S.page * pp; k < Math.min(N, (S.page + 1) * pp); k++) ks.push(k);
+  main.innerHTML = `<section class="review pp${pp}" aria-labelledby="rvTitle">
+    <h2 id="rvTitle" tabindex="-1">${esc(U("reviewTitle"))}</h2>
+    <div class="rgrid fit">${ks.map(k => { const o = S.ok[k], a = S.done[k] ? ansText(k, S.resp[k]) : null;
+      return `<article class="card rv fit ${o ? "ok" : "ko"}"><p class="rvh"><span class="badge">${esc(U("step"))} ${k + 1}</span><span class="st">${o ? IC_OK : IC_KO}${esc(o ? U("success") : U("fail"))}</span></p><h3>${esc(ST(k).title)}</h3><p><span class="lab2">${esc(U("yours"))}</span> ${esc(a == null ? U("noAnswer") : plain(a))}</p>${o ? "" : `<p><span class="lab2">${esc(U("expected"))}</span> ${esc(plain(corrText(k)))}</p>`}</article>`; }).join("")}</div>
+  </section>`;
+}
+function renderNav() {
+  if (S.view === "intro" || S.view === "result") { nav.hidden = true; nav.innerHTML = ""; return; }
+  nav.hidden = false;
+  if (S.view === "review") {
+    const pages = pageCount();
+    nav.innerHTML = `<button type="button" class="btn" data-act="back" data-key="back">${AR_L}<span class="btxt">${esc(U("back"))}</span></button>
+      <p class="sp">${pages > 1 ? esc(fmtT(U("page"), { n: S.page + 1, t: pages })) : ""}</p>
+      ${pages > 1 ? `<button type="button" class="btn" data-act="pgprev" data-key="pgprev" ${S.page === 0 ? "disabled" : ""} aria-label="${esc(U("prevPage"))}">${AR_L}</button><button type="button" class="btn" data-act="pgnext" data-key="pgnext" ${S.page >= pages - 1 ? "disabled" : ""} aria-label="${esc(U("nextPage"))}">${AR_R}</button>` : ""}
+      <button type="button" class="btn pri" data-act="restart" data-key="restart2">${esc(U("restart"))}</button>`;
+    return;
+  }
+  const i = S.i, done = S.done[i], last = i === N - 1;
+  nav.innerHTML = `<button type="button" class="btn" data-act="prev" data-key="prev" aria-label="${esc(U("prev"))}">${AR_L}<span class="btxt" aria-hidden="true">${esc(U("prev"))}</span></button>
+    <p class="sp" id="navHint">${done ? "" : esc(U("needAnswer"))}</p>
+    ${done ? "" : `<button type="button" class="btn pri" data-act="validate" data-key="validate" ${complete(i) ? "" : "disabled"} aria-describedby="navHint">${esc(U("validate"))}</button>`}
+    <button type="button" class="btn${done ? " pri" : ""}" data-act="next" data-key="next" ${done ? "" : "disabled"}>${esc(last ? U("result") : U("next"))}${AR_R}</button>`;
+}
+
+/* ---------- Ajustement automatique : aucun défilement ---------- */
+function setK(k) { document.documentElement.style.setProperty("--k", k.toFixed(2)); }
+function overflowing() {
+  const els = [main].concat(Array.prototype.slice.call(main.querySelectorAll(".fit")));
+  return els.some(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+}
+function fit() {
+  const root = main.firstElementChild; if (!root) return;
+  root.classList.remove("c1", "c2", "c3");
+  let k = 1; setK(k);
+  while (overflowing() && k > 0.8) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c1"); k = 1; setK(k);
+  while (overflowing() && k > 0.76) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c2"); k = 1; setK(k);
+  while (overflowing() && k > 0.72) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c3"); k = 1; setK(k);
+  while (overflowing() && k > 0.62) { k -= 0.04; setK(k); }
+}
+
+/* ---------- Actions ---------- */
+function validate() {
+  const i = S.i; if (S.done[i] || !complete(i)) return;
+  S.done[i] = true; S.ok[i] = check(i); S.sel = null;
+  render('[data-key="next"]');
+  const st = ST(i);
+  announce((S.ok[i] ? U("ok") : U("ko")) + ". " + plain(S.ok[i] ? st.ok : st.ko) + " " + U("remember") + " : " + plain(st.key));
+}
+function place(l, z) {
+  const arr = S.resp[S.i];
+  for (let k = 0; k < arr.length; k++) if (arr[k] === l) arr[k] = null;
+  arr[z] = l; S.sel = null;
+  render(`[data-key="dz-${z}"]`);
+  announce(fmtT(U("placed"), { l: ST(S.i).labels[l], z: ST(S.i).zones[z] }));
+}
+function act(a, b) {
+  const i = S.i;
+  switch (a) {
+    case "start": S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "prev": if (S.i > 0) { S.i--; render("#stTitle"); } else { S.view = "intro"; render("#startBtn"); } break;
+    case "next": if (!S.done[i]) return; if (i < N - 1) { S.i++; render("#stTitle"); } else { S.view = "result"; render("#resTitle"); } break;
+    case "validate": validate(); break;
+    case "pick": if (S.done[i]) return; S.resp[i] = parseInt(b.dataset.v, 10); render(`[data-key="${b.dataset.key}"]`); break;
+    case "gpick": {
+      if (S.done[i]) return;
+      const g = parseInt(b.dataset.g, 10); S.resp[i][g] = parseInt(b.dataset.v, 10);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "up": case "down": {
+      if (S.done[i]) return;
+      const arr = S.resp[i], item = parseInt(b.dataset.item, 10), p = arr.indexOf(item), q = a === "up" ? p - 1 : p + 1;
+      if (q < 0 || q >= arr.length) return;
+      arr[p] = arr[q]; arr[q] = item;
+      let key = (a === "up" ? "up-" : "dn-") + item;
+      if (a === "up" && q === 0) key = "dn-" + item;
+      if (a === "down" && q === arr.length - 1) key = "up-" + item;
+      render(`[data-key="${key}"]`);
+      announce(fmtT(U("moved"), { l: ST(i).order[item], n: q + 1 }));
+      break;
+    }
+    case "htoggle":
+    case "toggle": {
+      if (S.done[i]) return;
+      const v = parseInt(b.dataset.v, 10), arr = S.resp[i], p = arr.indexOf(v);
+      if (p >= 0) arr.splice(p, 1); else arr.push(v);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "chip": {
+      if (S.done[i]) return;
+      if (suppressClick) { suppressClick = false; return; }
+      const l = parseInt(b.dataset.l, 10); S.sel = S.sel === l ? null : l;
+      if (S.sel != null) { const arr = S.resp[i]; const z = Math.max(0, arr.indexOf(null)); render(`[data-key="dz-${z}"]`); announce(fmtT(U("labelSel"), { l: ST(i).labels[l] })); }
+      else render(`[data-key="chip-${l}"]`);
+      break;
+    }
+    case "dz": {
+      if (S.done[i]) return;
+      const z = parseInt(b.dataset.z, 10);
+      if (S.sel != null) place(S.sel, z);
+      else if (S.resp[i][z] != null) { S.resp[i][z] = null; render(`[data-key="dz-${z}"]`); announce(fmtT(U("removed"), { z: ST(i).zones[z] })); }
+      else announce(U("hDrag"));
+      break;
+    }
+    case "review": S.view = "review"; S.page = 0; render("#rvTitle"); break;
+    case "restart": initResp(); S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "back": S.view = "result"; render("#resTitle"); break;
+    case "pgprev": if (S.page > 0) { S.page--; render(S.page === 0 ? '[data-key="pgnext"]' : '[data-key="pgprev"]'); } break;
+    case "pgnext": if (S.page < pageCount() - 1) { S.page++; render(S.page >= pageCount() - 1 ? '[data-key="pgprev"]' : '[data-key="pgnext"]'); } break;
+    case "pause": S.paused = !S.paused; renderPause(); break;
+  }
+}
+
+/* ---------- Glisser-déposer (souris, stylet, tactile) ---------- */
+function onDown(e) { const c = e.target.closest(".chip"); if (!c || c.disabled || S.done[S.i]) return; drag = { l: parseInt(c.dataset.l, 10), x: e.clientX, y: e.clientY, el: c, moved: false, ghost: null }; }
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+    drag.moved = true; const g = document.createElement("div"); g.className = "ghost"; g.textContent = drag.el.firstChild.textContent;
+    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add("dragging");
+  }
+  if (drag.moved) {
+    e.preventDefault(); drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    document.querySelectorAll(".dz").forEach(z => z.classList.toggle("hover", !!under && z.contains(under)));
+  }
+}
+function onUp(e) {
+  if (!drag) return; const d = drag; drag = null; if (!d.moved) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 400);
+  if (d.ghost) d.ghost.remove(); d.el.classList.remove("dragging");
+  const under = document.elementFromPoint(e.clientX, e.clientY); const z = under ? under.closest(".dz") : null;
+  document.querySelectorAll(".dz").forEach(x => x.classList.remove("hover"));
+  if (z && !z.disabled) place(d.l, parseInt(z.dataset.z, 10));
+}
+function onCancel() { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.classList.remove("dragging"); drag = null; } }
+
+/* ---------- Démarrage ---------- */
+function init() {
+  main = $("#main"); nav = $("#nav"); prog = $("#prog"); live = $("#live");
+  $("#langSel").innerHTML = LANGS.map(l => `<option value="${l}" lang="${l}">${esc(L[l].name)}</option>`).join("");
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  S.paused = rm.matches;
+  if (rm.addEventListener) rm.addEventListener("change", e => { S.paused = e.matches; renderPause(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return; act(b.dataset.act, b); });
+  $("#pauseBtn").addEventListener("click", () => act("pause"));
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "langSel") { S.lang = t.value; render("#langSel"); announce(L[S.lang].name); }
+    else if (t.matches("select[data-row]")) { S.resp[S.i][parseInt(t.dataset.row, 10)] = t.value; render("#" + t.id); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel != null) { const l = S.sel; S.sel = null; render(`[data-key="chip-${l}"]`); } });
+  document.addEventListener("pointerdown", onDown);
+  document.addEventListener("pointermove", onMove, { passive: false });
+  document.addEventListener("pointerup", onUp);
+  document.addEventListener("pointercancel", onCancel);
+  let to = null;
+  window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { if (S.view === "review") render(); else fit(); }, 120); });
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById("app")) init();
+
+})();
+</script>
+</body>
+</html>
