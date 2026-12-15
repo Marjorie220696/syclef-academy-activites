@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>F01-ELEC-02 | La loi d'Ohm – Relevez le défi de fin de module</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+:root{--k:1;--fs:calc(var(--k) * clamp(14px, 0.55vw + 0.85vh + 3px, 19px));--cyan:#55C2FB;--orange:#FA9035;--ok:#5EE0A0;--ko:#FF9A8C;--line:rgba(170,210,255,.30);--muted:#CFDDF2}
+body{font-family:Calibri,Arial,sans-serif;color:#F4F8FF;background:#0b2350;font-size:var(--fs);line-height:1.3;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 55% at 50% -8%,rgba(103,164,225,.55),transparent 60%),radial-gradient(ellipse 60% 50% at 88% 110%,rgba(85,194,251,.16),transparent 60%),linear-gradient(180deg,#1d5296 0%,#164382 35%,#0f3268 70%,#0a234c 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* En-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px)}
+.mod{margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tbtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.45em;padding:0 .9em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:700;font-size:.9em}
+.tbtn:hover{background:rgba(255,255,255,.15)}
+.langbox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:0 0 0 12px;min-height:44px}
+.langbox label{font-weight:700;font-size:.9em}
+select{font:inherit;color:#fff;background:#12396f;border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 6px;max-width:100%}
+
+/* Progression */
+.prog{display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:0 clamp(10px,2vw,28px) clamp(6px,1.1vh,12px)}
+.prog[hidden],.nav[hidden]{display:none}
+.ptxt{margin:0;font-weight:700;white-space:nowrap;font-size:.95em}
+.dots{display:flex;list-style:none;margin:0;padding:0;flex:1;align-items:center;min-width:0}
+.dots li{flex:1;display:flex;align-items:center;min-width:0}
+.dots li:last-child{flex:0 0 auto}
+.dot{width:clamp(20px,2.3vw,28px);height:clamp(20px,2.3vw,28px);border-radius:50%;display:grid;place-items:center;font-size:.72em;font-weight:700;border:2px solid rgba(207,221,242,.45);color:rgba(235,243,255,.75);background:rgba(255,255,255,.05);flex:none;transition:transform .25s}
+.dot svg{width:70%;height:70%}
+.dot.done{background:var(--cyan);border-color:var(--cyan);color:#0b2350}
+.dot.cur{border-color:var(--orange);color:#fff;background:rgba(250,144,53,.28);transform:scale(1.2);box-shadow:0 0 0 4px rgba(250,144,53,.22)}
+.seg{flex:1;height:3px;margin:0 4px;border-radius:2px;background:rgba(207,221,242,.22)}
+.seg.done{background:var(--cyan)}
+
+/* Zone principale */
+main{min-height:0;overflow:hidden;padding:0 clamp(10px,2vw,28px);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+main>*{min-height:0;min-width:0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(0,12,45,.35),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fit{overflow:hidden}
+.btn{min-height:44px;min-width:44px;padding:.45em 1.1em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.09);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.1}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.17)}
+.btn.pri{background:linear-gradient(180deg,#FFB06A,#FA9035);color:#0b1f3f;border-color:#FFC896;box-shadow:0 6px 18px rgba(250,144,53,.35)}
+.btn.pri:hover:not(:disabled){background:linear-gradient(180deg,#FFC08A,#FF9C45)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.big{font-size:1.2em;padding:.6em 2.1em}
+h1,h2,h3{margin:0;line-height:1.15}
+
+/* Introduction */
+.intro{display:grid;place-items:center;min-height:0;padding-bottom:clamp(6px,1.4vh,16px)}
+.icard{width:min(980px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,1.5vh,16px);padding:clamp(12px,2.2vw,30px)}
+.icard img{width:100%;height:auto;max-height:30vh;object-fit:cover;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .icard img{max-height:16vh}
+.intro.c2 .icard img{display:none}
+h1{font-size:2.15em}
+.lead{margin:0;font-size:1.15em;font-weight:700}
+.case{margin:0;color:var(--muted);max-width:52em}
+.meta{margin:0;font-size:.85em;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;color:#E6F0FF}
+
+/* Étape */
+.step{display:grid;gap:clamp(8px,1.4vw,18px);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:2px}
+.visual{order:-1;display:flex;flex-direction:column;padding:clamp(6px,1vw,14px);min-height:0;min-width:0}
+.qpanel{display:flex;flex-direction:column;gap:.5em;padding:clamp(10px,1.4vw,22px);min-height:0;min-width:0}
+.stagewrap{flex:1;min-height:0;min-width:0;container-type:size;display:grid;place-items:center}
+.stage{position:relative;width:min(100cqw,calc(100cqh * 5 / 3));height:min(100cqh,calc(100cqw * 3 / 5))}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.badge{background:var(--orange);color:#0b1f3f;font-weight:700;border-radius:999px;padding:.12em .7em;font-size:.8em;white-space:nowrap}
+h2{font-size:1.3em}
+.sit{margin:0;color:var(--muted)}
+.sit .lab{display:inline-block;font-weight:700;color:#fff;font-size:.74em;text-transform:uppercase;letter-spacing:.06em;margin-inline-end:.5em;border:1px solid var(--line);border-radius:6px;padding:0 .4em;vertical-align:1px}
+.q{margin:0;font-weight:700;font-size:1.08em;color:#fff}
+.hint{margin:0;font-size:.86em;color:var(--muted)}
+.inter{display:flex;flex-direction:column;gap:.42em}
+.qpanel>*{flex-shrink:0}
+.qpanel{container-type:inline-size}
+@container (min-width:440px){.inter .arow{flex-direction:row;align-items:center;gap:.6em}.inter .arow label{flex:0 0 36%}.inter .arow select{flex:1;min-width:0}}
+.step.c1 .hint{display:none}
+.step.c3.answered .sit{display:none}
+.opts{display:flex;flex-direction:column;gap:.42em}
+.opt{display:flex;align-items:center;gap:.7em;text-align:start;width:100%;min-height:44px;padding:.42em .8em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.2}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13)}
+.opt .rad{flex:none;width:1.15em;height:1.15em;border-radius:50%;border:2px solid #D7E8F8;display:grid;place-items:center}
+.opt[aria-pressed="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.opt[aria-pressed="true"] .rad::after{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--cyan)}
+.opt .otx{flex:1}
+.opt .mk{flex:none;display:flex}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.15em;font-weight:700;min-height:54px}
+.tf .opt .otx{flex:0 1 auto}
+.is-ok{border-color:var(--ok)!important;border-width:2px!important;background:rgba(94,224,160,.15)!important}
+.is-ko{border-color:var(--ko)!important;border-width:2px!important;background:rgba(255,154,140,.14)!important}
+
+/* Association */
+.arow{display:flex;flex-direction:column;gap:.2em}
+.arow label{font-weight:700;display:flex;align-items:center;gap:.4em}
+.arow select{width:100%;min-height:44px;font-size:.92em}
+.sheet{height:100%;display:flex;flex-direction:column;gap:.6em;justify-content:center;padding:.4em .6em}
+.sh-t{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.85em;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:.35em}
+.srow{display:grid;grid-template-columns:auto minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:.7em;padding:.5em .6em;border:1px dashed rgba(207,221,242,.4);border-radius:12px;background:rgba(6,24,56,.35)}
+.srow.filled{border-style:solid;border-color:rgba(85,194,251,.65)}
+.sic svg{width:clamp(28px,3.4vw,46px);height:auto;display:block}
+.sn{font-weight:700}
+.sv{color:var(--muted);font-size:.9em}
+.srow.filled .sv{color:#fff}
+
+/* Saisie numérique */
+.numl{font-weight:700}
+.numrow{display:flex;align-items:center;gap:.6em}
+.numrow input{font:inherit;font-size:1.25em;width:7em;min-height:48px;border-radius:10px;border:2px solid var(--line);background:rgba(4,20,48,.6);color:#fff;padding:0 .5em}
+.numrow input::placeholder{color:#9FB4D3}
+.unit{font-weight:700;font-size:1.1em}
+
+/* Classement */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.32em}
+.ord li{display:flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);padding:.12em .25em .12em .6em;min-height:44px}
+.pos{font-weight:700;color:var(--muted);width:1.2em;flex:none}
+.let{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#0b1f3f;font-weight:700;display:grid;place-items:center;font-size:.85em}
+.ord .otx{flex:1;line-height:1.15}
+.mv{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.09);display:grid;place-items:center}
+.mv:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.mv:disabled{opacity:.3}
+.ord .mk{display:flex;padding:0 .4em}
+
+/* Étiquettes et zones */
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chip{min-height:44px;padding:.3em .95em;border-radius:999px;border:2px dashed rgba(207,221,242,.65);background:rgba(10,35,76,.65);font-weight:700;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip:hover:not(:disabled){background:rgba(30,70,130,.8)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:var(--orange);background:rgba(250,144,53,.25)}
+.chip .where{font-weight:400;color:var(--muted);font-size:.85em}
+.chip.dragging{opacity:.4}
+.chip:disabled{cursor:default;opacity:.75}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:.3em .9em;border-radius:999px;border:2px solid var(--orange);background:#16437f;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.zbtn,.hs,.dz{position:absolute;border-radius:14px;display:flex;flex-direction:column;align-items:center;min-width:44px;min-height:44px}
+.zbtn{border:2px dashed rgba(207,221,242,.5);background:transparent;justify-content:flex-start;padding-top:.4em}
+.zbtn:hover:not(:disabled),.hs:hover:not(:disabled){background:rgba(85,194,251,.1)}
+.zbtn[aria-pressed="true"],.hs[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.13)}
+.hs{border:2px dashed rgba(207,221,242,.6);background:transparent;justify-content:flex-end;padding:.15em}
+.ztag{background:rgba(8,26,56,.9);border:1px solid var(--line);border-radius:999px;padding:.15em .75em;font-weight:700;font-size:.92em;display:inline-flex;gap:.35em;align-items:center;line-height:1.15;text-align:center}
+.hs .ztag{font-size:.86em;padding:.12em .55em}
+.selm{font-weight:400;color:var(--cyan)}
+.zbtn:disabled,.hs:disabled,.dz:disabled{cursor:default}
+.dz{border:2px dashed rgba(250,144,53,.8);background:rgba(8,26,56,.78);justify-content:center;text-align:center;padding:.15em .3em;font-size:.92em;line-height:1.1}
+.dz .zn{font-size:.78em;color:var(--muted);font-weight:700;text-transform:uppercase;display:inline-flex;gap:.3em;align-items:center}
+.dz .zv{font-weight:700}
+.dz.filled{border-style:solid;border-color:var(--cyan)}
+.dz.hover{background:rgba(250,144,53,.3)}
+
+/* Retour pédagogique */
+.fb{border-radius:14px;padding:.55em .85em;border:1px solid;display:flex;flex-direction:column;gap:.28em}
+.fb.ok{border-color:rgba(94,224,160,.65);background:rgba(16,80,58,.5)}
+.fb.ko{border-color:rgba(255,154,140,.65);background:rgba(96,30,42,.5)}
+.fb-t{margin:0;font-weight:700;display:flex;align-items:center;gap:.4em;font-size:1.05em}
+.fb-x,.fb-k{margin:0;font-size:.95em}
+.fb-k .tag{display:inline-block;font-size:.74em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(85,194,251,.22);border:1px solid rgba(85,194,251,.55);border-radius:6px;padding:0 .4em;margin-inline-end:.45em;vertical-align:1px}
+
+/* Résultat */
+.result{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(8px,1.4vw,18px);padding-bottom:2px}
+.rcard{padding:clamp(12px,1.6vw,24px);display:flex;flex-direction:column;gap:.6em;min-height:0}
+.rs-top{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap}
+.ring{width:clamp(90px,20vh,170px);height:auto;flex:none}
+.rnum{fill:#fff;font:700 28px Calibri,Arial,sans-serif}
+.kpis{display:flex;flex-direction:column;gap:.5em}
+.kpi{margin:0;display:flex;flex-direction:column}
+.kpi span{color:var(--muted);font-size:.85em}
+.kpi strong{font-size:1.6em;line-height:1.1}
+.lvl{margin:0;font-weight:700;font-size:1.25em;display:flex;align-items:center;gap:.45em}
+.lvl3{color:#A8F5CF}.lvl2{color:#FFD9A8}.lvl1{color:#FFC2B8}
+.lmsg{margin:0;color:var(--muted)}
+h3{font-size:.95em;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
+.rsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.35em}
+.rsteps li{display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.3em .1em;border-radius:10px;border:1px solid var(--line);font-size:.85em;font-weight:700}
+.rsteps li.ok{border-color:rgba(94,224,160,.55)}
+.rsteps li.ko{border-color:rgba(255,154,140,.55)}
+.notions{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em}
+.notions li{display:flex;gap:.55em;align-items:center}
+.nn{flex:none;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--ko);display:grid;place-items:center;font-size:.8em;font-weight:700}
+.none{margin:0;color:var(--muted)}
+.rbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6em;padding-top:.3em}
+
+/* Revoir mes réponses */
+.review{display:flex;flex-direction:column;gap:.55em;padding-bottom:2px}
+.rgrid{display:grid;gap:.55em;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.pp9 .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp6 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp3 .rgrid{grid-template-columns:minmax(0,1fr)}
+.rv{padding:.5em .75em;display:flex;flex-direction:column;gap:.22em;min-height:0;overflow:hidden;font-size:.86em}
+.rv p{margin:0}
+.rv.ok{border-color:rgba(94,224,160,.5)}
+.rv.ko{border-color:rgba(255,154,140,.5)}
+.rvh{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.rv .st{display:inline-flex;align-items:center;gap:.3em;font-weight:700}
+.rv h3{font-size:1em;text-transform:none;letter-spacing:0;color:#fff}
+.lab2{font-weight:700;color:var(--cyan)}
+
+/* Navigation */
+.nav{display:flex;align-items:center;gap:10px;padding:clamp(6px,1.2vh,14px) clamp(10px,2vw,28px);padding-bottom:max(clamp(6px,1.2vh,14px),env(safe-area-inset-bottom))}
+.nav .sp{flex:1;margin:0;font-size:.82em;color:var(--muted);text-align:center}
+
+/* SVG */
+.zonebg{fill:rgba(255,255,255,.035);stroke:rgba(207,221,242,.25);stroke-dasharray:5 6}
+.pipe{fill:none;stroke:#4A3020;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.pipe-in{fill:none;stroke:#C0835A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#8FE3FF;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 13;animation:flow 3.4s linear infinite;filter:url(#glow)}
+.flow.fast{animation-duration:2.4s}
+.flow.slow{stroke:#7EE8D2;stroke-width:7;stroke-dasharray:12 8;animation-duration:9s}
+.flow.weak{stroke-dasharray:3 17;animation-duration:6s}
+.flow.big{stroke-width:5}
+.flow.still{animation:pulse 5s ease-in-out infinite;stroke-dasharray:none;opacity:.55;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes pulse{50%{opacity:.95}}
+.spin{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 2.4s linear infinite;opacity:0}
+.drop.d2{animation-delay:-.8s}.drop.d3{animation-delay:-1.6s}
+@keyframes drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.lbl{fill:#EEF5FF;font:700 19px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px;stroke-linejoin:round}
+.tagt{fill:#fff;font:700 18px Calibri,Arial,sans-serif}
+.lett{fill:#0b1f3f;font:700 21px Calibri,Arial,sans-serif}
+
+@media (min-aspect-ratio:1/1) and (min-width:561px){.step.c2.answered .sit{display:none}}
+/* Écrans portrait / étroits : visuel au-dessus de la question */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+  .step{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,34%) minmax(0,1fr)}
+  .step.c1{grid-template-rows:minmax(0,25%) minmax(0,1fr)}
+  .step.c2.answered,.step.c3.answered{grid-template-rows:minmax(0,1fr)}
+  .step.c2.answered .visual,.step.c3.answered .visual{display:none}
+  .result{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .ring{width:clamp(80px,14vh,130px)}
+  .rsteps{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .mod{display:none}
+  .top{justify-content:flex-end}
+  .nav .btxt,.tbtn .btxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .sp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav{justify-content:space-between}
+  .ptxt{font-size:.85em}
+  .rsteps li{font-size:.75em}
+  .rsteps li .ic{width:1em;height:1em}
+  h1{font-size:1.7em}
+}
+@media (max-height:500px){
+  .top{padding-top:4px;padding-bottom:4px}
+  .prog{padding-bottom:4px}
+  .nav{padding-top:4px;padding-bottom:4px}
+  .icard img{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== Compléments moteur v2 ===== */
+.hero{width:100%;height:auto;max-height:30vh;border-radius:14px;min-height:0;flex:0 1 auto;box-shadow:0 10px 30px rgba(0,10,40,.4)}
+.intro.c1 .hero{max-height:16vh}
+.intro.c2 .hero{display:none}
+.fx{white-space:nowrap;font-family:Calibri,Arial,sans-serif;font-weight:700;color:#FFE3B8}
+.fx sub{font-size:.72em;line-height:0}
+.opt.sm{min-height:44px;padding:.35em .7em;width:auto;flex:1 1 auto}
+.segs{display:flex;flex-wrap:wrap;gap:.4em}
+.grp{display:flex;flex-direction:column;gap:.3em;padding:.45em .6em;border:1px solid var(--line);border-radius:12px;background:rgba(6,24,56,.3)}
+.glab{margin:0;font-weight:700}
+.gsel{margin:0;color:var(--cyan);font-weight:700}
+.fxcard{border:1px solid rgba(85,194,251,.5);border-radius:14px;background:rgba(6,24,56,.45);padding:.6em .9em;display:flex;flex-direction:column;gap:.25em}
+.fxl{margin:0;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.fxm{margin:0;font-size:1.35em}
+.fxd{margin:0;color:#fff;font-weight:700}
+.checks{display:grid;grid-template-columns:1fr;gap:.35em}
+@container (min-width:520px){.checks{grid-template-columns:1fr 1fr}}
+.chk{display:flex;align-items:center;gap:.6em;text-align:start;min-height:44px;padding:.35em .65em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.15;font-size:.95em}
+.chk:hover:not([aria-disabled="true"]){background:rgba(255,255,255,.13)}
+.chk .box{flex:none;width:1.15em;height:1.15em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center}
+.chk[aria-checked="true"]{border:2px solid var(--cyan);background:rgba(85,194,251,.17)}
+.chk[aria-checked="true"] .box{background:var(--cyan);border-color:var(--cyan)}
+.chk[aria-checked="true"] .box::after{content:"";width:.32em;height:.6em;border:solid #0b2350;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk .otx{flex:1}.chk .mk{flex:none;display:flex}
+.chk[aria-disabled="true"]{cursor:default}
+.is-miss{border:2px dashed var(--ok)!important}
+.vbtn{position:absolute;display:flex;align-items:center;justify-content:center;gap:.35em;min-width:44px;min-height:44px;border-radius:12px;border:2px solid rgba(207,221,242,.6);background:rgba(8,26,56,.85);font-weight:700;font-size:1em;padding:0 .4em}
+.vbtn:hover:not(:disabled){background:rgba(30,70,130,.9)}
+.vbtn[aria-pressed="true"]{border:3px solid var(--cyan);background:rgba(85,194,251,.25)}
+.vbtn:disabled{cursor:default}
+.hs.gauge{justify-content:flex-start;padding-top:.2em}
+.dz .zn{text-transform:none;font-size:.82em;line-height:1.1}
+/* SVG moteur v2 */
+.lbl.sym{font-size:22px}
+.lbl.small{font-size:15px;fill:#CFDDF2}
+.sbs{font-size:70%}
+.fxbox{fill:rgba(6,24,56,.75);stroke:#55C2FB;stroke-width:1.5}
+.fxs{fill:#FFE3B8;font:700 21px Calibri,Arial,sans-serif}
+.sbox{fill:rgba(6,24,56,.6);stroke:rgba(170,210,255,.45);stroke-width:1.5}
+.sbox.empty{stroke-dasharray:6 5;stroke:#FA9035}
+.big1{fill:#fff;font:700 24px Calibri,Arial,sans-serif}
+.gnum{fill:#0B2350;font:700 15px Calibri,Arial,sans-serif}
+.gunit{fill:#36506F;font:700 14px Calibri,Arial,sans-serif}
+.lcd{fill:#8FE3FF;font:700 20px Calibri,Arial,sans-serif}
+.tagr{fill:rgba(8,26,56,.9);stroke:#55C2FB;stroke-width:1.5}
+.tagr.big{stroke:#FA9035;stroke-width:2.5}
+.tagr.q{stroke:#FA9035;stroke-dasharray:5 4}
+.flow.up{animation-duration:4.5s}
+.flow.slow2{animation-duration:6s}
+.bub{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-6px)}}
+.fill{transition:y .5s ease,height .5s ease}
+.rsteps.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pp4 .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp2 .rgrid{grid-template-columns:minmax(0,1fr)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ===== Compléments moteur v3 ===== */
+.sy{white-space:nowrap}
+.sy sub{font-size:.72em;line-height:0}
+.dz .zv{font-size:1.15em}
+/* ===== Compléments moteur v4 ===== */
+.lbl.small2{font-size:17px;fill:#EEF5FF}
+.lbl.val{fill:#FFE3B8}
+.pline{fill:none;stroke:#FFD27A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.curve{fill:none;stroke:#55C2FB;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.curve.dash{stroke-dasharray:6 7;opacity:.8}
+.colr{fill:url(#gSteel);stroke:#5E7290;stroke-width:1.5}
+.hl{fill:none;stroke-width:24;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.hlA{stroke:#55C2FB}
+.hlB{stroke:#FFA24D;animation:hlp 2.4s ease-in-out infinite}
+@keyframes hlp{50%{opacity:.45}}
+.heat{animation:heat 2.6s ease-in-out infinite}
+@keyframes heat{50%{transform:translateY(-4px);opacity:.55}}
+.turb,.turb.d2,.turb.d3{animation:spin 2.8s linear infinite;transform-box:fill-box;transform-origin:center}
+.turb.d2{animation-duration:2.1s}.turb.d3{animation-duration:3.4s}
+/* Dernier palier d'ajustement : le visuel décoratif s'efface si l'interaction n'en dépend pas (évite un texte trop petit) */
+.step.c3:not(.needvis){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.step.c3:not(.needvis) .visual{display:none}
+/* Panneau large (paysage, grand écran) : lignes compactes */
+.arows{display:flex;flex-direction:column;gap:.42em}
+.step.c2 .inter .arow{flex-direction:row;align-items:center;gap:.6em}.step.c2 .inter .arow label{flex:0 0 38%}.step.c2 .inter .arow select{flex:1;min-width:0}
+@container (min-width:700px){
+ .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .grp{flex-direction:row;align-items:center;gap:.8em}.grp .glab{flex:0 0 34%}.grp .segs{flex:1}
+ .checks{grid-template-columns:1fr 1fr 1fr}
+ .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Paysage de faible hauteur (téléphone couché) : progression et outils sur une seule ligne */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #app{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  .prog{grid-column:1;grid-row:1;padding-top:4px;padding-bottom:4px}
+  .top{grid-column:2;grid-row:1}
+  .top .mod{display:none}
+  main,.nav{grid-column:1/-1}
+}
+/* Paliers compacts : mise en grille dès que le panneau le permet */
+@container (min-width:560px){
+ .step.c2 .arows{display:grid;grid-template-columns:1fr 1fr;gap:.42em 1em}
+ .step.c2 .grp{flex-direction:row;align-items:center;gap:.8em}.step.c2 .grp .glab{flex:0 0 34%}.step.c2 .grp .segs{flex:1}
+ .step.c2 .opts{display:grid;grid-template-columns:1fr 1fr}
+}
+.step.c3 .checks{grid-template-columns:1fr 1fr}
+.step.c3.answered .q{display:none}
+.step.c3 .grp{padding:.2em .5em}.step.c3 .inter,.step.c3 .arows,.step.c3 .checks,.step.c3 .opts{gap:.28em}.step.c3 .qpanel{gap:.35em}
+@container (min-width:560px){.step.c2 .checks,.step.c3 .checks{grid-template-columns:1fr 1fr 1fr}}
+.dz .zn{font-size:1em;color:#fff}.dz .zv{font-size:1.05em;color:var(--cyan)}.dz.filled .zv{color:#fff}
+/* ===== Compléments moteur v7 ===== */
+.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-aspect-ratio:1/1),(max-width:560px){.rsteps.n7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.pp8 .rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Zones de dépôt dans le panneau (lignes) */
+.dzrows{display:flex;flex-direction:column;gap:.38em}
+.dz.row{position:static;flex-direction:row;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:44px;padding:.3em .7em;text-align:start;border-radius:12px;font-size:1em}
+.dz.row .zn{flex:0 1 48%;font-size:.92em;color:#fff;text-transform:none}
+.dz.row .zv{flex:1 1 52%;text-align:end;font-size:.95em;color:var(--cyan)}
+.dz.row.filled .zv{color:#fff}
+@container (max-width:380px){.dz.row{flex-direction:column;align-items:flex-start;gap:.1em}.dz.row .zv{text-align:start}}
+/* Repères cliquables sur schéma (sélection multiple) */
+.hs.hm{justify-content:flex-start;align-items:flex-start;padding:.2em;border-color:rgba(207,221,242,.45)}
+.hs.hm .ztag{font-size:1em;min-width:1.9em;justify-content:center;background:rgba(8,26,56,.92)}
+.hs.hm[aria-pressed="true"]{border:3px solid var(--orange);background:rgba(250,144,53,.16)}
+.hs.hm[aria-pressed="true"] .ztag{background:var(--orange);color:#0b1f3f;border-color:#FFC896}
+.hs.hm.is-miss{background:rgba(94,224,160,.08)!important}
+.legend{display:flex;flex-direction:column;gap:.25em}
+.leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2em .8em;font-size:.92em}
+.leg li{display:flex;align-items:center;gap:.4em;color:var(--muted)}
+.leg li.on{color:#fff;font-weight:700}
+.lbox{flex:none;width:1.05em;height:1.05em;border-radius:4px;border:2px solid #D7E8F8;display:grid;place-items:center;color:#0b2350}
+.leg li.on .lbox{background:var(--orange);border-color:var(--orange)}
+.lbox svg{width:90%;height:90%}
+/* Classement : lettres de repères */
+.ord .let{background:#FFD27A}
+/* SVG moteur v7 */
+.obsr{fill:rgba(8,26,56,.92);stroke:#55C2FB;stroke-width:1.5}
+.obsr.w{stroke:#FA9035;stroke-width:2.2}
+.obst{fill:#fff;font:700 15px Calibri,Arial,sans-serif}
+.lbl.hd{fill:#8FE3FF}
+.bub.mb{animation-duration:1.8s}
+/* Paliers compacts moteur v7 : zones de dépôt et classement en grille quand le panneau est large */
+@container (min-width:560px){
+ .step.c2 .dzrows,.step.c3 .dzrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em}
+ .step.c2 .dz.row,.step.c3 .dz.row{flex-direction:column;align-items:flex-start;justify-content:center;gap:.1em}
+ .step.c2 .dz.row .zv,.step.c3 .dz.row .zv{text-align:start}
+ .step.c3 .ord{display:grid;grid-template-columns:1fr 1fr;gap:.3em .6em}
+}
+.dz.row .zn,.dz.row .zv{min-width:0;overflow-wrap:anywhere}
+/* Téléphone couché : après validation, le schéma s'efface au dernier palier pour laisser la place au retour */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .step.c3.answered{grid-template-columns:minmax(0,1fr)}
+ .step.c3.answered .visual{display:none}
+}
+.gsel{display:flex;align-items:center;gap:.35em}
+.gsel.exp{color:var(--ok)}
+.leg li .ic{width:1em;height:1em}
+.leg li.good{color:#fff}
+/* Observations de l'inspection reprises dans la légende quand le schéma est petit (portrait, téléphone couché) */
+.leg .lo{display:none;font-weight:400;color:#FFE3B8}
+@media (max-aspect-ratio:1/1),(max-height:500px){.leg .lo{display:inline}.leg{font-size:.86em}}
+
+/* ===== Compléments F01-ELEC-02 ===== */
+.wire{fill:none;stroke:#DCE6F2;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pm{fill:#F4F8FF;font:700 18px Calibri,Arial,sans-serif}
+.pm.dk{fill:#0b1f3f}.pm.sm{font-size:15px}
+.mtr{fill:#F4F8FF;font:700 19px Calibri,Arial,sans-serif}
+.mtr.lt{font-size:22px}
+.lcd{fill:#1B2A41;font:700 28px Calibri,Arial,sans-serif;letter-spacing:2px}
+.big{fill:#FFFFFF;font:700 44px Calibri,Arial,sans-serif;paint-order:stroke;stroke:#0a2148;stroke-width:5px}
+.lbl.fx{font-size:25px}
+
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="700" height="460"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E6"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F9"/><stop offset="1" stop-color="#94A7BF"/></linearGradient>
+  <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#55C2FB"/></linearGradient>
+ </defs>
+</svg>
+<div id="app">
+ <header class="top">
+  <p class="mod" id="mod"></p>
+  <div class="tools">
+   <button type="button" class="tbtn" id="pauseBtn"></button>
+   <div class="langbox"><label for="langSel" id="langLbl">Langue</label><select id="langSel"></select></div>
+  </div>
+ </header>
+ <div class="prog" id="prog" role="group" hidden></div>
+ <main id="main"></main>
+ <footer class="nav" id="nav" hidden></footer>
+</div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script>
+(function(){
+"use strict";
+/* TRADUCTIONS F01-ELEC-02 — un objet par langue (fr = langue source).
+   Aucun jeton de formule ; lettres de repères (A…F), nombres, symboles (U, I, R) et unités (V, mA, A, kΩ, Ω) inchangés. */
+const L = {
+fr: { name: "Français", ui: {
+  lang: "Langue", module: "F01-ELEC-02 | La loi d'Ohm", start: "Commencer", prev: "Précédent", next: "Suivant",
+  validate: "Valider", result: "Voir mon résultat", pause: "Pause", resume: "Reprendre",
+  pauseAria: "Pause : mettre en pause les animations", resumeAria: "Reprendre les animations",
+  stepOf: "Étape {n} sur {t}", progress: "Progression du défi", stDone: "terminée", stCur: "en cours", stTodo: "à venir",
+  introTitle: "Relevez le défi de fin de module",
+  introLead: "Vous avez découvert les notions essentielles de ce module. À vous maintenant de les mettre en pratique !",
+  introCase: "Vous préparez des essais sur de petits circuits électriques : repérer la tension, l'intensité et la résistance, choisir la bonne forme de la loi d'Ohm, calculer en convertissant les unités, prévoir l'effet d'une variation de tension et contrôler un calcul. Votre mission : justifier chaque valeur avant de la valider.",
+  introMeta: "5 étapes · 1 décision par étape · la loi d'Ohm au cœur de chaque calcul",
+  introAlt: "Illustration : circuit électrique simple avec une pile, un interrupteur, une lampe et une résistance, un voltmètre branché aux bornes de la résistance et un ampèremètre dans la boucle, à côté de la loi d'Ohm, U = R × I, et de ses deux autres formes, I = U / R et R = U / I.",
+  situation: "Situation", ok: "Bonne réponse", ko: "Réponse incorrecte", remember: "À retenir",
+  needAnswer: "Répondez, puis validez pour continuer.", selected: "Sélectionné", notSel: "Non sélectionné",
+  hDrag: "Glissez une carte sur une zone, ou sélectionnez-la puis choisissez la zone.", hMulti: "Plusieurs réponses possibles.",
+  hOrder: "Utilisez les boutons Monter et Descendre pour classer les étapes.", hSpots: "Plusieurs repères possibles : sélectionnez-les sur le schéma.",
+  up: "Monter", down: "Descendre", moved: "« {l} » déplacée en position {n}.",
+  legend: "Repères", selNone: "Aucun repère sélectionné",
+  choose: "Choisir…", zoneEmpty: "Déposez une carte", data: "Données",
+  labelSel: "Carte « {l} » sélectionnée. Choisissez maintenant une zone.", placed: "« {l} » placée dans « {z} ».", removed: "Zone « {z} » vidée.",
+  finalTitle: "Votre résultat", score: "Score", rate: "Taux de réussite", passed: "Étapes réussies",
+  toReview: "Notions à revoir", noneReview: "Aucune : toutes les notions sont acquises.",
+  lvl3t: "Maîtrise solide", lvl3m: "Excellent travail : vous identifiez la tension, l'intensité et la résistance, vous choisissez la bonne forme de la loi d'Ohm, vous calculez avec les bonnes unités et vous prévoyez l'influence de ces grandeurs sur un circuit.",
+  lvl2t: "Acquis satisfaisants, quelques notions à consolider", lvl2m: "Bonne base. Revoyez les notions signalées avant de poursuivre le parcours.",
+  lvl1t: "Révision recommandée", lvl1m: "Reprenez les séquences liées aux notions à revoir, puis relevez à nouveau le défi.",
+  review: "Revoir mes réponses", restart: "Recommencer le défi", back: "Retour au résultat", reviewTitle: "Synthèse de vos réponses",
+  success: "Réussie", fail: "À revoir", yours: "Votre réponse", expected: "Réponse attendue", noAnswer: "Sans réponse",
+  step: "Étape", page: "Page {n} sur {t}", prevPage: "Page précédente", nextPage: "Page suivante",
+  scoreAria: "Score : {s} sur {t}", multiAns: "{c} bonne(s) réponse(s) sur {n} · {w} erreur(s)"
+  }, steps: [
+ { title: "Repérer la tension, l'intensité et la résistance",
+   sit: "Sur le banc d'essai, deux circuits sont montés. Vous relevez six valeurs : l'indication de chaque générateur, le marquage de chaque résistance et l'affichage de chaque ampèremètre.",
+   q: "Indiquez pour chaque valeur relevée la grandeur qu'elle représente.",
+   items: ["1 · 4,5 V", "2 · 15 mA", "3 · 300 Ω", "4 · 1,2 kΩ", "5 · 30 mA", "6 · 36 V"],
+   choices: ["Tension U", "Intensité I", "Résistance R"],
+   svg: { c1: "Circuit 1", c2: "Circuit 2" },
+   ok: "Tension U : 4,5 V et 36 V, en volts. Intensité I : 15 mA et 30 mA, en milliampères, lues sur les ampèremètres. Résistance R : 300 Ω et 1,2 kΩ, en ohms et en kiloohms. C'est l'unité qui révèle la grandeur, même avec un préfixe m ou k.",
+   ko: "Fiez-vous à l'unité, préfixe compris : les volts (V) indiquent une tension U, ici 4,5 V et 36 V ; les milliampères (mA) une intensité I, ici 15 mA et 30 mA ; les ohms et kiloohms (Ω, kΩ) une résistance R, ici 300 Ω et 1,2 kΩ.",
+   key: "V → tension U ; A ou mA → intensité I ; Ω ou kΩ → résistance R. Le préfixe m divise par 1\u00a0000, le préfixe k multiplie par 1\u00a0000.",
+   notion: "Identifier U, I et R",
+   alt: "Deux circuits. Circuit 1 : un générateur marqué 4,5 V, repère 1 ; un ampèremètre qui affiche 15 mA, repère 2 ; une résistance marquée 300 Ω, repère 3. Circuit 2 : une résistance marquée 1,2 kΩ, repère 4 ; un ampèremètre qui affiche 30 mA, repère 5 ; un générateur marqué 36 V, repère 6." },
+ { title: "Choisir la bonne forme de la formule",
+   sit: "La loi d'Ohm s'écrit U = R × I. Selon la grandeur à calculer, vous devez l'écrire sous une autre forme.",
+   q: "Placez sur chaque cas la formule qui donne la grandeur cherchée. Une carte est un piège.",
+   zones: ["1 · R et I connues, U cherchée", "2 · U et R connues, I cherchée", "3 · U et I connues, R cherchée"],
+   labels: ["U = R × I", "I = U / R", "R = U / I", "I = R / U"],
+   svg: { base: "Loi d'Ohm", known: "Connues", sought: "Cherchée" },
+   ok: "U = R × I pour la tension, I = U / R pour l'intensité, R = U / I pour la résistance. La carte I = R / U est le piège : c'est une formule inversée, qui donne un résultat faux.",
+   ko: "Partez de U = R × I et isolez la grandeur cherchée : U = R × I ; I = U / R ; R = U / I. La carte I = R / U est une formule inversée : on ne divise jamais la résistance par la tension pour trouver l'intensité.",
+   key: "Une seule loi, trois écritures : U = R × I, I = U / R, R = U / I. La grandeur cherchée est toujours seule d'un côté du signe =.",
+   notion: "Formes de la loi d'Ohm",
+   alt: "À gauche, la loi d'Ohm, U = R × I, et ses unités, V = Ω × A. À droite, trois cas numérotés : 1, R et I connues, U cherchée ; 2, U et R connues, I cherchée ; 3, U et I connues, R cherchée." },
+ { title: "Calculer avec les bonnes unités",
+   sit: "Vous préparez trois montages d'essai. Certaines valeurs sont notées en milliampères ou en kiloohms : convertissez-les avant de calculer.",
+   q: "Choisissez la valeur exacte pour chaque cas.",
+   groups: [{ label: "1. Résistance de 450 Ω sous 9 V : I = ?" }, { label: "2. Résistance de 2,2 kΩ parcourue par 5 mA : U = ?" }, { label: "3. Composant sous 15 V parcouru par 25 mA : R = ?" }],
+   svg: { conv: "Conversions", tip: "Convertir, puis calculer" },
+   ok: "I = 9 V / 450 Ω = 0,02 A, soit 20 mA ; U = 2\u00a0200 Ω × 0,005 A = 11 V ; R = 15 V / 0,025 A = 600 Ω. Les valeurs sont converties en ampères et en ohms avant le calcul.",
+   ko: "Convertissez d'abord : 2,2 kΩ = 2\u00a0200 Ω, 5 mA = 0,005 A et 25 mA = 0,025 A. Puis : I = 9 / 450 = 0,02 A, soit 20 mA ; U = 2\u00a0200 × 0,005 = 11 V ; R = 15 / 0,025 = 600 Ω. Une conversion oubliée fausse le résultat d'un facteur 1\u00a0000.",
+   key: "Calculez en volts, en ampères et en ohms : 1 mA = 0,001 A et 1 kΩ = 1\u00a0000 Ω. Reconvertissez le résultat si besoin : 0,02 A = 20 mA.",
+   notion: "Calculs et conversions",
+   alt: "À gauche, deux rappels de conversion : 1 mA = 0,001 A et 1 kΩ = 1\u00a0000 Ω. À droite, trois cas : 1, 9 V et 450 Ω, I inconnue ; 2, 2,2 kΩ et 5 mA, U inconnue ; 3, 15 V et 25 mA, R inconnue." },
+ { title: "Influence de la tension sur l'intensité",
+   sit: "Une résistance fixe est alimentée sous 3 V : l'ampèremètre indique 20 mA. Vous réglez le générateur sur 6 V, sans changer la résistance.",
+   q: "Sélectionnez sur le schéma l'intensité que l'ampèremètre indique maintenant.",
+   svg: { u: "Tension U (V)", i: "Intensité I (mA)", r: "R constante" },
+   ok: "À résistance constante, l'intensité est proportionnelle à la tension : U double, de 3 V à 6 V, donc I double, de 20 mA à 40 mA. Vérification : R = 3 V / 0,02 A = 150 Ω, puis I = 6 V / 150 Ω = 0,04 A, soit 40 mA.",
+   ko: "La résistance ne change pas, donc I = U / R varie comme U. La tension double, de 3 V à 6 V : l'intensité double aussi, 20 mA × 2 = 40 mA. Elle ne reste pas à 20 mA et ne diminue pas.",
+   key: "À R constante, I est proportionnelle à U : si U double, I double. À U constante, c'est l'inverse : plus R est grande, plus I est faible.",
+   notion: "Influence de U et de R sur I",
+   alt: "Graphique de l'intensité I, en milliampères, en fonction de la tension U, en volts, pour une résistance constante. Un point marque 20 mA sous 3 V ; sous 6 V, l'intensité est inconnue. À droite, trois valeurs à choisir : 10 mA, 20 mA et 40 mA." },
+ { title: "Repérer les erreurs de calcul",
+   sit: "Un collègue a rempli une fiche de six calculs avec la loi d'Ohm. Certains résultats sont faux : formule inversée ou conversion d'unité oubliée.",
+   q: "Sélectionnez sur la fiche tous les calculs qui contiennent une erreur.",
+   items: ["A · U = R × I = 470 Ω × 10 mA = 4\u00a0700\u00a0V", "B · I = U / R = 6 V / 300 Ω = 0,02 A", "C · R = U / I = 3 V / 0,1 A = 30 Ω", "D · I = R / U = 200 Ω / 10 V = 20 A", "E · R = U / I = 7 V / 2 mA = 3,5 Ω", "F · U = R × I = 1\u00a0000 Ω × 0,008 A = 8 V"],
+   spots: ["Calcul A : U = R × I = 470 Ω × 10 mA = 4\u00a0700 V.", "Calcul B : I = U / R = 6 V / 300 Ω = 0,02 A.", "Calcul C : R = U / I = 3 V / 0,1 A = 30 Ω.", "Calcul D : I = R / U = 200 Ω / 10 V = 20 A.", "Calcul E : R = U / I = 7 V / 2 mA = 3,5 Ω.", "Calcul F : U = R × I = 1\u00a0000 Ω × 0,008 A = 8 V."],
+   svg: {},
+   ok: "Trois calculs sont faux : A, D et E. En A et en E, les milliampères n'ont pas été convertis : 470 Ω × 0,01 A = 4,7 V et 7 V / 0,002 A = 3\u00a0500 Ω. En D, la formule est inversée : I = U / R = 10 V / 200 Ω = 0,05 A.",
+   ko: "Les calculs faux sont A, D et E. A et E oublient de convertir les mA en A : U = 4,7 V et R = 3\u00a0500 Ω. D inverse la formule : I = U / R = 10 / 200 = 0,05 A. B, C et F sont exacts.",
+   key: "Avant de valider un résultat, vérifiez deux points : la formule isole-t-elle la grandeur cherchée, et toutes les valeurs sont-elles en V, en A et en Ω ?",
+   notion: "Contrôle d'un calcul",
+   alt: "Fiche de six calculs, A à F. A : U = R × I = 470 Ω × 10 mA = 4\u00a0700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1\u00a0000 Ω × 0,008 A = 8 V." }
+ ]},
+en: {
+ "name": "English",
+ "ui": {
+  "lang": "Language",
+  "module": "F01-ELEC-02 | Ohm's law",
+  "start": "Start",
+  "prev": "Previous",
+  "next": "Next",
+  "validate": "Submit",
+  "result": "See my result",
+  "pause": "Pause",
+  "resume": "Resume",
+  "pauseAria": "Pause the animations",
+  "resumeAria": "Resume the animations",
+  "stepOf": "Step {n} of {t}",
+  "progress": "Challenge progress",
+  "stDone": "completed",
+  "stCur": "current",
+  "stTodo": "upcoming",
+  "introTitle": "Take on the end-of-module challenge",
+  "introLead": "You have discovered the key concepts of this module. Now it's your turn to put them into practice!",
+  "introCase": "You are preparing tests on small electric circuits: identifying voltage, current and resistance, choosing the right form of Ohm's law, calculating with unit conversions, predicting the effect of a change in voltage and checking a calculation. Your mission: justify each value before submitting it.",
+  "introMeta": "5 steps · 1 decision per step · Ohm's law at the heart of every calculation",
+  "introAlt": "Illustration: a simple electric circuit with a battery, a switch, a lamp and a resistor, a voltmeter connected across the resistor and an ammeter in the loop, next to Ohm's law, U = R × I, and its two other forms, I = U / R and R = U / I.",
+  "situation": "Situation",
+  "ok": "Correct answer",
+  "ko": "Incorrect answer",
+  "remember": "Key point",
+  "needAnswer": "Answer, then submit to continue.",
+  "selected": "Selected",
+  "notSel": "Not selected",
+  "hDrag": "Drag a card onto a zone, or select it and then choose the zone.",
+  "hMulti": "Several answers possible.",
+  "hOrder": "Use the Move up and Move down buttons to order the steps.",
+  "hSpots": "Several markers possible: select them on the diagram.",
+  "up": "Move up",
+  "down": "Move down",
+  "moved": "“{l}” moved to position {n}.",
+  "legend": "Markers",
+  "selNone": "No marker selected",
+  "choose": "Choose…",
+  "zoneEmpty": "Drop a card here",
+  "data": "Data",
+  "labelSel": "Card “{l}” selected. Now choose a zone.",
+  "placed": "“{l}” placed in “{z}”.",
+  "removed": "Zone “{z}” emptied.",
+  "finalTitle": "Your result",
+  "score": "Score",
+  "rate": "Success rate",
+  "passed": "Steps passed",
+  "toReview": "Concepts to review",
+  "noneReview": "None: all concepts are mastered.",
+  "lvl3t": "Solid mastery",
+  "lvl3m": "Excellent work: you identify voltage, current and resistance, you choose the right form of Ohm's law, you calculate with the correct units and you predict how these quantities affect a circuit.",
+  "lvl2t": "Satisfactory knowledge, a few concepts to consolidate",
+  "lvl2m": "Good foundation. Review the flagged concepts before continuing the learning path.",
+  "lvl1t": "Review recommended",
+  "lvl1m": "Go back over the sequences linked to the concepts to review, then take the challenge again.",
+  "review": "Review my answers",
+  "restart": "Restart the challenge",
+  "back": "Back to result",
+  "reviewTitle": "Summary of your answers",
+  "success": "Passed",
+  "fail": "To review",
+  "yours": "Your answer",
+  "expected": "Expected answer",
+  "noAnswer": "No answer",
+  "step": "Step",
+  "page": "Page {n} of {t}",
+  "prevPage": "Previous page",
+  "nextPage": "Next page",
+  "scoreAria": "Score: {s} out of {t}",
+  "multiAns": "{c} correct answer(s) out of {n} · {w} error(s)"
+ },
+ "steps": [
+  {
+   "title": "Identify voltage, current and resistance",
+   "sit": "Two circuits are set up on the test bench. You note six values: the rating of each power supply, the marking of each resistor and the reading of each ammeter.",
+   "q": "For each value noted, indicate the quantity it represents.",
+   "items": [
+    "1 · 4.5 V",
+    "2 · 15 mA",
+    "3 · 300 Ω",
+    "4 · 1.2 kΩ",
+    "5 · 30 mA",
+    "6 · 36 V"
+   ],
+   "choices": [
+    "Voltage U",
+    "Current I",
+    "Resistance R"
+   ],
+   "svg": {
+    "c1": "Circuit 1",
+    "c2": "Circuit 2"
+   },
+   "ok": "Voltage U: 4.5 V and 36 V, in volts. Current I: 15 mA and 30 mA, in milliamperes, read on the ammeters. Resistance R: 300 Ω and 1.2 kΩ, in ohms and kilohms. The unit reveals the quantity, even with an m or k prefix.",
+   "ko": "Rely on the unit, prefix included: volts (V) indicate a voltage U, here 4.5 V and 36 V; milliamperes (mA) a current I, here 15 mA and 30 mA; ohms and kilohms (Ω, kΩ) a resistance R, here 300 Ω and 1.2 kΩ.",
+   "key": "V → voltage U; A or mA → current I; Ω or kΩ → resistance R. The prefix m divides by 1 000, the prefix k multiplies by 1 000.",
+   "notion": "Identifying U, I and R",
+   "alt": "Two circuits. Circuit 1: a power supply marked 4.5 V, marker 1; an ammeter reading 15 mA, marker 2; a resistor marked 300 Ω, marker 3. Circuit 2: a resistor marked 1.2 kΩ, marker 4; an ammeter reading 30 mA, marker 5; a power supply marked 36 V, marker 6."
+  },
+  {
+   "title": "Choose the right form of the formula",
+   "sit": "Ohm's law is written U = R × I. Depending on the quantity to calculate, you must rewrite it in another form.",
+   "q": "Place on each case the formula that gives the unknown quantity. One card is a trap.",
+   "zones": [
+    "1 · R and I known, U sought",
+    "2 · U and R known, I sought",
+    "3 · U and I known, R sought"
+   ],
+   "labels": [
+    "U = R × I",
+    "I = U / R",
+    "R = U / I",
+    "I = R / U"
+   ],
+   "svg": {
+    "base": "Ohm's law",
+    "known": "Known",
+    "sought": "Sought"
+   },
+   "ok": "U = R × I for voltage, I = U / R for current, R = U / I for resistance. The card I = R / U is the trap: it is an inverted formula that gives a wrong result.",
+   "ko": "Start from U = R × I and isolate the unknown quantity: U = R × I; I = U / R; R = U / I. The card I = R / U is an inverted formula: you never divide the resistance by the voltage to find the current.",
+   "key": "One law, three forms: U = R × I, I = U / R, R = U / I. The unknown quantity is always alone on one side of the = sign.",
+   "notion": "Forms of Ohm's law",
+   "alt": "On the left, Ohm's law, U = R × I, and its units, V = Ω × A. On the right, three numbered cases: 1, R and I known, U sought; 2, U and R known, I sought; 3, U and I known, R sought."
+  },
+  {
+   "title": "Calculate with the right units",
+   "sit": "You are preparing three test setups. Some values are given in milliamperes or kilohms: convert them before calculating.",
+   "q": "Choose the exact value for each case.",
+   "groups": [
+    {
+     "label": "1. Resistance of 450 Ω under 9 V: I = ?"
+    },
+    {
+     "label": "2. Resistance of 2.2 kΩ carrying 5 mA: U = ?"
+    },
+    {
+     "label": "3. Component under 15 V carrying 25 mA: R = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Conversions",
+    "tip": "Convert, then calculate"
+   },
+   "ok": "I = 9 V / 450 Ω = 0.02 A, i.e. 20 mA; U = 2 200 Ω × 0.005 A = 11 V; R = 15 V / 0.025 A = 600 Ω. The values are converted to amperes and ohms before calculating.",
+   "ko": "Convert first: 2.2 kΩ = 2 200 Ω, 5 mA = 0.005 A and 25 mA = 0.025 A. Then: I = 9 / 450 = 0.02 A, i.e. 20 mA; U = 2 200 × 0.005 = 11 V; R = 15 / 0.025 = 600 Ω. A forgotten conversion throws the result off by a factor of 1 000.",
+   "key": "Calculate in volts, amperes and ohms: 1 mA = 0.001 A and 1 kΩ = 1 000 Ω. Convert the result back if needed: 0.02 A = 20 mA.",
+   "notion": "Calculations and conversions",
+   "alt": "On the left, two conversion reminders: 1 mA = 0.001 A and 1 kΩ = 1 000 Ω. On the right, three cases: 1, 9 V and 450 Ω, I unknown; 2, 2.2 kΩ and 5 mA, U unknown; 3, 15 V and 25 mA, R unknown."
+  },
+  {
+   "title": "Effect of voltage on current",
+   "sit": "A fixed resistor is supplied with 3 V: the ammeter reads 20 mA. You set the power supply to 6 V without changing the resistor.",
+   "q": "Select on the diagram the current that the ammeter now reads.",
+   "svg": {
+    "u": "Voltage U (V)",
+    "i": "Current I (mA)",
+    "r": "R constant"
+   },
+   "ok": "At constant resistance, current is proportional to voltage: U doubles, from 3 V to 6 V, so I doubles, from 20 mA to 40 mA. Check: R = 3 V / 0.02 A = 150 Ω, then I = 6 V / 150 Ω = 0.04 A, i.e. 40 mA.",
+   "ko": "The resistance does not change, so I = U / R varies like U. The voltage doubles, from 3 V to 6 V: the current doubles too, 20 mA × 2 = 40 mA. It does not stay at 20 mA and does not decrease.",
+   "key": "At constant R, I is proportional to U: if U doubles, I doubles. At constant U, it is the opposite: the greater R is, the lower I is.",
+   "notion": "Effect of U and R on I",
+   "alt": "Graph of current I, in milliamperes, versus voltage U, in volts, for a constant resistance. A point marks 20 mA at 3 V; at 6 V, the current is unknown. On the right, three values to choose from: 10 mA, 20 mA and 40 mA."
+  },
+  {
+   "title": "Spot the calculation errors",
+   "sit": "A colleague filled in a sheet of six calculations with Ohm's law. Some results are wrong: inverted formula or forgotten unit conversion.",
+   "q": "Select on the sheet all the calculations that contain an error.",
+   "items": [
+    "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+    "B · I = U / R = 6 V / 300 Ω = 0.02 A",
+    "C · R = U / I = 3 V / 0.1 A = 30 Ω",
+    "D · I = R / U = 200 Ω / 10 V = 20 A",
+    "E · R = U / I = 7 V / 2 mA = 3.5 Ω",
+    "F · U = R × I = 1 000 Ω × 0.008 A = 8 V"
+   ],
+   "spots": [
+    "Calculation A: U = R × I = 470 Ω × 10 mA = 4 700 V.",
+    "Calculation B: I = U / R = 6 V / 300 Ω = 0.02 A.",
+    "Calculation C: R = U / I = 3 V / 0.1 A = 30 Ω.",
+    "Calculation D: I = R / U = 200 Ω / 10 V = 20 A.",
+    "Calculation E: R = U / I = 7 V / 2 mA = 3.5 Ω.",
+    "Calculation F: U = R × I = 1 000 Ω × 0.008 A = 8 V."
+   ],
+   "svg": {},
+   "ok": "Three calculations are wrong: A, D and E. In A and E, the milliamperes were not converted: 470 Ω × 0.01 A = 4.7 V and 7 V / 0.002 A = 3 500 Ω. In D, the formula is inverted: I = U / R = 10 V / 200 Ω = 0.05 A.",
+   "ko": "The wrong calculations are A, D and E. A and E forget to convert mA to A: U = 4.7 V and R = 3 500 Ω. D inverts the formula: I = U / R = 10 / 200 = 0.05 A. B, C and F are correct.",
+   "key": "Before accepting a result, check two points: does the formula isolate the unknown quantity, and are all values in V, A and Ω?",
+   "notion": "Checking a calculation",
+   "alt": "Sheet of six calculations, A to F. A: U = R × I = 470 Ω × 10 mA = 4 700 V. B: I = U / R = 6 V / 300 Ω = 0.02 A. C: R = U / I = 3 V / 0.1 A = 30 Ω. D: I = R / U = 200 Ω / 10 V = 20 A. E: R = U / I = 7 V / 2 mA = 3.5 Ω. F: U = R × I = 1 000 Ω × 0.008 A = 8 V."
+  }
+ ]
+},
+es: {
+ "name": "Español",
+ "ui": {
+  "lang": "Idioma",
+  "module": "F01-ELEC-02 | La ley de Ohm",
+  "start": "Comenzar",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "validate": "Validar",
+  "result": "Ver mi resultado",
+  "pause": "Pausa",
+  "resume": "Reanudar",
+  "pauseAria": "Pausa: detener las animaciones",
+  "resumeAria": "Reanudar las animaciones",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progreso del reto",
+  "stDone": "completada",
+  "stCur": "en curso",
+  "stTodo": "pendiente",
+  "introTitle": "Acepte el reto de fin de módulo",
+  "introLead": "Ha descubierto las nociones esenciales de este módulo. ¡Ahora le toca ponerlas en práctica!",
+  "introCase": "Preparas ensayos con pequeños circuitos eléctricos: identificar la tensión, la intensidad y la resistencia, elegir la forma correcta de la ley de Ohm, calcular convirtiendo las unidades, prever el efecto de una variación de tensión y comprobar un cálculo. Tu misión: justificar cada valor antes de validarlo.",
+  "introMeta": "5 etapas · 1 decisión por etapa · la ley de Ohm en el centro de cada cálculo",
+  "introAlt": "Ilustración: circuito eléctrico sencillo con una pila, un interruptor, una lámpara y una resistencia, un voltímetro conectado en los bornes de la resistencia y un amperímetro en el lazo, junto a la ley de Ohm, U = R × I, y sus otras dos formas, I = U / R y R = U / I.",
+  "situation": "Situación",
+  "ok": "Respuesta correcta",
+  "ko": "Respuesta incorrecta",
+  "remember": "Para recordar",
+  "needAnswer": "Responda y valide para continuar.",
+  "selected": "Seleccionado",
+  "notSel": "Sin seleccionar",
+  "hDrag": "Arrastre una tarjeta a una zona, o selecciónela y luego elija la zona.",
+  "hMulti": "Varias respuestas posibles.",
+  "hOrder": "Use los botones Subir y Bajar para ordenar las etapas.",
+  "hSpots": "Varios puntos posibles: selecciónelos en el esquema.",
+  "up": "Subir",
+  "down": "Bajar",
+  "moved": "«{l}» movida a la posición {n}.",
+  "legend": "Puntos",
+  "selNone": "Ningún punto seleccionado",
+  "choose": "Elegir…",
+  "zoneEmpty": "Suelte una tarjeta",
+  "data": "Datos",
+  "labelSel": "Tarjeta «{l}» seleccionada. Elija ahora una zona.",
+  "placed": "«{l}» colocada en «{z}».",
+  "removed": "Zona «{z}» vaciada.",
+  "finalTitle": "Su resultado",
+  "score": "Puntuación",
+  "rate": "Tasa de acierto",
+  "passed": "Etapas superadas",
+  "toReview": "Nociones a repasar",
+  "noneReview": "Ninguna: domina todas las nociones.",
+  "lvl3t": "Dominio sólido",
+  "lvl3m": "Excelente trabajo: identificas la tensión, la intensidad y la resistencia, eliges la forma correcta de la ley de Ohm, calculas con las unidades adecuadas y prevés la influencia de estas magnitudes en un circuito.",
+  "lvl2t": "Conocimientos satisfactorios, algunas nociones por consolidar",
+  "lvl2m": "Buena base. Repase las nociones señaladas antes de continuar el itinerario.",
+  "lvl1t": "Repaso recomendado",
+  "lvl1m": "Vuelva a las secuencias de las nociones a repasar y luego intente de nuevo el reto.",
+  "review": "Revisar mis respuestas",
+  "restart": "Reiniciar el reto",
+  "back": "Volver al resultado",
+  "reviewTitle": "Resumen de sus respuestas",
+  "success": "Superada",
+  "fail": "A repasar",
+  "yours": "Su respuesta",
+  "expected": "Respuesta esperada",
+  "noAnswer": "Sin respuesta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página siguiente",
+  "scoreAria": "Puntuación: {s} de {t}",
+  "multiAns": "{c} respuesta(s) correcta(s) de {n} · {w} error(es)"
+ },
+ "steps": [
+  {
+   "title": "Identificar la tensión, la intensidad y la resistencia",
+   "sit": "En el banco de pruebas hay dos circuitos montados. Anotas seis valores: la indicación de cada generador, el marcado de cada resistencia y la lectura de cada amperímetro.",
+   "q": "Indica para cada valor anotado la magnitud que representa.",
+   "items": [
+    "1 · 4,5 V",
+    "2 · 15 mA",
+    "3 · 300 Ω",
+    "4 · 1,2 kΩ",
+    "5 · 30 mA",
+    "6 · 36 V"
+   ],
+   "choices": [
+    "Tensión U",
+    "Intensidad I",
+    "Resistencia R"
+   ],
+   "svg": {
+    "c1": "Circuito 1",
+    "c2": "Circuito 2"
+   },
+   "ok": "Tensión U: 4,5 V y 36 V, en voltios. Intensidad I: 15 mA y 30 mA, en miliamperios, leídos en los amperímetros. Resistencia R: 300 Ω y 1,2 kΩ, en ohmios y kiloohmios. La unidad revela la magnitud, incluso con un prefijo m o k.",
+   "ko": "Fíate de la unidad, prefijo incluido: los voltios (V) indican una tensión U, aquí 4,5 V y 36 V; los miliamperios (mA) una intensidad I, aquí 15 mA y 30 mA; los ohmios y kiloohmios (Ω, kΩ) una resistencia R, aquí 300 Ω y 1,2 kΩ.",
+   "key": "V → tensión U; A o mA → intensidad I; Ω o kΩ → resistencia R. El prefijo m divide entre 1 000, el prefijo k multiplica por 1 000.",
+   "notion": "Identificar U, I y R",
+   "alt": "Dos circuitos. Circuito 1: un generador marcado 4,5 V, marca 1; un amperímetro que indica 15 mA, marca 2; una resistencia marcada 300 Ω, marca 3. Circuito 2: una resistencia marcada 1,2 kΩ, marca 4; un amperímetro que indica 30 mA, marca 5; un generador marcado 36 V, marca 6."
+  },
+  {
+   "title": "Elegir la forma correcta de la fórmula",
+   "sit": "La ley de Ohm se escribe U = R × I. Según la magnitud que se quiera calcular, hay que escribirla de otra forma.",
+   "q": "Coloca en cada caso la fórmula que da la magnitud buscada. Una tarjeta es una trampa.",
+   "zones": [
+    "1 · R e I conocidas, U buscada",
+    "2 · U y R conocidas, I buscada",
+    "3 · U e I conocidas, R buscada"
+   ],
+   "labels": [
+    "U = R × I",
+    "I = U / R",
+    "R = U / I",
+    "I = R / U"
+   ],
+   "svg": {
+    "base": "Ley de Ohm",
+    "known": "Conocidas",
+    "sought": "Buscada"
+   },
+   "ok": "U = R × I para la tensión, I = U / R para la intensidad, R = U / I para la resistencia. La tarjeta I = R / U es la trampa: es una fórmula invertida, que da un resultado erróneo.",
+   "ko": "Parte de U = R × I y despeja la magnitud buscada: U = R × I; I = U / R; R = U / I. La tarjeta I = R / U es una fórmula invertida: nunca se divide la resistencia entre la tensión para hallar la intensidad.",
+   "key": "Una sola ley, tres escrituras: U = R × I, I = U / R, R = U / I. La magnitud buscada queda siempre sola a un lado del signo =.",
+   "notion": "Formas de la ley de Ohm",
+   "alt": "A la izquierda, la ley de Ohm, U = R × I, y sus unidades, V = Ω × A. A la derecha, tres casos numerados: 1, R e I conocidas, U buscada; 2, U y R conocidas, I buscada; 3, U e I conocidas, R buscada."
+  },
+  {
+   "title": "Calcular con las unidades correctas",
+   "sit": "Preparas tres montajes de ensayo. Algunos valores están anotados en miliamperios o en kiloohmios: conviértelos antes de calcular.",
+   "q": "Elige el valor exacto para cada caso.",
+   "groups": [
+    {
+     "label": "1. Resistencia de 450 Ω bajo 9 V: I = ?"
+    },
+    {
+     "label": "2. Resistencia de 2,2 kΩ recorrida por 5 mA: U = ?"
+    },
+    {
+     "label": "3. Componente bajo 15 V recorrido por 25 mA: R = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Conversiones",
+    "tip": "Convertir y luego calcular"
+   },
+   "ok": "I = 9 V / 450 Ω = 0,02 A, es decir 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. Los valores se convierten a amperios y ohmios antes de calcular.",
+   "ko": "Convierte primero: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A y 25 mA = 0,025 A. Después: I = 9 / 450 = 0,02 A, es decir 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Una conversión olvidada falsea el resultado en un factor de 1 000.",
+   "key": "Calcula en voltios, amperios y ohmios: 1 mA = 0,001 A y 1 kΩ = 1 000 Ω. Reconvierte el resultado si hace falta: 0,02 A = 20 mA.",
+   "notion": "Cálculos y conversiones",
+   "alt": "A la izquierda, dos recordatorios de conversión: 1 mA = 0,001 A y 1 kΩ = 1 000 Ω. A la derecha, tres casos: 1, 9 V y 450 Ω, I desconocida; 2, 2,2 kΩ y 5 mA, U desconocida; 3, 15 V y 25 mA, R desconocida."
+  },
+  {
+   "title": "Influencia de la tensión en la intensidad",
+   "sit": "Una resistencia fija se alimenta con 3 V: el amperímetro indica 20 mA. Ajustas el generador a 6 V, sin cambiar la resistencia.",
+   "q": "Selecciona en el esquema la intensidad que indica ahora el amperímetro.",
+   "svg": {
+    "u": "Tensión U (V)",
+    "i": "Intensidad I (mA)",
+    "r": "R constante"
+   },
+   "ok": "Con resistencia constante, la intensidad es proporcional a la tensión: U se duplica, de 3 V a 6 V, por tanto I se duplica, de 20 mA a 40 mA. Comprobación: R = 3 V / 0,02 A = 150 Ω, luego I = 6 V / 150 Ω = 0,04 A, es decir 40 mA.",
+   "ko": "La resistencia no cambia, por lo tanto I = U / R varía como U. La tensión se duplica, de 3 V a 6 V: la intensidad también se duplica, 20 mA × 2 = 40 mA. No se queda en 20 mA ni disminuye.",
+   "key": "Con R constante, I es proporcional a U: si U se duplica, I se duplica. Con U constante ocurre lo contrario: cuanto mayor es R, menor es I.",
+   "notion": "Influencia de U y R en I",
+   "alt": "Gráfica de la intensidad I, en miliamperios, en función de la tensión U, en voltios, para una resistencia constante. Un punto marca 20 mA con 3 V; con 6 V, la intensidad es desconocida. A la derecha, tres valores para elegir: 10 mA, 20 mA y 40 mA."
+  },
+  {
+   "title": "Detectar los errores de cálculo",
+   "sit": "Un compañero ha rellenado una ficha de seis cálculos con la ley de Ohm. Algunos resultados son erróneos: fórmula invertida o conversión de unidades olvidada.",
+   "q": "Selecciona en la ficha todos los cálculos que contienen un error.",
+   "items": [
+    "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+    "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+    "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+    "D · I = R / U = 200 Ω / 10 V = 20 A",
+    "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+    "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+   ],
+   "spots": [
+    "Cálculo A: U = R × I = 470 Ω × 10 mA = 4 700 V.",
+    "Cálculo B: I = U / R = 6 V / 300 Ω = 0,02 A.",
+    "Cálculo C: R = U / I = 3 V / 0,1 A = 30 Ω.",
+    "Cálculo D: I = R / U = 200 Ω / 10 V = 20 A.",
+    "Cálculo E: R = U / I = 7 V / 2 mA = 3,5 Ω.",
+    "Cálculo F: U = R × I = 1 000 Ω × 0,008 A = 8 V."
+   ],
+   "svg": {},
+   "ok": "Tres cálculos son erróneos: A, D y E. En A y en E no se convirtieron los miliamperios: 470 Ω × 0,01 A = 4,7 V y 7 V / 0,002 A = 3 500 Ω. En D, la fórmula está invertida: I = U / R = 10 V / 200 Ω = 0,05 A.",
+   "ko": "Los cálculos erróneos son A, D y E. A y E olvidan convertir los mA en A: U = 4,7 V y R = 3 500 Ω. D invierte la fórmula: I = U / R = 10 / 200 = 0,05 A. B, C y F son correctos.",
+   "key": "Antes de validar un resultado, comprueba dos puntos: ¿la fórmula despeja la magnitud buscada? ¿Están todos los valores en V, en A y en Ω?",
+   "notion": "Comprobación de un cálculo",
+   "alt": "Ficha de seis cálculos, A a F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+  }
+ ]
+},
+pt: {
+ "name": "Português",
+ "ui": {
+  "lang": "Idioma",
+  "module": "F01-ELEC-02 | A lei de Ohm",
+  "start": "Começar",
+  "prev": "Anterior",
+  "next": "Seguinte",
+  "validate": "Validar",
+  "result": "Ver o meu resultado",
+  "pause": "Pausa",
+  "resume": "Retomar",
+  "pauseAria": "Pausa: parar as animações",
+  "resumeAria": "Retomar as animações",
+  "stepOf": "Etapa {n} de {t}",
+  "progress": "Progresso do desafio",
+  "stDone": "concluída",
+  "stCur": "em curso",
+  "stTodo": "por fazer",
+  "introTitle": "Aceite o desafio de fim de módulo",
+  "introLead": "Descobriu as noções essenciais deste módulo. Agora é a sua vez de as pôr em prática!",
+  "introCase": "Você prepara ensaios em pequenos circuitos elétricos: identificar a tensão, a corrente e a resistência, escolher a forma correta da lei de Ohm, calcular convertendo as unidades, prever o efeito de uma variação de tensão e verificar um cálculo. Sua missão: justificar cada valor antes de validá-lo.",
+  "introMeta": "5 etapas · 1 decisão por etapa · a lei de Ohm no centro de cada cálculo",
+  "introAlt": "Ilustração: circuito elétrico simples com uma pilha, um interruptor, uma lâmpada e um resistor, um voltímetro ligado aos terminais do resistor e um amperímetro na malha, ao lado da lei de Ohm, U = R × I, e de suas outras duas formas, I = U / R e R = U / I.",
+  "situation": "Situação",
+  "ok": "Resposta correta",
+  "ko": "Resposta incorreta",
+  "remember": "A reter",
+  "needAnswer": "Responda e valide para continuar.",
+  "selected": "Selecionado",
+  "notSel": "Não selecionado",
+  "hDrag": "Arraste um cartão para uma zona, ou selecione-o e escolha depois a zona.",
+  "hMulti": "Várias respostas possíveis.",
+  "hOrder": "Use os botões Subir e Descer para ordenar as etapas.",
+  "hSpots": "Vários pontos possíveis: selecione-os no esquema.",
+  "up": "Subir",
+  "down": "Descer",
+  "moved": "«{l}» movida para a posição {n}.",
+  "legend": "Pontos",
+  "selNone": "Nenhum ponto selecionado",
+  "choose": "Escolher…",
+  "zoneEmpty": "Coloque um cartão",
+  "data": "Dados",
+  "labelSel": "Cartão «{l}» selecionado. Escolha agora uma zona.",
+  "placed": "«{l}» colocado em «{z}».",
+  "removed": "Zona «{z}» esvaziada.",
+  "finalTitle": "O seu resultado",
+  "score": "Pontuação",
+  "rate": "Taxa de sucesso",
+  "passed": "Etapas concluídas com sucesso",
+  "toReview": "Noções a rever",
+  "noneReview": "Nenhuma: domina todas as noções.",
+  "lvl3t": "Domínio sólido",
+  "lvl3m": "Excelente trabalho: você identifica a tensão, a corrente e a resistência, escolhe a forma correta da lei de Ohm, calcula com as unidades certas e prevê a influência dessas grandezas em um circuito.",
+  "lvl2t": "Conhecimentos satisfatórios, algumas noções a consolidar",
+  "lvl2m": "Boa base. Reveja as noções assinaladas antes de continuar o percurso.",
+  "lvl1t": "Revisão recomendada",
+  "lvl1m": "Retome as sequências ligadas às noções a rever e volte a fazer o desafio.",
+  "review": "Rever as minhas respostas",
+  "restart": "Recomeçar o desafio",
+  "back": "Voltar ao resultado",
+  "reviewTitle": "Síntese das suas respostas",
+  "success": "Concluída",
+  "fail": "A rever",
+  "yours": "A sua resposta",
+  "expected": "Resposta esperada",
+  "noAnswer": "Sem resposta",
+  "step": "Etapa",
+  "page": "Página {n} de {t}",
+  "prevPage": "Página anterior",
+  "nextPage": "Página seguinte",
+  "scoreAria": "Pontuação: {s} em {t}",
+  "multiAns": "{c} resposta(s) correta(s) em {n} · {w} erro(s)"
+ },
+ "steps": [
+  {
+   "title": "Identificar a tensão, a corrente e a resistência",
+   "sit": "Na bancada de ensaio, dois circuitos estão montados. Você anota seis valores: a indicação de cada gerador, a marcação de cada resistor e a leitura de cada amperímetro.",
+   "q": "Indique, para cada valor anotado, a grandeza que ele representa.",
+   "items": [
+    "1 · 4,5 V",
+    "2 · 15 mA",
+    "3 · 300 Ω",
+    "4 · 1,2 kΩ",
+    "5 · 30 mA",
+    "6 · 36 V"
+   ],
+   "choices": [
+    "Tensão U",
+    "Corrente I",
+    "Resistência R"
+   ],
+   "svg": {
+    "c1": "Circuito 1",
+    "c2": "Circuito 2"
+   },
+   "ok": "Tensão U: 4,5 V e 36 V, em volts. Corrente I: 15 mA e 30 mA, em miliamperes, lidas nos amperímetros. Resistência R: 300 Ω e 1,2 kΩ, em ohms e quilo-ohms. É a unidade que revela a grandeza, mesmo com prefixo m ou k.",
+   "ko": "Confie na unidade, prefixo incluído: os volts (V) indicam uma tensão U, aqui 4,5 V e 36 V; os miliamperes (mA) uma corrente I, aqui 15 mA e 30 mA; os ohms e quilo-ohms (Ω, kΩ) uma resistência R, aqui 300 Ω e 1,2 kΩ.",
+   "key": "V → tensão U; A ou mA → corrente I; Ω ou kΩ → resistência R. O prefixo m divide por 1 000, o prefixo k multiplica por 1 000.",
+   "notion": "Identificar U, I e R",
+   "alt": "Dois circuitos. Circuito 1: um gerador marcado 4,5 V, marca 1; um amperímetro que indica 15 mA, marca 2; um resistor marcado 300 Ω, marca 3. Circuito 2: um resistor marcado 1,2 kΩ, marca 4; um amperímetro que indica 30 mA, marca 5; um gerador marcado 36 V, marca 6."
+  },
+  {
+   "title": "Escolher a forma correta da fórmula",
+   "sit": "A lei de Ohm escreve-se U = R × I. Conforme a grandeza a calcular, é preciso escrevê-la de outra forma.",
+   "q": "Coloque em cada caso a fórmula que dá a grandeza procurada. Um cartão é uma armadilha.",
+   "zones": [
+    "1 · R e I conhecidas, U procurada",
+    "2 · U e R conhecidas, I procurada",
+    "3 · U e I conhecidas, R procurada"
+   ],
+   "labels": [
+    "U = R × I",
+    "I = U / R",
+    "R = U / I",
+    "I = R / U"
+   ],
+   "svg": {
+    "base": "Lei de Ohm",
+    "known": "Conhecidas",
+    "sought": "Procurada"
+   },
+   "ok": "U = R × I para a tensão, I = U / R para a corrente, R = U / I para a resistência. O cartão I = R / U é a armadilha: é uma fórmula invertida, que dá um resultado errado.",
+   "ko": "Parta de U = R × I e isole a grandeza procurada: U = R × I; I = U / R; R = U / I. O cartão I = R / U é uma fórmula invertida: nunca se divide a resistência pela tensão para achar a corrente.",
+   "key": "Uma só lei, três escritas: U = R × I, I = U / R, R = U / I. A grandeza procurada fica sempre sozinha de um lado do sinal =.",
+   "notion": "Formas da lei de Ohm",
+   "alt": "À esquerda, a lei de Ohm, U = R × I, e suas unidades, V = Ω × A. À direita, três casos numerados: 1, R e I conhecidas, U procurada; 2, U e R conhecidas, I procurada; 3, U e I conhecidas, R procurada."
+  },
+  {
+   "title": "Calcular com as unidades certas",
+   "sit": "Você prepara três montagens de ensaio. Alguns valores estão anotados em miliamperes ou em quilo-ohms: converta-os antes de calcular.",
+   "q": "Escolha o valor exato para cada caso.",
+   "groups": [
+    {
+     "label": "1. Resistência de 450 Ω sob 9 V: I = ?"
+    },
+    {
+     "label": "2. Resistência de 2,2 kΩ percorrida por 5 mA: U = ?"
+    },
+    {
+     "label": "3. Componente sob 15 V percorrido por 25 mA: R = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Conversões",
+    "tip": "Converter e depois calcular"
+   },
+   "ok": "I = 9 V / 450 Ω = 0,02 A, ou seja 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. Os valores são convertidos em amperes e ohms antes do cálculo.",
+   "ko": "Converta primeiro: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A e 25 mA = 0,025 A. Depois: I = 9 / 450 = 0,02 A, ou seja 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Uma conversão esquecida falseia o resultado por um fator de 1 000.",
+   "key": "Calcule em volts, amperes e ohms: 1 mA = 0,001 A e 1 kΩ = 1 000 Ω. Reconverta o resultado se necessário: 0,02 A = 20 mA.",
+   "notion": "Cálculos e conversões",
+   "alt": "À esquerda, dois lembretes de conversão: 1 mA = 0,001 A e 1 kΩ = 1 000 Ω. À direita, três casos: 1, 9 V e 450 Ω, I desconhecida; 2, 2,2 kΩ e 5 mA, U desconhecida; 3, 15 V e 25 mA, R desconhecida."
+  },
+  {
+   "title": "Influência da tensão na corrente",
+   "sit": "Um resistor fixo é alimentado com 3 V: o amperímetro indica 20 mA. Você ajusta o gerador para 6 V, sem mudar o resistor.",
+   "q": "Selecione no esquema a corrente que o amperímetro indica agora.",
+   "svg": {
+    "u": "Tensão U (V)",
+    "i": "Corrente I (mA)",
+    "r": "R constante"
+   },
+   "ok": "Com resistência constante, a corrente é proporcional à tensão: U dobra, de 3 V para 6 V, logo I dobra, de 20 mA para 40 mA. Verificação: R = 3 V / 0,02 A = 150 Ω, depois I = 6 V / 150 Ω = 0,04 A, ou seja 40 mA.",
+   "ko": "A resistência não muda, portanto I = U / R varia como U. A tensão dobra, de 3 V para 6 V: a corrente também dobra, 20 mA × 2 = 40 mA. Ela não fica em 20 mA nem diminui.",
+   "key": "Com R constante, I é proporcional a U: se U dobra, I dobra. Com U constante, é o inverso: quanto maior R, menor I.",
+   "notion": "Influência de U e de R sobre I",
+   "alt": "Gráfico da corrente I, em miliamperes, em função da tensão U, em volts, para uma resistência constante. Um ponto marca 20 mA sob 3 V; sob 6 V, a corrente é desconhecida. À direita, três valores a escolher: 10 mA, 20 mA e 40 mA."
+  },
+  {
+   "title": "Detectar os erros de cálculo",
+   "sit": "Um colega preencheu uma ficha de seis cálculos com a lei de Ohm. Alguns resultados estão errados: fórmula invertida ou conversão de unidade esquecida.",
+   "q": "Selecione na ficha todos os cálculos que contêm um erro.",
+   "items": [
+    "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+    "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+    "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+    "D · I = R / U = 200 Ω / 10 V = 20 A",
+    "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+    "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+   ],
+   "spots": [
+    "Cálculo A: U = R × I = 470 Ω × 10 mA = 4 700 V.",
+    "Cálculo B: I = U / R = 6 V / 300 Ω = 0,02 A.",
+    "Cálculo C: R = U / I = 3 V / 0,1 A = 30 Ω.",
+    "Cálculo D: I = R / U = 200 Ω / 10 V = 20 A.",
+    "Cálculo E: R = U / I = 7 V / 2 mA = 3,5 Ω.",
+    "Cálculo F: U = R × I = 1 000 Ω × 0,008 A = 8 V."
+   ],
+   "svg": {},
+   "ok": "Três cálculos estão errados: A, D e E. Em A e em E, os miliamperes não foram convertidos: 470 Ω × 0,01 A = 4,7 V e 7 V / 0,002 A = 3 500 Ω. Em D, a fórmula está invertida: I = U / R = 10 V / 200 Ω = 0,05 A.",
+   "ko": "Os cálculos errados são A, D e E. A e E esquecem de converter os mA em A: U = 4,7 V e R = 3 500 Ω. D inverte a fórmula: I = U / R = 10 / 200 = 0,05 A. B, C e F estão corretos.",
+   "key": "Antes de validar um resultado, verifique dois pontos: a fórmula isola a grandeza procurada? Todos os valores estão em V, em A e em Ω?",
+   "notion": "Verificação de um cálculo",
+   "alt": "Ficha de seis cálculos, A a F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+  }
+ ]
+},
+it: {
+ "name": "Italiano",
+ "ui": {
+  "lang": "Lingua",
+  "module": "F01-ELEC-02 | La legge di Ohm",
+  "start": "Inizia",
+  "prev": "Indietro",
+  "next": "Avanti",
+  "validate": "Conferma",
+  "result": "Vedi il mio risultato",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "pauseAria": "Pausa: ferma le animazioni",
+  "resumeAria": "Riprendi le animazioni",
+  "stepOf": "Tappa {n} di {t}",
+  "progress": "Avanzamento della sfida",
+  "stDone": "completata",
+  "stCur": "in corso",
+  "stTodo": "da fare",
+  "introTitle": "Accetta la sfida di fine modulo",
+  "introLead": "Hai scoperto i concetti essenziali di questo modulo. Ora tocca a te metterli in pratica!",
+  "introCase": "Prepari delle prove su piccoli circuiti elettrici: individuare la tensione, la corrente e la resistenza, scegliere la forma giusta della legge di Ohm, calcolare convertendo le unità, prevedere l'effetto di una variazione di tensione e verificare un calcolo. La tua missione: giustificare ogni valore prima di convalidarlo.",
+  "introMeta": "5 fasi · 1 decisione per fase · la legge di Ohm al centro di ogni calcolo",
+  "introAlt": "Illustrazione: circuito elettrico semplice con una pila, un interruttore, una lampada e un resistore, un voltmetro collegato ai capi del resistore e un amperometro nella maglia, accanto alla legge di Ohm, U = R × I, e alle sue altre due forme, I = U / R e R = U / I.",
+  "situation": "Situazione",
+  "ok": "Risposta corretta",
+  "ko": "Risposta errata",
+  "remember": "Da ricordare",
+  "needAnswer": "Rispondi, poi conferma per continuare.",
+  "selected": "Selezionato",
+  "notSel": "Non selezionato",
+  "hDrag": "Trascina una carta su una zona, oppure selezionala e scegli poi la zona.",
+  "hMulti": "Più risposte possibili.",
+  "hOrder": "Usa i pulsanti Su e Giù per ordinare le fasi.",
+  "hSpots": "Più punti possibili: selezionali sullo schema.",
+  "up": "Su",
+  "down": "Giù",
+  "moved": "«{l}» spostata in posizione {n}.",
+  "legend": "Punti",
+  "selNone": "Nessun punto selezionato",
+  "choose": "Scegli…",
+  "zoneEmpty": "Inserisci una carta",
+  "data": "Dati",
+  "labelSel": "Carta «{l}» selezionata. Ora scegli una zona.",
+  "placed": "«{l}» inserita in «{z}».",
+  "removed": "Zona «{z}» svuotata.",
+  "finalTitle": "Il tuo risultato",
+  "score": "Punteggio",
+  "rate": "Percentuale di successo",
+  "passed": "Tappe superate",
+  "toReview": "Concetti da ripassare",
+  "noneReview": "Nessuno: padroneggi tutti i concetti.",
+  "lvl3t": "Padronanza solida",
+  "lvl3m": "Ottimo lavoro: individui la tensione, la corrente e la resistenza, scegli la forma giusta della legge di Ohm, calcoli con le unità corrette e prevedi l'influenza di queste grandezze su un circuito.",
+  "lvl2t": "Conoscenze soddisfacenti, alcuni concetti da consolidare",
+  "lvl2m": "Buona base. Ripassa i concetti segnalati prima di proseguire il percorso.",
+  "lvl1t": "Ripasso consigliato",
+  "lvl1m": "Riprendi le sequenze legate ai concetti da ripassare, poi affronta di nuovo la sfida.",
+  "review": "Rivedi le mie risposte",
+  "restart": "Ricomincia la sfida",
+  "back": "Torna al risultato",
+  "reviewTitle": "Sintesi delle tue risposte",
+  "success": "Superata",
+  "fail": "Da ripassare",
+  "yours": "La tua risposta",
+  "expected": "Risposta attesa",
+  "noAnswer": "Nessuna risposta",
+  "step": "Tappa",
+  "page": "Pagina {n} di {t}",
+  "prevPage": "Pagina precedente",
+  "nextPage": "Pagina successiva",
+  "scoreAria": "Punteggio: {s} su {t}",
+  "multiAns": "{c} risposta/e corretta/e su {n} · {w} errore/i"
+ },
+ "steps": [
+  {
+   "title": "Individuare tensione, corrente e resistenza",
+   "sit": "Sul banco di prova sono montati due circuiti. Annoti sei valori: l'indicazione di ciascun generatore, la marcatura di ciascun resistore e la lettura di ciascun amperometro.",
+   "q": "Indica per ogni valore annotato la grandezza che rappresenta.",
+   "items": [
+    "1 · 4,5 V",
+    "2 · 15 mA",
+    "3 · 300 Ω",
+    "4 · 1,2 kΩ",
+    "5 · 30 mA",
+    "6 · 36 V"
+   ],
+   "choices": [
+    "Tensione U",
+    "Corrente I",
+    "Resistenza R"
+   ],
+   "svg": {
+    "c1": "Circuito 1",
+    "c2": "Circuito 2"
+   },
+   "ok": "Tensione U: 4,5 V e 36 V, in volt. Corrente I: 15 mA e 30 mA, in milliampere, lette sugli amperometri. Resistenza R: 300 Ω e 1,2 kΩ, in ohm e kiloohm. È l'unità a rivelare la grandezza, anche con un prefisso m o k.",
+   "ko": "Fidati dell'unità, prefisso compreso: i volt (V) indicano una tensione U, qui 4,5 V e 36 V; i milliampere (mA) una corrente I, qui 15 mA e 30 mA; gli ohm e i kiloohm (Ω, kΩ) una resistenza R, qui 300 Ω e 1,2 kΩ.",
+   "key": "V → tensione U; A o mA → corrente I; Ω o kΩ → resistenza R. Il prefisso m divide per 1 000, il prefisso k moltiplica per 1 000.",
+   "notion": "Individuare U, I e R",
+   "alt": "Due circuiti. Circuito 1: un generatore marcato 4,5 V, punto 1; un amperometro che indica 15 mA, punto 2; un resistore marcato 300 Ω, punto 3. Circuito 2: un resistore marcato 1,2 kΩ, punto 4; un amperometro che indica 30 mA, punto 5; un generatore marcato 36 V, punto 6."
+  },
+  {
+   "title": "Scegliere la forma giusta della formula",
+   "sit": "La legge di Ohm si scrive U = R × I. A seconda della grandezza da calcolare, bisogna scriverla in un'altra forma.",
+   "q": "Posiziona su ogni caso la formula che dà la grandezza cercata. Una carta è una trappola.",
+   "zones": [
+    "1 · R e I note, U cercata",
+    "2 · U e R note, I cercata",
+    "3 · U e I note, R cercata"
+   ],
+   "labels": [
+    "U = R × I",
+    "I = U / R",
+    "R = U / I",
+    "I = R / U"
+   ],
+   "svg": {
+    "base": "Legge di Ohm",
+    "known": "Note",
+    "sought": "Cercata"
+   },
+   "ok": "U = R × I per la tensione, I = U / R per la corrente, R = U / I per la resistenza. La carta I = R / U è la trappola: è una formula invertita, che dà un risultato errato.",
+   "ko": "Parti da U = R × I e isola la grandezza cercata: U = R × I; I = U / R; R = U / I. La carta I = R / U è una formula invertita: non si divide mai la resistenza per la tensione per trovare la corrente.",
+   "key": "Una sola legge, tre scritture: U = R × I, I = U / R, R = U / I. La grandezza cercata è sempre sola da un lato del segno =.",
+   "notion": "Forme della legge di Ohm",
+   "alt": "A sinistra, la legge di Ohm, U = R × I, e le sue unità, V = Ω × A. A destra, tre casi numerati: 1, R e I note, U cercata; 2, U e R note, I cercata; 3, U e I note, R cercata."
+  },
+  {
+   "title": "Calcolare con le unità corrette",
+   "sit": "Prepari tre montaggi di prova. Alcuni valori sono annotati in milliampere o in kiloohm: convertili prima di calcolare.",
+   "q": "Scegli il valore esatto per ogni caso.",
+   "groups": [
+    {
+     "label": "1. Resistenza di 450 Ω sotto 9 V: I = ?"
+    },
+    {
+     "label": "2. Resistenza di 2,2 kΩ percorsa da 5 mA: U = ?"
+    },
+    {
+     "label": "3. Componente sotto 15 V percorso da 25 mA: R = ?"
+    }
+   ],
+   "svg": {
+    "conv": "Conversioni",
+    "tip": "Convertire, poi calcolare"
+   },
+   "ok": "I = 9 V / 450 Ω = 0,02 A, cioè 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. I valori sono convertiti in ampere e in ohm prima del calcolo.",
+   "ko": "Converti prima: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A e 25 mA = 0,025 A. Poi: I = 9 / 450 = 0,02 A, cioè 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Una conversione dimenticata falsa il risultato di un fattore 1 000.",
+   "key": "Calcola in volt, in ampere e in ohm: 1 mA = 0,001 A e 1 kΩ = 1 000 Ω. Riconverti il risultato se serve: 0,02 A = 20 mA.",
+   "notion": "Calcoli e conversioni",
+   "alt": "A sinistra, due promemoria di conversione: 1 mA = 0,001 A e 1 kΩ = 1 000 Ω. A destra, tre casi: 1, 9 V e 450 Ω, I incognita; 2, 2,2 kΩ e 5 mA, U incognita; 3, 15 V e 25 mA, R incognita."
+  },
+  {
+   "title": "Influenza della tensione sulla corrente",
+   "sit": "Un resistore fisso è alimentato con 3 V: l'amperometro indica 20 mA. Regoli il generatore su 6 V, senza cambiare il resistore.",
+   "q": "Seleziona sullo schema la corrente che l'amperometro indica ora.",
+   "svg": {
+    "u": "Tensione U (V)",
+    "i": "Corrente I (mA)",
+    "r": "R costante"
+   },
+   "ok": "A resistenza costante, la corrente è proporzionale alla tensione: U raddoppia, da 3 V a 6 V, quindi I raddoppia, da 20 mA a 40 mA. Verifica: R = 3 V / 0,02 A = 150 Ω, poi I = 6 V / 150 Ω = 0,04 A, cioè 40 mA.",
+   "ko": "La resistenza non cambia, quindi I = U / R varia come U. La tensione raddoppia, da 3 V a 6 V: anche la corrente raddoppia, 20 mA × 2 = 40 mA. Non resta a 20 mA e non diminuisce.",
+   "key": "A R costante, I è proporzionale a U: se U raddoppia, I raddoppia. A U costante vale il contrario: più R è grande, più I è piccola.",
+   "notion": "Influenza di U e di R su I",
+   "alt": "Grafico della corrente I, in milliampere, in funzione della tensione U, in volt, per una resistenza costante. Un punto segna 20 mA a 3 V; a 6 V la corrente è incognita. A destra, tre valori tra cui scegliere: 10 mA, 20 mA e 40 mA."
+  },
+  {
+   "title": "Individuare gli errori di calcolo",
+   "sit": "Un collega ha compilato una scheda di sei calcoli con la legge di Ohm. Alcuni risultati sono errati: formula invertita o conversione di unità dimenticata.",
+   "q": "Seleziona sulla scheda tutti i calcoli che contengono un errore.",
+   "items": [
+    "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+    "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+    "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+    "D · I = R / U = 200 Ω / 10 V = 20 A",
+    "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+    "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+   ],
+   "spots": [
+    "Calcolo A: U = R × I = 470 Ω × 10 mA = 4 700 V.",
+    "Calcolo B: I = U / R = 6 V / 300 Ω = 0,02 A.",
+    "Calcolo C: R = U / I = 3 V / 0,1 A = 30 Ω.",
+    "Calcolo D: I = R / U = 200 Ω / 10 V = 20 A.",
+    "Calcolo E: R = U / I = 7 V / 2 mA = 3,5 Ω.",
+    "Calcolo F: U = R × I = 1 000 Ω × 0,008 A = 8 V."
+   ],
+   "svg": {},
+   "ok": "Tre calcoli sono errati: A, D ed E. In A e in E i milliampere non sono stati convertiti: 470 Ω × 0,01 A = 4,7 V e 7 V / 0,002 A = 3 500 Ω. In D la formula è invertita: I = U / R = 10 V / 200 Ω = 0,05 A.",
+   "ko": "I calcoli errati sono A, D ed E. A ed E dimenticano di convertire i mA in A: U = 4,7 V e R = 3 500 Ω. D inverte la formula: I = U / R = 10 / 200 = 0,05 A. B, C ed F sono corretti.",
+   "key": "Prima di convalidare un risultato, verifica due punti: la formula isola la grandezza cercata? Tutti i valori sono in V, in A e in Ω?",
+   "notion": "Verifica di un calcolo",
+   "alt": "Scheda di sei calcoli, da A a F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+  }
+ ]
+},
+ro: { name: "Română", ui: {
+ "lang": "Limbă",
+ "module": "F01-ELEC-02 | Legea lui Ohm",
+ "start": "Începe",
+ "prev": "Înapoi",
+ "next": "Următorul",
+ "validate": "Validează",
+ "result": "Vezi rezultatul meu",
+ "pause": "Pauză",
+ "resume": "Reia",
+ "pauseAria": "Pauză: oprește animațiile",
+ "resumeAria": "Reia animațiile",
+ "stepOf": "Etapa {n} din {t}",
+ "progress": "Progresul provocării",
+ "stDone": "finalizată",
+ "stCur": "în curs",
+ "stTodo": "urmează",
+ "introTitle": "Acceptă provocarea de final de modul",
+ "introLead": "Ai descoperit noțiunile esențiale ale acestui modul. Acum este rândul tău să le pui în practică!",
+ "introCase": "Pregătești încercări pe mici circuite electrice: identifici tensiunea, intensitatea și rezistența, alegi forma potrivită a legii lui Ohm, calculezi convertind unitățile, anticipezi efectul unei variații de tensiune și verifici un calcul. Misiunea ta: justifică fiecare valoare înainte de a o valida.",
+ "introMeta": "5 etape · 1 decizie pe etapă · legea lui Ohm în centrul fiecărui calcul",
+ "introAlt": "Ilustrație: circuit electric simplu cu o baterie, un întrerupător, un bec și un rezistor, un voltmetru conectat la bornele rezistorului și un ampermetru în buclă, alături de legea lui Ohm, U = R × I, și de celelalte două forme ale ei, I = U / R și R = U / I.",
+ "situation": "Situație",
+ "ok": "Răspuns corect",
+ "ko": "Răspuns incorect",
+ "remember": "De reținut",
+ "needAnswer": "Răspunde, apoi validează pentru a continua.",
+ "selected": "Selectat",
+ "notSel": "Neselectat",
+ "hDrag": "Trage un card pe o zonă sau selectează-l și alege apoi zona.",
+ "hMulti": "Sunt posibile mai multe răspunsuri.",
+ "hOrder": "Folosește butoanele Sus și Jos pentru a ordona etapele.",
+ "hSpots": "Sunt posibile mai multe repere: selectează-le pe schemă.",
+ "up": "Sus",
+ "down": "Jos",
+ "moved": "„{l}” mutată pe poziția {n}.",
+ "legend": "Repere",
+ "selNone": "Niciun reper selectat",
+ "choose": "Alege…",
+ "zoneEmpty": "Plasează un card",
+ "data": "Date",
+ "labelSel": "Cardul „{l}” a fost selectat. Alege acum o zonă.",
+ "placed": "„{l}” plasat în „{z}”.",
+ "removed": "Zona „{z}” a fost golită.",
+ "finalTitle": "Rezultatul tău",
+ "score": "Scor",
+ "rate": "Rată de reușită",
+ "passed": "Etape reușite",
+ "toReview": "Noțiuni de recapitulat",
+ "noneReview": "Niciuna: stăpânești toate noțiunile.",
+ "lvl3t": "Stăpânire solidă",
+ "lvl3m": "Muncă excelentă: identifici tensiunea, intensitatea și rezistența, alegi forma potrivită a legii lui Ohm, calculezi cu unitățile corecte și anticipezi influența acestor mărimi asupra unui circuit.",
+ "lvl2t": "Cunoștințe satisfăcătoare, câteva noțiuni de consolidat",
+ "lvl2m": "Bază bună. Recapitulează noțiunile semnalate înainte de a continua parcursul.",
+ "lvl1t": "Recapitulare recomandată",
+ "lvl1m": "Reia secvențele legate de noțiunile de recapitulat, apoi încearcă din nou provocarea.",
+ "review": "Revezi răspunsurile",
+ "restart": "Reia provocarea",
+ "back": "Înapoi la rezultat",
+ "reviewTitle": "Sinteza răspunsurilor tale",
+ "success": "Reușită",
+ "fail": "De recapitulat",
+ "yours": "Răspunsul tău",
+ "expected": "Răspuns așteptat",
+ "noAnswer": "Fără răspuns",
+ "step": "Etapa",
+ "page": "Pagina {n} din {t}",
+ "prevPage": "Pagina anterioară",
+ "nextPage": "Pagina următoare",
+ "scoreAria": "Scor: {s} din {t}",
+ "multiAns": "{c} răspunsuri corecte din {n} · {w} erori"
+}, steps: [
+ {
+  "title": "Identifică tensiunea, intensitatea și rezistența",
+  "sit": "Pe standul de probă sunt montate două circuite. Citești șase valori: indicația fiecărei surse, marcajul fiecărui rezistor și afișajul fiecărui ampermetru.",
+  "q": "Indică pentru fiecare valoare citită mărimea pe care o reprezintă.",
+  "items": [
+   "1 · 4,5 V",
+   "2 · 15 mA",
+   "3 · 300 Ω",
+   "4 · 1,2 kΩ",
+   "5 · 30 mA",
+   "6 · 36 V"
+  ],
+  "choices": [
+   "Tensiune U",
+   "Intensitate I",
+   "Rezistență R"
+  ],
+  "svg": {
+   "c1": "Circuit 1",
+   "c2": "Circuit 2"
+  },
+  "ok": "Tensiune U: 4,5 V și 36 V, în volți. Intensitate I: 15 mA și 30 mA, în miliamperi, citiți pe ampermetre. Rezistență R: 300 Ω și 1,2 kΩ, în ohmi și kiloohmi. Unitatea dezvăluie mărimea, chiar și cu prefixul m sau k.",
+  "ko": "Ghidează-te după unitate, inclusiv prefix: voltul (V) indică o tensiune U, aici 4,5 V și 36 V; miliamperul (mA) o intensitate I, aici 15 mA și 30 mA; ohmul și kiloohmul (Ω, kΩ) o rezistență R, aici 300 Ω și 1,2 kΩ.",
+  "key": "V → tensiune U; A sau mA → intensitate I; Ω sau kΩ → rezistență R. Prefixul m împarte la 1 000, prefixul k înmulțește cu 1 000.",
+  "notion": "Identificarea lui U, I și R",
+  "alt": "Două circuite. Circuitul 1: o sursă marcată 4,5 V, reperul 1; un ampermetru care afișează 15 mA, reperul 2; un rezistor marcat 300 Ω, reperul 3. Circuitul 2: un rezistor marcat 1,2 kΩ, reperul 4; un ampermetru care afișează 30 mA, reperul 5; o sursă marcată 36 V, reperul 6."
+ },
+ {
+  "title": "Alege forma potrivită a formulei",
+  "sit": "Legea lui Ohm se scrie U = R × I. După mărimea de calculat, trebuie să o scrii sub altă formă.",
+  "q": "Plasează pe fiecare caz formula care dă mărimea căutată. O carte este o capcană.",
+  "zones": [
+   "1 · R și I cunoscute, U căutată",
+   "2 · U și R cunoscute, I căutată",
+   "3 · U și I cunoscute, R căutată"
+  ],
+  "labels": [
+   "U = R × I",
+   "I = U / R",
+   "R = U / I",
+   "I = R / U"
+  ],
+  "svg": {
+   "base": "Legea lui Ohm",
+   "known": "Cunoscute",
+   "sought": "Căutată"
+  },
+  "ok": "U = R × I pentru tensiune, I = U / R pentru intensitate, R = U / I pentru rezistență. Cartea I = R / U este capcana: formula este inversată și dă un rezultat greșit.",
+  "ko": "Pornește de la U = R × I și izolează mărimea căutată: U = R × I; I = U / R; R = U / I. Cartea I = R / U este o formulă inversată: nu împărțim niciodată rezistența la tensiune ca să aflăm intensitatea.",
+  "key": "O singură lege, trei scrieri: U = R × I, I = U / R, R = U / I. Mărimea căutată este mereu singură de o parte a semnului =.",
+  "notion": "Formele legii lui Ohm",
+  "alt": "În stânga, legea lui Ohm, U = R × I, și unitățile ei, V = Ω × A. În dreapta, trei cazuri numerotate: 1, R și I cunoscute, U căutată; 2, U și R cunoscute, I căutată; 3, U și I cunoscute, R căutată."
+ },
+ {
+  "title": "Calculează cu unitățile corecte",
+  "sit": "Pregătești trei montaje de probă. Unele valori sunt notate în miliamperi sau kiloohmi: convertește-le înainte de calcul.",
+  "q": "Alege valoarea exactă pentru fiecare caz.",
+  "groups": [
+   {
+    "label": "1. Rezistor de 450 Ω sub 9 V: I = ?"
+   },
+   {
+    "label": "2. Rezistor de 2,2 kΩ parcurs de 5 mA: U = ?"
+   },
+   {
+    "label": "3. Componentă sub 15 V parcursă de 25 mA: R = ?"
+   }
+  ],
+  "svg": {
+   "conv": "Conversii",
+   "tip": "Convertește, apoi calculează"
+  },
+  "ok": "I = 9 V / 450 Ω = 0,02 A, adică 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. Valorile sunt convertite în amperi și ohmi înainte de calcul.",
+  "ko": "Convertește mai întâi: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A și 25 mA = 0,025 A. Apoi: I = 9 / 450 = 0,02 A, adică 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. O conversie uitată strică rezultatul cu un factor de 1 000.",
+  "key": "Calculează în volți, amperi și ohmi: 1 mA = 0,001 A și 1 kΩ = 1 000 Ω. Reconvertește rezultatul dacă e nevoie: 0,02 A = 20 mA.",
+  "notion": "Calcule și conversii",
+  "alt": "În stânga, două reamintiri de conversie: 1 mA = 0,001 A și 1 kΩ = 1 000 Ω. În dreapta, trei cazuri: 1, 9 V și 450 Ω, I necunoscută; 2, 2,2 kΩ și 5 mA, U necunoscută; 3, 15 V și 25 mA, R necunoscută."
+ },
+ {
+  "title": "Influența tensiunii asupra intensității",
+  "sit": "Un rezistor fix este alimentat la 3 V: ampermetrul indică 20 mA. Reglezi sursa la 6 V, fără a schimba rezistorul.",
+  "q": "Selectează pe schemă intensitatea indicată acum de ampermetru.",
+  "svg": {
+   "u": "Tensiune U (V)",
+   "i": "Intensitate I (mA)",
+   "r": "R constantă"
+  },
+  "ok": "La rezistență constantă, intensitatea este proporțională cu tensiunea: U se dublează, de la 3 V la 6 V, deci I se dublează, de la 20 mA la 40 mA. Verificare: R = 3 V / 0,02 A = 150 Ω, apoi I = 6 V / 150 Ω = 0,04 A, adică 40 mA.",
+  "ko": "Rezistența nu se schimbă, deci I = U / R variază ca U. Tensiunea se dublează, de la 3 V la 6 V: intensitatea se dublează și ea, 20 mA × 2 = 40 mA. Nu rămâne la 20 mA și nu scade.",
+  "key": "La R constantă, I este proporțională cu U: dacă U se dublează, I se dublează. La U constantă, e invers: cu cât R e mai mare, cu atât I e mai mică.",
+  "notion": "Influența lui U și R asupra lui I",
+  "alt": "Grafic al intensității I, în miliamperi, în funcție de tensiunea U, în volți, pentru o rezistență constantă. Un punct marchează 20 mA la 3 V; la 6 V, intensitatea este necunoscută. În dreapta, trei valori de ales: 10 mA, 20 mA și 40 mA."
+ },
+ {
+  "title": "Depistează erorile de calcul",
+  "sit": "Un coleg a completat o fișă cu șase calcule după legea lui Ohm. Unele rezultate sunt greșite: formulă inversată sau conversie de unitate uitată.",
+  "q": "Selectează pe fișă toate calculele care conțin o eroare.",
+  "items": [
+   "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+   "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+   "D · I = R / U = 200 Ω / 10 V = 20 A",
+   "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "spots": [
+   "Calcul A : U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "Calcul B : I = U / R = 6 V / 300 Ω = 0,02 A",
+   "Calcul C : R = U / I = 3 V / 0,1 A = 30 Ω",
+   "Calcul D : I = R / U = 200 Ω / 10 V = 20 A",
+   "Calcul E : R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "Calcul F : U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "svg": {},
+  "ok": "Trei calcule sunt greșite: A, D și E. La A și E, miliamperii nu au fost convertiți: 470 Ω × 0,01 A = 4,7 V și 7 V / 0,002 A = 3 500 Ω. La D, formula este inversată: I = U / R = 10 V / 200 Ω = 0,05 A.",
+  "ko": "Calculele greșite sunt A, D și E. A și E uită să convertească mA în A: U = 4,7 V și R = 3 500 Ω. D inversează formula: I = U / R = 10 / 200 = 0,05 A. B, C și F sunt corecte.",
+  "key": "Înainte de a valida un rezultat, verifică două lucruri: formula izolează mărimea căutată și toate valorile sunt în V, A și Ω?",
+  "notion": "Verificarea unui calcul",
+  "alt": "Fișă cu șase calcule, A–F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+ }
+]},
+pl: { name: "Polski", ui: {
+ "lang": "Język",
+ "module": "F01-ELEC-02 | Prawo Ohma",
+ "start": "Rozpocznij",
+ "prev": "Wstecz",
+ "next": "Dalej",
+ "validate": "Zatwierdź",
+ "result": "Zobacz mój wynik",
+ "pause": "Pauza",
+ "resume": "Wznów",
+ "pauseAria": "Pauza: wstrzymaj animacje",
+ "resumeAria": "Wznów animacje",
+ "stepOf": "Etap {n} z {t}",
+ "progress": "Postęp wyzwania",
+ "stDone": "ukończony",
+ "stCur": "bieżący",
+ "stTodo": "następny",
+ "introTitle": "Podejmij wyzwanie na zakończenie modułu",
+ "introLead": "Znasz już najważniejsze zagadnienia tego modułu. Teraz czas zastosować je w praktyce!",
+ "introCase": "Przygotowujesz próby na małych obwodach elektrycznych: rozpoznajesz napięcie, natężenie prądu i rezystancję, wybierasz właściwą postać prawa Ohma, liczysz po zamianie jednostek, przewidujesz skutek zmiany napięcia i sprawdzasz obliczenie. Twoje zadanie: uzasadnij każdą wartość przed zatwierdzeniem.",
+ "introMeta": "5 etapów · 1 decyzja na etap · prawo Ohma w każdym obliczeniu",
+ "introAlt": "Ilustracja: prosty obwód elektryczny z baterią, wyłącznikiem, żarówką i rezystorem, woltomierz na zaciskach rezystora i amperomierz w obwodzie, obok prawa Ohma, U = R × I, i jego dwóch innych postaci, I = U / R oraz R = U / I.",
+ "situation": "Sytuacja",
+ "ok": "Dobra odpowiedź",
+ "ko": "Błędna odpowiedź",
+ "remember": "Do zapamiętania",
+ "needAnswer": "Odpowiedz, a następnie zatwierdź, aby przejść dalej.",
+ "selected": "Wybrano",
+ "notSel": "Nie wybrano",
+ "hDrag": "Przeciągnij kartę na strefę albo wybierz ją, a potem wskaż strefę.",
+ "hMulti": "Możliwych jest kilka odpowiedzi.",
+ "hOrder": "Użyj przycisków W górę i W dół, aby uporządkować etapy.",
+ "hSpots": "Możliwych jest kilka punktów: zaznacz je na schemacie.",
+ "up": "W górę",
+ "down": "W dół",
+ "moved": "„{l}” przeniesiono na pozycję {n}.",
+ "legend": "Punkty",
+ "selNone": "Nie wybrano żadnego punktu",
+ "choose": "Wybierz…",
+ "zoneEmpty": "Upuść kartę",
+ "data": "Dane",
+ "labelSel": "Wybrano kartę „{l}”. Teraz wskaż strefę.",
+ "placed": "„{l}” umieszczono w strefie „{z}”.",
+ "removed": "Strefa „{z}” opróżniona.",
+ "finalTitle": "Twój wynik",
+ "score": "Wynik",
+ "rate": "Skuteczność",
+ "passed": "Zaliczone etapy",
+ "toReview": "Zagadnienia do powtórki",
+ "noneReview": "Brak: wszystkie zagadnienia opanowane.",
+ "lvl3t": "Solidne opanowanie",
+ "lvl3m": "Świetna robota: rozpoznajesz napięcie, natężenie i rezystancję, wybierasz właściwą postać prawa Ohma, liczysz w poprawnych jednostkach i przewidujesz wpływ tych wielkości na obwód.",
+ "lvl2t": "Zadowalająca wiedza, kilka zagadnień do utrwalenia",
+ "lvl2m": "Dobra podstawa. Powtórz wskazane zagadnienia, zanim przejdziesz dalej.",
+ "lvl1t": "Zalecana powtórka",
+ "lvl1m": "Wróć do sekwencji związanych z zagadnieniami do powtórki, a potem ponownie podejmij wyzwanie.",
+ "review": "Przejrzyj odpowiedzi",
+ "restart": "Zacznij od nowa",
+ "back": "Powrót do wyniku",
+ "reviewTitle": "Podsumowanie odpowiedzi",
+ "success": "Zaliczony",
+ "fail": "Do powtórki",
+ "yours": "Twoja odpowiedź",
+ "expected": "Oczekiwana odpowiedź",
+ "noAnswer": "Brak odpowiedzi",
+ "step": "Etap",
+ "page": "Strona {n} z {t}",
+ "prevPage": "Poprzednia strona",
+ "nextPage": "Następna strona",
+ "scoreAria": "Wynik: {s} z {t}",
+ "multiAns": "Poprawne: {c} z {n} · błędy: {w}"
+}, steps: [
+ {
+  "title": "Rozpoznaj napięcie, natężenie i rezystancję",
+  "sit": "Na stanowisku zmontowano dwa obwody. Odczytujesz sześć wartości: wskazanie każdego źródła, oznaczenie każdego rezystora i wyświetlacz każdego amperomierza.",
+  "q": "Wskaż dla każdej odczytanej wartości wielkość, którą przedstawia.",
+  "items": [
+   "1 · 4,5 V",
+   "2 · 15 mA",
+   "3 · 300 Ω",
+   "4 · 1,2 kΩ",
+   "5 · 30 mA",
+   "6 · 36 V"
+  ],
+  "choices": [
+   "Napięcie U",
+   "Natężenie I",
+   "Rezystancja R"
+  ],
+  "svg": {
+   "c1": "Obwód 1",
+   "c2": "Obwód 2"
+  },
+  "ok": "Napięcie U: 4,5 V i 36 V, w woltach. Natężenie I: 15 mA i 30 mA, w miliamperach, odczytane z amperomierzy. Rezystancja R: 300 Ω i 1,2 kΩ, w omach i kiloomach. Wielkość zdradza jednostka, nawet z przedrostkiem m lub k.",
+  "ko": "Kieruj się jednostką wraz z przedrostkiem: wolty (V) to napięcie U, tu 4,5 V i 36 V; miliampery (mA) to natężenie I, tu 15 mA i 30 mA; omy i kiloomy (Ω, kΩ) to rezystancja R, tu 300 Ω i 1,2 kΩ.",
+  "key": "V → napięcie U; A lub mA → natężenie I; Ω lub kΩ → rezystancja R. Przedrostek m dzieli przez 1 000, przedrostek k mnoży przez 1 000.",
+  "notion": "Rozpoznawanie U, I i R",
+  "alt": "Dwa obwody. Obwód 1: źródło oznaczone 4,5 V, punkt 1; amperomierz wskazujący 15 mA, punkt 2; rezystor oznaczony 300 Ω, punkt 3. Obwód 2: rezystor oznaczony 1,2 kΩ, punkt 4; amperomierz wskazujący 30 mA, punkt 5; źródło oznaczone 36 V, punkt 6."
+ },
+ {
+  "title": "Wybierz właściwą postać wzoru",
+  "sit": "Prawo Ohma zapisujemy U = R × I. Zależnie od szukanej wielkości trzeba je zapisać inaczej.",
+  "q": "Umieść przy każdym przypadku wzór dający szukaną wielkość. Jedna karta to pułapka.",
+  "zones": [
+   "1 · znane R i I, szukane U",
+   "2 · znane U i R, szukane I",
+   "3 · znane U i I, szukane R"
+  ],
+  "labels": [
+   "U = R × I",
+   "I = U / R",
+   "R = U / I",
+   "I = R / U"
+  ],
+  "svg": {
+   "base": "Prawo Ohma",
+   "known": "Znane",
+   "sought": "Szukane"
+  },
+  "ok": "U = R × I dla napięcia, I = U / R dla natężenia, R = U / I dla rezystancji. Karta I = R / U to pułapka: wzór jest odwrócony i daje błędny wynik.",
+  "ko": "Wyjdź z U = R × I i wyznacz szukaną wielkość: U = R × I; I = U / R; R = U / I. Karta I = R / U to wzór odwrócony: rezystancji nigdy nie dzielimy przez napięcie, by znaleźć natężenie.",
+  "key": "Jedno prawo, trzy zapisy: U = R × I, I = U / R, R = U / I. Szukana wielkość stoi zawsze sama po jednej stronie znaku =.",
+  "notion": "Postacie prawa Ohma",
+  "alt": "Po lewej prawo Ohma, U = R × I, i jego jednostki, V = Ω × A. Po prawej trzy ponumerowane przypadki: 1, znane R i I, szukane U; 2, znane U i R, szukane I; 3, znane U i I, szukane R."
+ },
+ {
+  "title": "Licz w poprawnych jednostkach",
+  "sit": "Przygotowujesz trzy układy próbne. Niektóre wartości podano w miliamperach lub kiloomach: zamień je przed obliczeniem.",
+  "q": "Wybierz dokładną wartość dla każdego przypadku.",
+  "groups": [
+   {
+    "label": "1. Rezystor 450 Ω pod napięciem 9 V: I = ?"
+   },
+   {
+    "label": "2. Rezystor 2,2 kΩ, prąd 5 mA: U = ?"
+   },
+   {
+    "label": "3. Element pod napięciem 15 V, prąd 25 mA: R = ?"
+   }
+  ],
+  "svg": {
+   "conv": "Jednostki",
+   "tip": "Zamień, potem licz"
+  },
+  "ok": "I = 9 V / 450 Ω = 0,02 A, czyli 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. Wartości zamieniono na ampery i omy przed obliczeniem.",
+  "ko": "Najpierw zamień: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A i 25 mA = 0,025 A. Potem: I = 9 / 450 = 0,02 A, czyli 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Pominięta zamiana zniekształca wynik 1 000 razy.",
+  "key": "Licz w woltach, amperach i omach: 1 mA = 0,001 A i 1 kΩ = 1 000 Ω. W razie potrzeby zamień wynik z powrotem: 0,02 A = 20 mA.",
+  "notion": "Obliczenia i zamiana jednostek",
+  "alt": "Po lewej dwie przypominajki: 1 mA = 0,001 A i 1 kΩ = 1 000 Ω. Po prawej trzy przypadki: 1, 9 V i 450 Ω, I nieznane; 2, 2,2 kΩ i 5 mA, U nieznane; 3, 15 V i 25 mA, R nieznane."
+ },
+ {
+  "title": "Wpływ napięcia na natężenie",
+  "sit": "Stały rezystor zasilono napięciem 3 V: amperomierz wskazuje 20 mA. Ustawiasz źródło na 6 V, nie zmieniając rezystora.",
+  "q": "Wybierz na schemacie natężenie, które wskazuje teraz amperomierz.",
+  "svg": {
+   "u": "Napięcie U (V)",
+   "i": "Natężenie I (mA)",
+   "r": "R stała"
+  },
+  "ok": "Przy stałej rezystancji natężenie jest proporcjonalne do napięcia: U rośnie dwukrotnie, z 3 V do 6 V, więc I też, z 20 mA do 40 mA. Sprawdzenie: R = 3 V / 0,02 A = 150 Ω, potem I = 6 V / 150 Ω = 0,04 A, czyli 40 mA.",
+  "ko": "Rezystancja się nie zmienia, więc I = U / R zmienia się jak U. Napięcie rośnie dwukrotnie, z 3 V do 6 V: natężenie też, 20 mA × 2 = 40 mA. Nie zostaje 20 mA i nie maleje.",
+  "key": "Przy stałym R natężenie I jest proporcjonalne do U: gdy U rośnie dwukrotnie, I też. Przy stałym U jest odwrotnie: im większe R, tym mniejsze I.",
+  "notion": "Wpływ U i R na I",
+  "alt": "Wykres natężenia I, w miliamperach, w zależności od napięcia U, w woltach, dla stałej rezystancji. Punkt oznacza 20 mA przy 3 V; przy 6 V natężenie jest nieznane. Po prawej trzy wartości do wyboru: 10 mA, 20 mA i 40 mA."
+ },
+ {
+  "title": "Wykryj błędy w obliczeniach",
+  "sit": "Kolega wypełnił kartę sześciu obliczeń z prawa Ohma. Niektóre wyniki są błędne: odwrócony wzór lub pominięta zamiana jednostek.",
+  "q": "Zaznacz na karcie wszystkie obliczenia zawierające błąd.",
+  "items": [
+   "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+   "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+   "D · I = R / U = 200 Ω / 10 V = 20 A",
+   "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "spots": [
+   "Obliczenie A : U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "Obliczenie B : I = U / R = 6 V / 300 Ω = 0,02 A",
+   "Obliczenie C : R = U / I = 3 V / 0,1 A = 30 Ω",
+   "Obliczenie D : I = R / U = 200 Ω / 10 V = 20 A",
+   "Obliczenie E : R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "Obliczenie F : U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "svg": {},
+  "ok": "Błędne są trzy obliczenia: A, D i E. W A i E nie zamieniono miliamperów: 470 Ω × 0,01 A = 4,7 V i 7 V / 0,002 A = 3 500 Ω. W D wzór jest odwrócony: I = U / R = 10 V / 200 Ω = 0,05 A.",
+  "ko": "Błędne są obliczenia A, D i E. W A i E nie zamieniono mA na A: U = 4,7 V i R = 3 500 Ω. D odwraca wzór: I = U / R = 10 / 200 = 0,05 A. B, C i F są poprawne.",
+  "key": "Przed zatwierdzeniem wyniku sprawdź dwie rzeczy: czy wzór wyznacza szukaną wielkość i czy wszystkie wartości są w V, A i Ω.",
+  "notion": "Kontrola obliczenia",
+  "alt": "Karta sześciu obliczeń, od A do F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+ }
+]},
+nl: { name: "Nederlands", ui: {
+ "lang": "Taal",
+ "module": "F01-ELEC-02 | De wet van Ohm",
+ "start": "Beginnen",
+ "prev": "Vorige",
+ "next": "Volgende",
+ "validate": "Bevestigen",
+ "result": "Bekijk mijn resultaat",
+ "pause": "Pauzeren",
+ "resume": "Hervatten",
+ "pauseAria": "Pauzeren: animaties stoppen",
+ "resumeAria": "Animaties hervatten",
+ "stepOf": "Stap {n} van {t}",
+ "progress": "Voortgang van de uitdaging",
+ "stDone": "voltooid",
+ "stCur": "bezig",
+ "stTodo": "nog te doen",
+ "introTitle": "Ga de eindopdracht van de module aan",
+ "introLead": "Je hebt de belangrijkste begrippen van deze module ontdekt. Nu is het jouw beurt om ze in de praktijk te brengen!",
+ "introCase": "Je bereidt proeven voor op kleine elektrische schakelingen: spanning, stroomsterkte en weerstand herkennen, de juiste vorm van de wet van Ohm kiezen, rekenen met omgezette eenheden, het effect van een spanningsverandering voorspellen en een berekening controleren. Je opdracht: onderbouw elke waarde voordat je bevestigt.",
+ "introMeta": "5 stappen · 1 beslissing per stap · de wet van Ohm in elke berekening",
+ "introAlt": "Illustratie: eenvoudige elektrische schakeling met een batterij, een schakelaar, een lamp en een weerstand, een voltmeter over de weerstand en een ampèremeter in de lus, naast de wet van Ohm, U = R × I, en de twee andere vormen, I = U / R en R = U / I.",
+ "situation": "Situatie",
+ "ok": "Juist antwoord",
+ "ko": "Onjuist antwoord",
+ "remember": "Om te onthouden",
+ "needAnswer": "Beantwoord de vraag en bevestig om verder te gaan.",
+ "selected": "Geselecteerd",
+ "notSel": "Niet geselecteerd",
+ "hDrag": "Sleep een kaart naar een zone, of selecteer ze en kies daarna de zone.",
+ "hMulti": "Meerdere antwoorden mogelijk.",
+ "hOrder": "Gebruik de knoppen Omhoog en Omlaag om de stappen te ordenen.",
+ "hSpots": "Meerdere markeringen mogelijk: selecteer ze op het schema.",
+ "up": "Omhoog",
+ "down": "Omlaag",
+ "moved": "‘{l}’ verplaatst naar positie {n}.",
+ "legend": "Markeringen",
+ "selNone": "Geen markering geselecteerd",
+ "choose": "Kiezen…",
+ "zoneEmpty": "Plaats een kaart",
+ "data": "Gegevens",
+ "labelSel": "Kaart ‘{l}’ geselecteerd. Kies nu een zone.",
+ "placed": "‘{l}’ geplaatst in ‘{z}’.",
+ "removed": "Zone ‘{z}’ leeggemaakt.",
+ "finalTitle": "Jouw resultaat",
+ "score": "Score",
+ "rate": "Slagingspercentage",
+ "passed": "Geslaagde stappen",
+ "toReview": "Te herhalen begrippen",
+ "noneReview": "Geen: je beheerst alle begrippen.",
+ "lvl3t": "Grondige beheersing",
+ "lvl3m": "Uitstekend werk: je herkent spanning, stroomsterkte en weerstand, kiest de juiste vorm van de wet van Ohm, rekent met de juiste eenheden en voorspelt de invloed van deze grootheden op een schakeling.",
+ "lvl2t": "Voldoende kennis, enkele begrippen om te versterken",
+ "lvl2m": "Goede basis. Herhaal de aangegeven begrippen voordat je verdergaat met het traject.",
+ "lvl1t": "Herhaling aanbevolen",
+ "lvl1m": "Neem de sequenties over de te herhalen begrippen opnieuw door en ga daarna de uitdaging opnieuw aan.",
+ "review": "Mijn antwoorden bekijken",
+ "restart": "Uitdaging opnieuw starten",
+ "back": "Terug naar resultaat",
+ "reviewTitle": "Overzicht van je antwoorden",
+ "success": "Geslaagd",
+ "fail": "Te herhalen",
+ "yours": "Jouw antwoord",
+ "expected": "Verwacht antwoord",
+ "noAnswer": "Geen antwoord",
+ "step": "Stap",
+ "page": "Pagina {n} van {t}",
+ "prevPage": "Vorige pagina",
+ "nextPage": "Volgende pagina",
+ "scoreAria": "Score: {s} van {t}",
+ "multiAns": "{c} juist(e) antwoord(en) van {n} · {w} fout(en)"
+}, steps: [
+ {
+  "title": "Spanning, stroomsterkte en weerstand herkennen",
+  "sit": "Op de proefopstelling staan twee schakelingen. Je leest zes waarden af: de aanduiding van elke spanningsbron, de opdruk van elke weerstand en het display van elke ampèremeter.",
+  "q": "Geef bij elke afgelezen waarde aan welke grootheid ze voorstelt.",
+  "items": [
+   "1 · 4,5 V",
+   "2 · 15 mA",
+   "3 · 300 Ω",
+   "4 · 1,2 kΩ",
+   "5 · 30 mA",
+   "6 · 36 V"
+  ],
+  "choices": [
+   "Spanning U",
+   "Stroomsterkte I",
+   "Weerstand R"
+  ],
+  "svg": {
+   "c1": "Schakeling 1",
+   "c2": "Schakeling 2"
+  },
+  "ok": "Spanning U: 4,5 V en 36 V, in volt. Stroomsterkte I: 15 mA en 30 mA, in milliampère, afgelezen op de ampèremeters. Weerstand R: 300 Ω en 1,2 kΩ, in ohm en kiloohm. De eenheid verraadt de grootheid, ook met voorvoegsel m of k.",
+  "ko": "Ga af op de eenheid, inclusief voorvoegsel: volt (V) is een spanning U, hier 4,5 V en 36 V; milliampère (mA) een stroomsterkte I, hier 15 mA en 30 mA; ohm en kiloohm (Ω, kΩ) een weerstand R, hier 300 Ω en 1,2 kΩ.",
+  "key": "V → spanning U; A of mA → stroomsterkte I; Ω of kΩ → weerstand R. Voorvoegsel m deelt door 1 000, voorvoegsel k vermenigvuldigt met 1 000.",
+  "notion": "U, I en R herkennen",
+  "alt": "Twee schakelingen. Schakeling 1: een spanningsbron van 4,5 V, punt 1; een ampèremeter die 15 mA aanwijst, punt 2; een weerstand van 300 Ω, punt 3. Schakeling 2: een weerstand van 1,2 kΩ, punt 4; een ampèremeter die 30 mA aanwijst, punt 5; een spanningsbron van 36 V, punt 6."
+ },
+ {
+  "title": "De juiste vorm van de formule kiezen",
+  "sit": "De wet van Ohm luidt U = R × I. Afhankelijk van de gezochte grootheid moet je haar anders schrijven.",
+  "q": "Plaats bij elk geval de formule die de gezochte grootheid geeft. Eén kaart is een valstrik.",
+  "zones": [
+   "1 · R en I bekend, U gezocht",
+   "2 · U en R bekend, I gezocht",
+   "3 · U en I bekend, R gezocht"
+  ],
+  "labels": [
+   "U = R × I",
+   "I = U / R",
+   "R = U / I",
+   "I = R / U"
+  ],
+  "svg": {
+   "base": "Wet van Ohm",
+   "known": "Bekend",
+   "sought": "Gezocht"
+  },
+  "ok": "U = R × I voor de spanning, I = U / R voor de stroomsterkte, R = U / I voor de weerstand. De kaart I = R / U is de valstrik: de formule is omgedraaid en geeft een fout resultaat.",
+  "ko": "Vertrek van U = R × I en werk de gezochte grootheid vrij: U = R × I; I = U / R; R = U / I. De kaart I = R / U is een omgedraaide formule: je deelt de weerstand nooit door de spanning om de stroomsterkte te vinden.",
+  "key": "Eén wet, drie schrijfwijzen: U = R × I, I = U / R, R = U / I. De gezochte grootheid staat altijd alleen aan één kant van het =-teken.",
+  "notion": "Vormen van de wet van Ohm",
+  "alt": "Links de wet van Ohm, U = R × I, met de eenheden, V = Ω × A. Rechts drie genummerde gevallen: 1, R en I bekend, U gezocht; 2, U en R bekend, I gezocht; 3, U en I bekend, R gezocht."
+ },
+ {
+  "title": "Rekenen met de juiste eenheden",
+  "sit": "Je bereidt drie proefopstellingen voor. Sommige waarden staan in milliampère of kiloohm: reken ze om vóór je rekent.",
+  "q": "Kies de juiste waarde voor elk geval.",
+  "groups": [
+   {
+    "label": "1. Weerstand van 450 Ω onder 9 V: I = ?"
+   },
+   {
+    "label": "2. Weerstand van 2,2 kΩ met 5 mA erdoor: U = ?"
+   },
+   {
+    "label": "3. Component onder 15 V met 25 mA erdoor: R = ?"
+   }
+  ],
+  "svg": {
+   "conv": "Omzettingen",
+   "tip": "Eerst omzetten, dan rekenen"
+  },
+  "ok": "I = 9 V / 450 Ω = 0,02 A, dus 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. De waarden zijn vóór de berekening omgezet naar ampère en ohm.",
+  "ko": "Zet eerst om: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A en 25 mA = 0,025 A. Dan: I = 9 / 450 = 0,02 A, dus 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Een vergeten omzetting geeft een fout van factor 1 000.",
+  "key": "Reken in volt, ampère en ohm: 1 mA = 0,001 A en 1 kΩ = 1 000 Ω. Zet het resultaat desnoods terug om: 0,02 A = 20 mA.",
+  "notion": "Berekeningen en omzettingen",
+  "alt": "Links twee omzettingen ter herinnering: 1 mA = 0,001 A en 1 kΩ = 1 000 Ω. Rechts drie gevallen: 1, 9 V en 450 Ω, I onbekend; 2, 2,2 kΩ en 5 mA, U onbekend; 3, 15 V en 25 mA, R onbekend."
+ },
+ {
+  "title": "Invloed van de spanning op de stroomsterkte",
+  "sit": "Een vaste weerstand staat onder 3 V: de ampèremeter geeft 20 mA aan. Je stelt de spanningsbron in op 6 V, zonder de weerstand te wijzigen.",
+  "q": "Selecteer op het schema de stroomsterkte die de ampèremeter nu aangeeft.",
+  "svg": {
+   "u": "Spanning U (V)",
+   "i": "Stroomsterkte I (mA)",
+   "r": "R constant"
+  },
+  "ok": "Bij constante weerstand is de stroomsterkte evenredig met de spanning: U verdubbelt, van 3 V naar 6 V, dus I verdubbelt, van 20 mA naar 40 mA. Controle: R = 3 V / 0,02 A = 150 Ω, dan I = 6 V / 150 Ω = 0,04 A, dus 40 mA.",
+  "ko": "De weerstand verandert niet, dus I = U / R verandert mee met U. De spanning verdubbelt, van 3 V naar 6 V: de stroomsterkte ook, 20 mA × 2 = 40 mA. Ze blijft niet 20 mA en neemt niet af.",
+  "key": "Bij constante R is I evenredig met U: verdubbelt U, dan verdubbelt I. Bij constante U is het omgekeerd: hoe groter R, hoe kleiner I.",
+  "notion": "Invloed van U en R op I",
+  "alt": "Grafiek van de stroomsterkte I, in milliampère, tegen de spanning U, in volt, bij constante weerstand. Een punt markeert 20 mA bij 3 V; bij 6 V is de stroomsterkte onbekend. Rechts drie waarden om uit te kiezen: 10 mA, 20 mA en 40 mA."
+ },
+ {
+  "title": "Rekenfouten opsporen",
+  "sit": "Een collega vulde een blad met zes berekeningen met de wet van Ohm in. Sommige resultaten zijn fout: omgedraaide formule of vergeten eenheidsomzetting.",
+  "q": "Selecteer op het blad alle berekeningen die een fout bevatten.",
+  "items": [
+   "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+   "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+   "D · I = R / U = 200 Ω / 10 V = 20 A",
+   "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "spots": [
+   "Berekening A : U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "Berekening B : I = U / R = 6 V / 300 Ω = 0,02 A",
+   "Berekening C : R = U / I = 3 V / 0,1 A = 30 Ω",
+   "Berekening D : I = R / U = 200 Ω / 10 V = 20 A",
+   "Berekening E : R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "Berekening F : U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "svg": {},
+  "ok": "Drie berekeningen zijn fout: A, D en E. Bij A en E zijn de milliampère niet omgezet: 470 Ω × 0,01 A = 4,7 V en 7 V / 0,002 A = 3 500 Ω. Bij D is de formule omgedraaid: I = U / R = 10 V / 200 Ω = 0,05 A.",
+  "ko": "De foute berekeningen zijn A, D en E. A en E vergeten mA om te zetten naar A: U = 4,7 V en R = 3 500 Ω. D draait de formule om: I = U / R = 10 / 200 = 0,05 A. B, C en F kloppen.",
+  "key": "Controleer vóór je een resultaat bevestigt twee dingen: maakt de formule de gezochte grootheid vrij, en staan alle waarden in V, A en Ω?",
+  "notion": "Een berekening controleren",
+  "alt": "Blad met zes berekeningen, A tot F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+ }
+]},
+de: { name: "Deutsch", ui: {
+ "lang": "Sprache",
+ "module": "F01-ELEC-02 | Das Ohmsche Gesetz",
+ "start": "Starten",
+ "prev": "Zurück",
+ "next": "Weiter",
+ "validate": "Bestätigen",
+ "result": "Mein Ergebnis anzeigen",
+ "pause": "Pause",
+ "resume": "Fortsetzen",
+ "pauseAria": "Pause: Animationen anhalten",
+ "resumeAria": "Animationen fortsetzen",
+ "stepOf": "Schritt {n} von {t}",
+ "progress": "Fortschritt der Aufgabe",
+ "stDone": "abgeschlossen",
+ "stCur": "aktuell",
+ "stTodo": "ausstehend",
+ "introTitle": "Stellen Sie sich der Abschlussaufgabe des Moduls",
+ "introLead": "Sie haben die wesentlichen Inhalte dieses Moduls kennengelernt. Jetzt sind Sie an der Reihe, sie in die Praxis umzusetzen!",
+ "introCase": "Sie bereiten Versuche an kleinen Stromkreisen vor: Spannung, Stromstärke und Widerstand erkennen, die passende Form des Ohmschen Gesetzes wählen, mit umgerechneten Einheiten rechnen, die Wirkung einer Spannungsänderung vorhersagen und eine Rechnung prüfen. Ihre Aufgabe: jeden Wert begründen, bevor Sie bestätigen.",
+ "introMeta": "5 Schritte · 1 Entscheidung pro Schritt · das Ohmsche Gesetz in jeder Rechnung",
+ "introAlt": "Abbildung: einfacher Stromkreis mit Batterie, Schalter, Lampe und Widerstand, einem Voltmeter am Widerstand und einem Amperemeter im Kreis, daneben das Ohmsche Gesetz, U = R × I, und seine beiden anderen Formen, I = U / R und R = U / I.",
+ "situation": "Situation",
+ "ok": "Richtige Antwort",
+ "ko": "Falsche Antwort",
+ "remember": "Merke",
+ "needAnswer": "Antworten Sie und bestätigen Sie, um fortzufahren.",
+ "selected": "Ausgewählt",
+ "notSel": "Nicht ausgewählt",
+ "hDrag": "Ziehen Sie eine Karte auf eine Zone, oder wählen Sie sie aus und wählen Sie dann die Zone.",
+ "hMulti": "Mehrere Antworten möglich.",
+ "hOrder": "Ordnen Sie die Schritte mit den Schaltflächen Nach oben und Nach unten.",
+ "hSpots": "Mehrere Punkte möglich: Wählen Sie sie im Schema aus.",
+ "up": "Nach oben",
+ "down": "Nach unten",
+ "moved": "„{l}“ an Position {n} verschoben.",
+ "legend": "Prüfpunkte",
+ "selNone": "Kein Punkt ausgewählt",
+ "choose": "Auswählen…",
+ "zoneEmpty": "Karte hier ablegen",
+ "data": "Daten",
+ "labelSel": "Karte „{l}“ ausgewählt. Wählen Sie jetzt eine Zone.",
+ "placed": "„{l}“ in „{z}“ abgelegt.",
+ "removed": "Zone „{z}“ geleert.",
+ "finalTitle": "Ihr Ergebnis",
+ "score": "Punktzahl",
+ "rate": "Erfolgsquote",
+ "passed": "Bestandene Schritte",
+ "toReview": "Zu wiederholende Inhalte",
+ "noneReview": "Keine: Sie beherrschen alle Inhalte.",
+ "lvl3t": "Sichere Beherrschung",
+ "lvl3m": "Sehr gut: Sie erkennen Spannung, Stromstärke und Widerstand, wählen die passende Form des Ohmschen Gesetzes, rechnen mit den richtigen Einheiten und sagen den Einfluss dieser Größen auf einen Stromkreis voraus.",
+ "lvl2t": "Zufriedenstellende Kenntnisse, einige Inhalte zu festigen",
+ "lvl2m": "Gute Grundlage. Wiederholen Sie die markierten Inhalte, bevor Sie den Lernpfad fortsetzen.",
+ "lvl1t": "Wiederholung empfohlen",
+ "lvl1m": "Bearbeiten Sie die Sequenzen zu den markierten Inhalten erneut und stellen Sie sich dann noch einmal der Aufgabe.",
+ "review": "Meine Antworten ansehen",
+ "restart": "Aufgabe neu starten",
+ "back": "Zurück zum Ergebnis",
+ "reviewTitle": "Übersicht Ihrer Antworten",
+ "success": "Bestanden",
+ "fail": "Wiederholen",
+ "yours": "Ihre Antwort",
+ "expected": "Erwartete Antwort",
+ "noAnswer": "Keine Antwort",
+ "step": "Schritt",
+ "page": "Seite {n} von {t}",
+ "prevPage": "Vorherige Seite",
+ "nextPage": "Nächste Seite",
+ "scoreAria": "Punktzahl: {s} von {t}",
+ "multiAns": "{c} richtige Antwort(en) von {n} · {w} Fehler"
+}, steps: [
+ {
+  "title": "Spannung, Stromstärke und Widerstand erkennen",
+  "sit": "Auf dem Prüfstand sind zwei Stromkreise aufgebaut. Sie lesen sechs Werte ab: die Angabe jeder Quelle, die Kennzeichnung jedes Widerstands und die Anzeige jedes Amperemeters.",
+  "q": "Geben Sie für jeden abgelesenen Wert die Größe an, die er darstellt.",
+  "items": [
+   "1 · 4,5 V",
+   "2 · 15 mA",
+   "3 · 300 Ω",
+   "4 · 1,2 kΩ",
+   "5 · 30 mA",
+   "6 · 36 V"
+  ],
+  "choices": [
+   "Spannung U",
+   "Stromstärke I",
+   "Widerstand R"
+  ],
+  "svg": {
+   "c1": "Stromkreis 1",
+   "c2": "Stromkreis 2"
+  },
+  "ok": "Spannung U: 4,5 V und 36 V, in Volt. Stromstärke I: 15 mA und 30 mA, in Milliampere, an den Amperemetern abgelesen. Widerstand R: 300 Ω und 1,2 kΩ, in Ohm und Kiloohm. Die Einheit verrät die Größe, auch mit Vorsatz m oder k.",
+  "ko": "Maßgeblich ist die Einheit samt Vorsatz: Volt (V) steht für eine Spannung U, hier 4,5 V und 36 V; Milliampere (mA) für eine Stromstärke I, hier 15 mA und 30 mA; Ohm und Kiloohm (Ω, kΩ) für einen Widerstand R, hier 300 Ω und 1,2 kΩ.",
+  "key": "V → Spannung U; A oder mA → Stromstärke I; Ω oder kΩ → Widerstand R. Der Vorsatz m teilt durch 1 000, der Vorsatz k multipliziert mit 1 000.",
+  "notion": "U, I und R erkennen",
+  "alt": "Zwei Stromkreise. Stromkreis 1: eine Quelle mit 4,5 V, Punkt 1; ein Amperemeter mit Anzeige 15 mA, Punkt 2; ein Widerstand mit 300 Ω, Punkt 3. Stromkreis 2: ein Widerstand mit 1,2 kΩ, Punkt 4; ein Amperemeter mit Anzeige 30 mA, Punkt 5; eine Quelle mit 36 V, Punkt 6."
+ },
+ {
+  "title": "Die passende Form der Formel wählen",
+  "sit": "Das Ohmsche Gesetz lautet U = R × I. Je nach gesuchter Größe müssen Sie es anders schreiben.",
+  "q": "Ordnen Sie jedem Fall die Formel zu, die die gesuchte Größe liefert. Eine Karte ist eine Falle.",
+  "zones": [
+   "1 · R und I bekannt, U gesucht",
+   "2 · U und R bekannt, I gesucht",
+   "3 · U und I bekannt, R gesucht"
+  ],
+  "labels": [
+   "U = R × I",
+   "I = U / R",
+   "R = U / I",
+   "I = R / U"
+  ],
+  "svg": {
+   "base": "Ohm-Gesetz",
+   "known": "Bekannt",
+   "sought": "Gesucht"
+  },
+  "ok": "U = R × I für die Spannung, I = U / R für die Stromstärke, R = U / I für den Widerstand. Die Karte I = R / U ist die Falle: Die Formel ist vertauscht und liefert ein falsches Ergebnis.",
+  "ko": "Gehen Sie von U = R × I aus und stellen Sie nach der gesuchten Größe um: U = R × I; I = U / R; R = U / I. Die Karte I = R / U ist vertauscht: Man teilt nie den Widerstand durch die Spannung, um die Stromstärke zu erhalten.",
+  "key": "Ein Gesetz, drei Schreibweisen: U = R × I, I = U / R, R = U / I. Die gesuchte Größe steht immer allein auf einer Seite des Gleichheitszeichens.",
+  "notion": "Formen des Ohmschen Gesetzes",
+  "alt": "Links das Ohmsche Gesetz, U = R × I, mit den Einheiten, V = Ω × A. Rechts drei nummerierte Fälle: 1, R und I bekannt, U gesucht; 2, U und R bekannt, I gesucht; 3, U und I bekannt, R gesucht."
+ },
+ {
+  "title": "Mit den richtigen Einheiten rechnen",
+  "sit": "Sie bereiten drei Versuchsaufbauten vor. Manche Werte stehen in Milliampere oder Kiloohm: Rechnen Sie sie vor der Berechnung um.",
+  "q": "Wählen Sie für jeden Fall den richtigen Wert.",
+  "groups": [
+   {
+    "label": "1. Widerstand 450 Ω an 9 V: I = ?"
+   },
+   {
+    "label": "2. Widerstand 2,2 kΩ, Strom 5 mA: U = ?"
+   },
+   {
+    "label": "3. Bauteil an 15 V, Strom 25 mA: R = ?"
+   }
+  ],
+  "svg": {
+   "conv": "Umrechnungen",
+   "tip": "Erst umrechnen, dann rechnen"
+  },
+  "ok": "I = 9 V / 450 Ω = 0,02 A, also 20 mA; U = 2 200 Ω × 0,005 A = 11 V; R = 15 V / 0,025 A = 600 Ω. Die Werte werden vor der Rechnung in Ampere und Ohm umgerechnet.",
+  "ko": "Rechnen Sie zuerst um: 2,2 kΩ = 2 200 Ω, 5 mA = 0,005 A und 25 mA = 0,025 A. Dann: I = 9 / 450 = 0,02 A, also 20 mA; U = 2 200 × 0,005 = 11 V; R = 15 / 0,025 = 600 Ω. Eine vergessene Umrechnung verfälscht das Ergebnis um den Faktor 1 000.",
+  "key": "Rechnen Sie in Volt, Ampere und Ohm: 1 mA = 0,001 A und 1 kΩ = 1 000 Ω. Rechnen Sie das Ergebnis bei Bedarf zurück: 0,02 A = 20 mA.",
+  "notion": "Rechnen und Umrechnen",
+  "alt": "Links zwei Umrechnungen zur Erinnerung: 1 mA = 0,001 A und 1 kΩ = 1 000 Ω. Rechts drei Fälle: 1, 9 V und 450 Ω, I unbekannt; 2, 2,2 kΩ und 5 mA, U unbekannt; 3, 15 V und 25 mA, R unbekannt."
+ },
+ {
+  "title": "Einfluss der Spannung auf die Stromstärke",
+  "sit": "Ein fester Widerstand liegt an 3 V: Das Amperemeter zeigt 20 mA. Sie stellen die Quelle auf 6 V ein, ohne den Widerstand zu ändern.",
+  "q": "Wählen Sie im Schaubild die Stromstärke, die das Amperemeter jetzt anzeigt.",
+  "svg": {
+   "u": "Spannung U (V)",
+   "i": "Stromstärke I (mA)",
+   "r": "R konstant"
+  },
+  "ok": "Bei konstantem Widerstand ist die Stromstärke proportional zur Spannung: U verdoppelt sich, von 3 V auf 6 V, also auch I, von 20 mA auf 40 mA. Kontrolle: R = 3 V / 0,02 A = 150 Ω, dann I = 6 V / 150 Ω = 0,04 A, also 40 mA.",
+  "ko": "Der Widerstand ändert sich nicht, also verhält sich I = U / R wie U. Die Spannung verdoppelt sich, von 3 V auf 6 V: Die Stromstärke auch, 20 mA × 2 = 40 mA. Sie bleibt nicht bei 20 mA und sinkt nicht.",
+  "key": "Bei konstantem R ist I proportional zu U: Verdoppelt sich U, verdoppelt sich I. Bei konstantem U ist es umgekehrt: Je größer R, desto kleiner I.",
+  "notion": "Einfluss von U und R auf I",
+  "alt": "Diagramm der Stromstärke I, in Milliampere, in Abhängigkeit von der Spannung U, in Volt, bei konstantem Widerstand. Ein Punkt markiert 20 mA bei 3 V; bei 6 V ist die Stromstärke unbekannt. Rechts drei Werte zur Auswahl: 10 mA, 20 mA und 40 mA."
+ },
+ {
+  "title": "Rechenfehler erkennen",
+  "sit": "Ein Kollege hat ein Blatt mit sechs Rechnungen zum Ohmschen Gesetz ausgefüllt. Manche Ergebnisse sind falsch: vertauschte Formel oder vergessene Einheitenumrechnung.",
+  "q": "Wählen Sie auf dem Blatt alle Rechnungen mit einem Fehler.",
+  "items": [
+   "A · U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "B · I = U / R = 6 V / 300 Ω = 0,02 A",
+   "C · R = U / I = 3 V / 0,1 A = 30 Ω",
+   "D · I = R / U = 200 Ω / 10 V = 20 A",
+   "E · R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "F · U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "spots": [
+   "Rechnung A : U = R × I = 470 Ω × 10 mA = 4 700 V",
+   "Rechnung B : I = U / R = 6 V / 300 Ω = 0,02 A",
+   "Rechnung C : R = U / I = 3 V / 0,1 A = 30 Ω",
+   "Rechnung D : I = R / U = 200 Ω / 10 V = 20 A",
+   "Rechnung E : R = U / I = 7 V / 2 mA = 3,5 Ω",
+   "Rechnung F : U = R × I = 1 000 Ω × 0,008 A = 8 V"
+  ],
+  "svg": {},
+  "ok": "Drei Rechnungen sind falsch: A, D und E. Bei A und E wurden die Milliampere nicht umgerechnet: 470 Ω × 0,01 A = 4,7 V und 7 V / 0,002 A = 3 500 Ω. Bei D ist die Formel vertauscht: I = U / R = 10 V / 200 Ω = 0,05 A.",
+  "ko": "Falsch sind A, D und E. A und E vergessen die Umrechnung von mA in A: U = 4,7 V und R = 3 500 Ω. D vertauscht die Formel: I = U / R = 10 / 200 = 0,05 A. B, C und F stimmen.",
+  "key": "Prüfen Sie vor dem Bestätigen zwei Punkte: Löst die Formel nach der gesuchten Größe auf, und stehen alle Werte in V, A und Ω?",
+  "notion": "Eine Rechnung prüfen",
+  "alt": "Blatt mit sechs Rechnungen, A bis F. A : U = R × I = 470 Ω × 10 mA = 4 700 V. B : I = U / R = 6 V / 300 Ω = 0,02 A. C : R = U / I = 3 V / 0,1 A = 30 Ω. D : I = R / U = 200 Ω / 10 V = 20 A. E : R = U / I = 7 V / 2 mA = 3,5 Ω. F : U = R × I = 1 000 Ω × 0,008 A = 8 V."
+ }
+]}
+};
+
+/* ==========================================================
+   LOGIQUE DE L'ACTIVITÉ F01-ELEC-02 | La loi d'Ohm
+   ========================================================== */
+const LANGS = Object.keys(L);
+const N = 5;
+const NB = "\u00a0";
+/* Bonnes réponses (indépendantes de la langue) */
+const CFG = [
+  /* 1 — valeur relevée → tension U (0), intensité I (1) ou résistance R (2) : circuit 1 = 4,5 V, 15 mA, 300 Ω ; circuit 2 = 1,2 kΩ, 30 mA, 36 V */
+  { type: "assoc", correct: [0, 1, 2, 2, 1, 0], order: [0, 1, 2] },
+  /* 2 — grandeur cherchée → forme de la loi d'Ohm ; étiquette 3 (I = R / U, formule inversée) = piège */
+  { type: "drag", correct: [0, 1, 2] },
+  /* 3 — calculs avec conversions : I = 9 / 450 = 0,02 A = 20 mA ; U = 2 200 × 0,005 = 11 V ; R = 15 / 0,025 = 600 Ω (distracteurs : conversion oubliée, opération inversée ou mauvaise opération) */
+  { type: "groups", groups: [{ vals: ["0,02 mA", "20 mA", "50 mA"], correct: 1 }, { vals: ["0,011 V", "0,44 V", "11 V"], correct: 2 }, { vals: ["600 Ω", "0,6 Ω", "375 Ω"], correct: 0 }] },
+  /* 4 — R constante, U de 3 V à 6 V : I proportionnelle, de 20 mA à 40 mA (valeurs à choisir sur le schéma, non traduites) */
+  { type: "valpick", correct: 2, vals: ["10 mA", "20 mA", "40 mA"] },
+  /* 5 — calculs faux : A (mA non convertis), D (formule inversée), E (mA non convertis) ; B, C et F exacts */
+  { type: "hsmulti", correct: [0, 3, 4], letters: ["A", "B", "C", "D", "E", "F"], obs: [null, null, null, null, null, null],
+    spots: [[6, 6, 291, 112], [303, 6, 291, 112], [6, 124, 291, 112], [303, 124, 291, 112], [6, 242, 291, 112], [303, 242, 291, 112]] }
+];
+const S = { lang: "fr", view: "intro", i: 0, resp: [], done: [], ok: [], paused: false, sel: null, page: 0 };
+
+function initResp() {
+  S.resp = CFG.map(c => c.type === "drag" ? c.correct.map(() => null) : c.type === "assoc" ? c.correct.map(() => "") :
+    c.type === "groups" ? c.groups.map(() => null) : (c.type === "multi" || c.type === "hsmulti") ? [] : c.type === "order" ? c.init.slice() : null);
+  S.done = Array(N).fill(false); S.ok = Array(N).fill(false); S.sel = null; S.page = 0;
+}
+initResp();
+
+const U = k => L[S.lang].ui[k];
+const ST = i => L[S.lang].steps[i];
+const fmtT = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nv = s => (S.lang === "en" ? s.replace(/(\d),(\d)/g, "$1.$2") : s);
+const pctTxt = p => (["fr", "es", "de", "pt"].indexOf(S.lang) >= 0 ? p + NB + "%" : p + "%");
+/* Aucun jeton de formule : symboles (U, I, R) et unités (V, A, Ω, Hz) restent écrits tels quels dans les textes */
+const tx = s => esc(s);
+const plain = s => String(s);
+
+function complete(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": return r.every(v => v !== null);
+    case "assoc": return r.every(v => v !== "");
+    case "groups": return r.every(v => v !== null);
+    case "multi": case "hsmulti": return r.length > 0;
+    case "order": return true;
+    default: return r !== null;
+  }
+}
+function check(i) {
+  const c = CFG[i], r = S.resp[i];
+  switch (c.type) {
+    case "drag": case "order": return r.join() === c.correct.join();
+    case "assoc": return r.every((v, k) => Number(v) === c.correct[k]);
+    case "groups": return r.every((v, k) => v === c.groups[k].correct);
+    case "multi": case "hsmulti": return r.length === c.correct.length && c.correct.every(x => r.indexOf(x) >= 0);
+    default: return r === c.correct;
+  }
+}
+function groupOpts(i, g) {
+  const c = CFG[i], st = ST(i);
+  if (st.groups[g].opts) return st.groups[g].opts;
+  return c.groups[g].vals.map(nv);
+}
+function singleOpts(i) { const c = CFG[i]; return c.vals ? c.vals.map(v => (c.pre || "") + nv(v)) : ST(i).opts; }
+function ansText(i, r, isCorrect) {
+  const c = CFG[i], st = ST(i);
+  switch (c.type) {
+    case "single": return r == null ? null : singleOpts(i)[r];
+    case "valpick": return r == null ? null : (c.pre || "") + nv(c.vals[r]);
+    case "assoc": return r.every(v => v === "") ? null : r.map((v, k) => st.items[k] + " → " + (v === "" ? "—" : st.choices[+v])).join(" · ");
+    case "groups": return r.every(v => v == null) ? null : r.map((v, g) => (v == null ? "—" : groupOpts(i, g)[v])).join(" · ");
+    case "drag": return r.every(v => v == null) ? null : r.map((l, z) => st.zones[z] + " = " + (l == null ? "—" : st.labels[l])).join(" · ");
+    case "order": return r.map((k, p) => (p + 1) + ". " + st.order[k] + " (" + c.letters[k] + ")").join(" → ");
+    case "hsmulti": return r.length ? r.slice().sort((a, b) => a - b).map(k => st.items[k]).join(" ; ") : null;
+    case "multi": {
+      if (isCorrect) return c.correct.map(k => st.items[k]).join(" ; ");
+      if (!r.length) return null;
+      const good = r.filter(x => c.correct.indexOf(x) >= 0).length, bad = r.length - good + (c.correct.length - good);
+      return fmtT(U("multiAns"), { c: good, n: c.correct.length, w: bad });
+    }
+  }
+  return null;
+}
+function corrText(i) {
+  const c = CFG[i];
+  if (c.type === "drag" || c.type === "assoc" || c.type === "order") return ansText(i, c.correct.map(x => c.type === "assoc" ? String(x) : x));
+  if (c.type === "groups") return ansText(i, c.groups.map(g => g.correct));
+  if (c.type === "multi") return ansText(i, c.correct, true);
+  return ansText(i, c.correct);
+}
+
+/* ---------- Icônes ---------- */
+const IC_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#5EE0A0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#06331F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_KO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#FF9A8C"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4A0E08" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_R = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_U = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_D = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC_PAUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+const IC_PLAY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+
+/* ---------- Dessins SVG ---------- */
+const BG = "#0E2C5A";
+const G = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const T = (x, y, t, a = "middle", cls = "lbl") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+const NT = (x, y, t, a = "middle", cls = "lbl val") => T(x, y, nv(t), a, cls);
+function tag(x, y, t, cls = "") { const w = Math.max(70, t.length * 9.2 + 28); return G(x, y, `<rect class="tagr ${cls}" x="${-w / 2}" y="-17" width="${w}" height="34" rx="17"/><text class="tagt" y="6" text-anchor="middle">${esc(t)}</text>`); }
+const vtag = (x, y, t, cls = "") => tag(x, y, nv(t), cls);
+const mkL = (x, y, l) => G(x, y, `<circle r="16" fill="#FFD27A" stroke="#0b2350" stroke-width="2.5"/><text class="lett" y="7" text-anchor="middle">${l}</text>`);
+/* fils et circulation des électrons (animation pausable) */
+const W = d => `<path class="wire" d="${d}"/>`;
+const EF = d => `<path class="flow" d="${d}"/>`;
+const bgr = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${BG}"/>`;
+/* pile / générateur continu : o = "v" (fil vertical) ou "h" ; borne + = grande plaque, côté haut (v) ou gauche (h) */
+function bat(x, y, o = "v", k = 1) {
+  const a = 18 * k, b = 9 * k, g = 5 * k;
+  if (o === "v") return `${bgr(x - a - 2, y - g - 3, 2 * a + 4, 2 * g + 6)}<path d="M${x - a} ${y - g}H${x + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - b} ${y + g}H${x + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x + a + 4}" y="${y - g - 2}">+</text><text class="pm" x="${x + b + 6}" y="${y + g + 14}">−</text>`;
+  return `${bgr(x - g - 3, y - a - 2, 2 * g + 6, 2 * a + 4)}<path d="M${x - g} ${y - a}V${y + a}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x + g} ${y - b}V${y + b}" stroke="#F4F8FF" stroke-width="7"/>` +
+    `<text class="pm" x="${x - g - 14}" y="${y - a + 4}">+</text><text class="pm" x="${x + g + 4}" y="${y - b - 2}">−</text>`;
+}
+/* lampe (cercle + croix) */
+const lamp = (x, y, on = true, r = 13) => `${on ? `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="#FFD27A" opacity=".28" class="glow"/>` : ""}<circle cx="${x}" cy="${y}" r="${r}" fill="${on ? "#FFE9A8" : BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x + r * 0.7} ${y - r * 0.7}L${x - r * 0.7} ${y + r * 0.7}" stroke="#0b2350" stroke-width="2.4"/>`;
+/* résistance (rectangle) */
+const res = (x, y, o = "v", L = 40, w = 16) => o === "v" ? `<rect x="${x - w / 2}" y="${y - L / 2}" width="${w}" height="${L}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>` : `<rect x="${x - L / 2}" y="${y - w / 2}" width="${L}" height="${w}" rx="2" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/>`;
+/* interrupteur fermé, sur fil horizontal */
+const sw = (x, y) => `${bgr(x - 16, y - 10, 32, 14)}<circle cx="${x - 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><circle cx="${x + 13}" cy="${y}" r="3.2" fill="#F4F8FF"/><path d="M${x - 13} ${y}L${x + 13} ${y - 3}" stroke="#F4F8FF" stroke-width="3" stroke-linecap="round"/>`;
+/* appareil de mesure : V, A ou Ω */
+const meter = (x, y, l, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2350" stroke="#55C2FB" stroke-width="3"/><text class="mtr" x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${(r * 1.25).toFixed(0)}px">${l}</text>`;
+/* source alternative (cercle + ~) */
+const acSrc = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BG}" stroke="#F4F8FF" stroke-width="3"/><path d="M${x - r * 0.55} ${y}q${r * 0.275} ${-r * 0.5} ${r * 0.55} 0t${r * 0.55} 0" fill="none" stroke="#FFD27A" stroke-width="3"/>`;
+const sine = (x, y, w, a, n = 2) => { let d = `M${x} ${y}`; const q = w / (n * 2); for (let k = 0; k < n * 2; k++) d += `q${q / 2} ${(k % 2 ? a : -a) * 1.3} ${q} 0`; return `<path d="${d}" fill="none" stroke="#FFD27A" stroke-width="3"/>`; };
+const panelR = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${BG}" stroke="rgba(170,210,255,.45)" stroke-width="1.5"/>`;
+
+/* étiquette de valeur avec son repère numéroté, à droite (d = 1) ou à gauche (d = -1) */
+const tagW = t => Math.max(70, t.length * 9.2 + 28);
+const ntag = (x, y, t, n, d) => vtag(x, y, t) + mkL(x + d * (tagW(t) / 2 + 20), y, n);
+/* circuit de relevés de l'étape 1 : générateur (gauche), ampèremètre (haut), résistance (droite) ; v et n = [générateur, ampèremètre, résistance] */
+function readRig(x0, t, v, n) {
+  const L = x0 + 40, R = x0 + 248, Tp = 120, B = 300, mid = 210, cx = (L + R) / 2;
+  return `${panelR(x0, 8, 288, 344)}${T(x0 + 144, 40, t, "middle", "lbl small2")}${W(`M${L} ${Tp}H${R}V${B}H${L}Z`)}${EF(`M${L} ${mid + 16}V${B}H${R}V${Tp}H${L}V${mid - 16}`)}
+    ${bat(L, mid, "v", 1.2)}${res(R, mid, "v", 60, 22)}${meter(cx, Tp, "A", 17)}
+    ${ntag(cx + 14, Tp - 44, v[1], n[1], -1)}${ntag(L + 66, mid - 40, v[0], n[0], 1)}${ntag(R - 66, mid + 40, v[2], n[2], -1)}`;
+}
+
+const VIS = [
+  /* 1 — deux circuits de relevés, six valeurs numérotées */
+  s => readRig(8, s.c1, ["4,5 V", "15 mA", "300 Ω"], [1, 2, 3]) + readRig(304, s.c2, ["36 V", "30 mA", "1,2 kΩ"], [6, 5, 4]),
+  /* 2 — loi d'Ohm et trois cas : grandeurs connues → grandeur cherchée */
+  s => `${panelR(8, 8, 200, 344)}${T(108, 126, s.base, "middle", "lbl small2")}<text class="lbl" x="108" y="188" text-anchor="middle" style="font-size:28px">U = R × I</text>${NT(108, 236, "V = Ω × A")}
+    ${T(400, 30, s.known, "middle", "lbl small")}${T(530, 30, s.sought, "middle", "lbl small")}
+    ${[["R · I", "U = ?"], ["U · R", "I = ?"], ["U · I", "R = ?"]].map((r, k) => { const y = 44 + k * 104; return `${panelR(224, y, 368, 96)}${mkL(256, y + 48, k + 1)}${T(400, y + 55, r[0], "middle", "lbl sym")}<path d="M440 ${y + 48}H474" stroke="#55C2FB" stroke-width="3"/><path d="M486 ${y + 48}l-12 -7v14z" fill="#55C2FB"/>${tag(530, y + 48, r[1], "q")}`; }).join("")}`,
+  /* 3 — rappels de conversion et trois cas de calcul */
+  s => `${panelR(8, 8, 248, 344)}${T(132, 52, s.conv)}
+    ${["1 mA = 0,001 A", "1 kΩ = 1\u00a0000 Ω"].map((f, k) => `<rect x="28" y="${84 + k * 90}" width="208" height="64" rx="12" class="sbox"/>${NT(132, 123 + k * 90, f)}`).join("")}
+    ${T(132, 300, s.tip, "middle", "lbl small")}
+    ${[["9 V", "450 Ω", "I = ?"], ["2,2 kΩ", "5 mA", "U = ?"], ["15 V", "25 mA", "R = ?"]].map((r, k) => { const y = 8 + k * 116; return `${panelR(272, y, 320, 108)}${mkL(298, y + 54, k + 1)}${NT(326, y + 61, r[0], "start")}${NT(412, y + 61, r[1], "start")}${tag(540, y + 54, r[2], "q")}`; }).join("")}`,
+  /* 4 — graphique I(U) à R constante : 20 mA sous 3 V, intensité inconnue sous 6 V (choix à droite) */
+  s => { const X = u => 80 + u * 40, Y = i => 300 - i * 4.8;
+    return `${panelR(8, 8, 432, 344)}<path d="M${X(0)} ${Y(0)}H${X(8.4)}M${X(0)} ${Y(0)}V${Y(52)}" stroke="#F4F8FF" stroke-width="3"/><path d="M${X(8.4) + 10} ${Y(0)}l-12 -6v12zM${X(0)} ${Y(52) - 10}l-6 12h12z" fill="#F4F8FF"/>
+    ${T(X(0) + 14, 52, s.i, "start", "lbl small")}${T(428, 44, s.r, "end", "lbl small2")}${T(428, 346, s.u, "end", "lbl small")}
+    ${NT(X(0) - 12, Y(0) + 22, "0", "end", "lbl small2 val")}${[3, 6].map(u => `<path d="M${X(u)} ${Y(0)}v8" stroke="#F4F8FF" stroke-width="2"/>${NT(X(u), Y(0) + 24, String(u), "middle", "lbl small2 val")}`).join("")}
+    <path d="M${X(0) - 8} ${Y(20)}h8" stroke="#F4F8FF" stroke-width="2"/>${NT(X(0) - 12, Y(20) + 6, "20", "end", "lbl small2 val")}
+    <path d="M${X(3)} ${Y(0)}V${Y(20)}H${X(0)}" fill="none" stroke="#FA9035" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${X(3)}" cy="${Y(20)}" r="8" fill="#FFD27A" stroke="#0b2350" stroke-width="2"/>${vtag(X(3), Y(20) - 36, "3 V · 20 mA")}
+    <path d="M${X(6)} ${Y(0)}V${Y(46)}" stroke="#55C2FB" stroke-width="2.5" stroke-dasharray="6 5"/>${tag(X(6), Y(40), "I = ?", "q")}`; },
+  /* 5 — fiche de six calculs A…F */
+  () => [["U = R × I", "470 Ω × 10 mA = 4\u00a0700 V"], ["I = U / R", "6 V / 300 Ω = 0,02 A"], ["R = U / I", "3 V / 0,1 A = 30 Ω"], ["I = R / U", "200 Ω / 10 V = 20 A"], ["R = U / I", "7 V / 2 mA = 3,5 Ω"], ["U = R × I", "1\u00a0000 Ω × 0,008 A = 8 V"]]
+    .map((c, k) => { const x = 6 + (k % 2) * 297, y = 6 + Math.floor(k / 2) * 118; return `${panelR(x + 4, y + 4, 283, 104)}${T(x + 145, y + 36, c[0])}${NT(x + 145, y + 66, c[1])}`; }).join("")
+];
+
+/* ---------- Éléments de la page ---------- */
+const $ = s => document.querySelector(s);
+let main, nav, prog, live;
+let suppressClick = false, drag = null;
+function announce(msg) { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 60); }
+
+function render(focusSel) {
+  const u = L[S.lang].ui;
+  document.documentElement.lang = S.lang;
+  document.title = u.module + " – " + u.introTitle;
+  $("#mod").textContent = u.module;
+  $("#langLbl").textContent = u.lang;
+  $("#langSel").value = S.lang;
+  renderPause(); renderProg();
+  if (S.view === "intro") renderIntro();
+  else if (S.view === "step") renderStep();
+  else if (S.view === "result") renderResult();
+  else renderReview();
+  renderNav();
+  requestAnimationFrame(() => {
+    fit();
+    if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+  });
+}
+function renderPause() {
+  const b = $("#pauseBtn");
+  document.body.classList.toggle("paused", S.paused);
+  b.innerHTML = (S.paused ? IC_PLAY : IC_PAUSE) + '<span class="btxt">' + esc(S.paused ? U("resume") : U("pause")) + "</span>";
+  b.setAttribute("aria-label", S.paused ? U("resumeAria") : U("pauseAria"));
+}
+function renderProg() {
+  if (S.view === "intro") { prog.hidden = true; prog.innerHTML = ""; return; }
+  prog.hidden = false;
+  const cur = S.view === "step" ? S.i : -1, n = S.view === "step" ? S.i + 1 : N;
+  prog.setAttribute("aria-label", U("progress"));
+  let h = `<p class="ptxt">${esc(fmtT(U("stepOf"), { n: n, t: N }))}</p><ol class="dots">`;
+  for (let k = 0; k < N; k++) {
+    const st = k === cur ? "cur" : (S.done[k] ? "done" : "todo");
+    const t = k === cur ? U("stCur") : (S.done[k] ? U("stDone") : U("stTodo"));
+    h += `<li><span class="dot ${st}" aria-hidden="true">${S.done[k] && k !== cur ? CHK : (k + 1)}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(t)}</span>${k < N - 1 ? `<span class="seg${S.done[k] ? " done" : ""}" aria-hidden="true"></span>` : ""}</li>`;
+  }
+  prog.innerHTML = h + "</ol>";
+}
+function renderIntro() {
+  const hero = `<svg class="hero" viewBox="0 0 980 230" role="img" aria-label="${esc(U("introAlt"))}"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6CB8"/><stop offset="1" stop-color="#123F7C"/></linearGradient></defs>
+    <rect width="980" height="230" rx="14" fill="url(#hb)"/><rect x="30" y="18" width="560" height="194" rx="12" fill="${BG}" opacity=".55"/>
+    ${W("M110 60H470V180H110Z")}${EF("M110 140V180H470V60H110V100")}
+    ${bat(110, 120, "v", 1.3)}${sw(200, 60)}${lamp(280, 60)}${res(470, 120, "v", 50, 20)}${W("M470 92H530V148H470")}${meter(530, 120, "V", 17)}${meter(290, 180, "A", 17)}
+    <rect x="620" y="22" width="330" height="186" rx="12" fill="rgba(240,246,255,.12)" stroke="#BFD6EE" stroke-width="2"/>
+    <text class="big" x="785" y="86" text-anchor="middle">U = R × I</text><text class="lbl val" x="785" y="122" text-anchor="middle">V = Ω × A</text>
+    <path d="M650 146H920" stroke="rgba(191,214,238,.45)" stroke-width="1.5"/><text class="lbl" x="710" y="184" text-anchor="middle">I = U / R</text><text class="lbl" x="860" y="184" text-anchor="middle">R = U / I</text>
+    <circle cx="40" cy="24" r="3" fill="#FA9035"/><circle cx="950" cy="214" r="3" fill="#7EE8A8"/><circle cx="600" cy="24" r="2.5" fill="#FA9035"/></svg>`;
+  main.innerHTML = `<section class="intro" aria-labelledby="introTitle"><div class="icard card fit">${hero}
+    <h1 id="introTitle" tabindex="-1">${esc(U("introTitle"))}</h1>
+    <p class="lead">${esc(U("introLead"))}</p>
+    <p class="case">${esc(U("introCase"))}</p>
+    <p class="meta">${esc(U("introMeta"))}</p>
+    <button type="button" class="btn pri big" id="startBtn" data-act="start" data-key="start">${esc(U("start"))}${AR_R}</button>
+  </div></section>`;
+}
+function mark(isC, chosen) { return isC ? IC_OK : (chosen ? IC_KO : ""); }
+function stage(inner, ov) { return `<div class="stagewrap"><div class="stage"><svg viewBox="0 0 600 360" aria-hidden="true" focusable="false">${inner}</svg>${ov || ""}</div></div>`; }
+function box(x, y, w, h) { return `left:${(x / 6).toFixed(2)}%;top:${(y / 3.6).toFixed(2)}%;width:${(w / 6).toFixed(2)}%;height:${(h / 3.6).toFixed(2)}%`; }
+
+function renderStep() {
+  const i = S.i, c = CFG[i], st = ST(i), done = S.done[i], r = S.resp[i];
+  let vis = "", inter = "", hint = "", role = "img";
+  const cls = (isC, sel) => done ? (isC ? " is-ok" : (sel ? " is-ko" : "")) : "";
+  const seg = (g, opts, cur, corr, key) => opts.map((o, v) => { const sel = cur === v; return `<button type="button" class="opt sm${cls(v === corr, sel)}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="${key}-${g}-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === corr, sel)}</span>` : ""}</button>`; }).join("");
+  switch (c.type) {
+    case "assoc": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="arows">` + st.items.map((it, k) => { const v = r[k]; return `<div class="arow"><label for="as${k}">${done ? (Number(v) === c.correct[k] ? IC_OK : IC_KO) : ""}${tx(it)}</label><select id="as${k}" data-row="${k}" ${done ? "disabled" : ""}><option value="">${esc(U("choose"))}</option>${c.order.map(o => `<option value="${o}"${String(o) === v ? " selected" : ""}>${esc(st.choices[o])}</option>`).join("")}</select></div>`; }).join("") + `</div>`;
+      break;
+    }
+    case "single": {
+      vis = stage(VIS[i](st.svg, r, done));
+      inter = `<div class="opts" role="group" aria-labelledby="qText">` + singleOpts(i).map((o, v) => { const sel = r === v; return `<button type="button" class="opt${cls(v === c.correct, sel)}" data-act="pick" data-v="${v}" data-key="o-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="rad" aria-hidden="true"></span><span class="otx">${tx(o)}</span>${done ? `<span class="mk">${mark(v === c.correct, sel)}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "valpick": {
+      role = "group";
+      const ov = c.vals.map((v, k) => { const sel = r === k; return `<button type="button" class="vbtn${cls(k === c.correct, sel)}" style="${box(452, 44 + k * 72, 136, 56)}" data-act="pick" data-v="${k}" data-key="v-${k}" aria-pressed="${sel}" ${done ? "disabled" : ""}>${done ? mark(k === c.correct, sel) : ""}<span>${esc((c.pre || "") + nv(v))}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = c.data ? `<div class="fxcard"><p class="fxl">${esc(U("data"))}</p><p class="fxm">${tx(c.data.m)}</p><p class="fxd">${esc(nv(c.data.d))}</p></div>` : "";
+      break;
+    }
+    case "groups": {
+      const show = g => !c.progressive || done || g === 0 || r[g - 1] != null;
+      let ov = "";
+      inter = c.groups.map((gr, g) => {
+        if (!show(g)) return "";
+        const lab = st.groups[g].label;
+        if (gr.visual) {
+          role = "group";
+          const names = st.groups[g].opts;
+          ov = names.map((nm, v) => { const sel = r[g] === v; const sp = gr.spots[v]; return `<button type="button" class="hs${cls(v === gr.correct, sel)}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="gpick" data-g="${g}" data-v="${v}" data-key="vg-${v}" aria-pressed="${sel}" ${done ? "disabled" : ""}><span class="ztag">${done ? mark(v === gr.correct, sel) : ""}${esc(nm)}</span></button>`; }).join("");
+          const okv = done && r[g] === gr.correct;
+          return `<div class="grp"><p class="glab">${tx(lab)}</p><p class="gsel">${done ? (okv ? IC_OK : IC_KO) : ""}${r[g] == null ? esc(U("notSel")) : esc(names[r[g]])}</p>${done && !okv ? `<p class="gsel exp">${IC_OK}<span class="sr">${esc(U("expected"))} : </span>${esc(names[gr.correct])}</p>` : ""}</div>`;
+        }
+        return `<div class="grp" role="group" aria-label="${esc(plain(lab))}"><p class="glab">${tx(lab)}</p><div class="segs">${seg(g, groupOpts(i, g), r[g], gr.correct, "g")}</div></div>`;
+      }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      break;
+    }
+    case "drag": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hDrag");
+      inter = `<div class="dzrows">` + st.zones.map((zn, z) => { const l = r[z]; const okz = done && l === c.correct[z]; return `<button type="button" class="dz row${l != null ? " filled" : ""}${done ? (okz ? " is-ok" : " is-ko") : ""}" data-act="dz" data-z="${z}" data-key="dz-${z}" ${done ? "disabled" : ""}><span class="zn">${done ? (okz ? IC_OK : IC_KO) : ""}${esc(zn)}</span><span class="zv">${l != null ? esc(st.labels[l]) : esc(U("zoneEmpty"))}</span></button>`; }).join("") + `</div>`;
+      inter += `<div class="chips" role="group" aria-labelledby="qText">` + st.labels.map((lab, l) => { const z = r.indexOf(l); return `<button type="button" class="chip" data-act="chip" data-l="${l}" data-key="chip-${l}" aria-pressed="${S.sel === l}" ${done ? "disabled" : ""}>${esc(lab)}${z >= 0 ? `<span class="where"> → ${z + 1}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+    case "order": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hOrder");
+      inter = `<ol class="ord">` + r.map((item, p) => { const okp = done && item === c.correct[p]; const t = st.order[item];
+        return `<li class="${done ? (okp ? "is-ok" : "is-ko") : ""}"><span class="pos" aria-hidden="true">${p + 1}</span><span class="let" aria-hidden="true">${c.letters[item]}</span><span class="otx">${esc(t)}<span class="sr"> (${c.letters[item]})</span></span>${done ? `<span class="mk">${okp ? IC_OK : IC_KO}</span>` :
+        `<button type="button" class="mv" data-act="up" data-item="${item}" data-key="up-${item}" ${p === 0 ? "disabled" : ""} aria-label="${esc(U("up"))}, ${esc(t)}">${AR_U}</button><button type="button" class="mv" data-act="down" data-item="${item}" data-key="dn-${item}" ${p === r.length - 1 ? "disabled" : ""} aria-label="${esc(U("down"))}, ${esc(t)}">${AR_D}</button>`}</li>`; }).join("") + `</ol>`;
+      break;
+    }
+    case "hsmulti": {
+      role = "group"; hint = U("hSpots");
+      const ov = c.spots.map((sp, k) => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="hs hm${st2}" style="${box(sp[0], sp[1], sp[2], sp[3])}" data-act="htoggle" data-v="${k}" data-key="h-${k}" aria-pressed="${on}" aria-label="${esc(st.spots[k])}" ${done ? "disabled" : ""}><span class="ztag">${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}${c.letters[k]}</span></button>`; }).join("");
+      vis = stage(VIS[i](st.svg, r, done), ov);
+      inter = `<div class="legend"><p class="glab">${esc(U("legend"))}</p><ul class="leg">` + st.items.map((it, k) => { const on = r.indexOf(k) >= 0; const good = c.correct.indexOf(k) >= 0;
+        return `<li class="${on ? "on" : ""}${done && good ? " good" : ""}"><span class="lbox" aria-hidden="true">${on ? CHK : ""}</span><span>${esc(it)}${c.obs[k] ? `<span class="lo"> : ${esc([].concat(c.obs[k]).map(o => st.svg[o]).join(" · "))}</span>` : ""}</span><span class="sr"> : ${esc(on ? U("selected") : U("notSel"))}</span>${done && (good || on) ? (good ? IC_OK : IC_KO) : ""}</li>`; }).join("") + `</ul></div>`;
+      break;
+    }
+    case "multi": {
+      vis = stage(VIS[i](st.svg, r, done)); hint = U("hMulti");
+      inter = `<div class="checks" role="group" aria-labelledby="qText">` + c.order.map(k => { const on = r.indexOf(k) >= 0, good = c.correct.indexOf(k) >= 0;
+        const st2 = done ? (good ? (on ? " is-ok" : " is-miss") : (on ? " is-ko" : "")) : "";
+        return `<button type="button" class="chk${st2}" role="checkbox" aria-checked="${on}" data-act="toggle" data-v="${k}" data-key="c-${k}" ${done ? "aria-disabled=\"true\"" : ""}><span class="box" aria-hidden="true"></span><span class="otx">${tx(st.items[k])}</span>${done ? `<span class="mk">${good ? IC_OK : (on ? IC_KO : "")}</span>` : ""}</button>`; }).join("") + `</div>`;
+      break;
+    }
+  }
+  const fb = done ? `<div class="fb ${S.ok[i] ? "ok" : "ko"}" id="fb"><p class="fb-t">${S.ok[i] ? IC_OK : IC_KO}${esc(S.ok[i] ? U("ok") : U("ko"))}</p><p class="fb-x">${tx(S.ok[i] ? st.ok : st.ko)}</p><p class="fb-k"><span class="tag">${esc(U("remember"))}</span>${tx(st.key)}</p></div>` : "";
+  main.innerHTML = `<section class="step t-${c.type}${done ? " answered" : ""}${role === "group" ? " needvis" : ""}" aria-labelledby="stTitle">
+    <div class="qpanel card fit">
+      <div class="qhead"><span class="badge">${esc(U("step"))} ${i + 1}/${N}</span><h2 id="stTitle" tabindex="-1">${esc(st.title)}</h2></div>
+      <p class="sit"><span class="lab">${esc(U("situation"))}</span>${tx(st.sit)}</p>
+      <p class="q" id="qText">${tx(st.q)}</p>
+      ${hint && !done ? `<p class="hint">${esc(hint)}</p>` : ""}
+      <div class="inter">${inter}</div>
+      ${fb}
+    </div>
+    <div class="visual card fit" role="${role}" aria-label="${esc(st.alt)}">${vis}</div>
+  </section>`;
+}
+
+function notionsToReview() { const out = []; S.ok.forEach((o, k) => { if (!o) { const n = ST(k).notion; if (out.indexOf(n) < 0) out.push(n); } }); return out; }
+function renderResult() {
+  const s = S.ok.filter(Boolean).length, p = Math.round(s / N * 100);
+  const lvl = s >= 5 ? 3 : s >= 3 ? 2 : 1;
+  const C = 2 * Math.PI * 52, d = (C * s / N).toFixed(1);
+  const fails = notionsToReview();
+  main.innerHTML = `<section class="result" aria-labelledby="resTitle">
+    <div class="card rcard rsum fit">
+      <h2 id="resTitle" tabindex="-1">${esc(U("finalTitle"))}</h2>
+      <div class="rs-top">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(fmtT(U("scoreAria"), { s: s, t: N }))}"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>${s ? `<circle cx="60" cy="60" r="52" fill="none" stroke="url(#gRing)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${d} 400" transform="rotate(-90 60 60)"/>` : ""}<text x="60" y="66" text-anchor="middle" class="rnum">${s}/${N}</text></svg>
+        <div class="kpis"><p class="kpi"><span>${esc(U("score"))}</span><strong>${s} / ${N}</strong></p><p class="kpi"><span>${esc(U("rate"))}</span><strong>${pctTxt(p)}</strong></p></div>
+      </div>
+      <p class="lvl lvl${lvl}"><span class="lvlb" aria-hidden="true">${lvl > 1 ? IC_OK : IC_KO}</span>${esc(U("lvl" + lvl + "t"))}</p>
+      <p class="lmsg">${esc(U("lvl" + lvl + "m"))}</p>
+    </div>
+    <div class="card rcard rdet fit">
+      <h3>${esc(U("passed"))} (${s})</h3>
+      <ul class="rsteps n5" style="grid-template-columns:repeat(5,minmax(0,1fr))">${S.ok.map((o, k) => `<li class="${o ? "ok" : "ko"}">${o ? IC_OK : IC_KO}<span>${k + 1}</span><span class="sr">${esc(U("step"))} ${k + 1}, ${esc(o ? U("success") : U("fail"))}</span></li>`).join("")}</ul>
+      <h3>${esc(U("toReview"))}</h3>
+      ${fails.length ? `<ul class="notions">${fails.map(n => `<li><span class="nn" aria-hidden="true">!</span><span>${esc(n)}</span></li>`).join("")}</ul>` : `<p class="none">${esc(U("noneReview"))}</p>`}
+      <div class="rbtns"><button type="button" class="btn pri" data-act="review" data-key="review">${esc(U("review"))}</button><button type="button" class="btn" data-act="restart" data-key="restart">${esc(U("restart"))}</button></div>
+    </div>
+  </section>`;
+}
+function perPage() {
+  if (window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 520px)").matches) return 8;
+  if (window.matchMedia("(min-width: 600px) and (min-height: 520px)").matches) return 4;
+  return 2;
+}
+function pageCount() { return Math.ceil(N / perPage()); }
+function renderReview() {
+  const pp = perPage(), pages = Math.ceil(N / pp);
+  if (S.page > pages - 1) S.page = pages - 1;
+  const ks = []; for (let k = S.page * pp; k < Math.min(N, (S.page + 1) * pp); k++) ks.push(k);
+  main.innerHTML = `<section class="review pp${pp}" aria-labelledby="rvTitle">
+    <h2 id="rvTitle" tabindex="-1">${esc(U("reviewTitle"))}</h2>
+    <div class="rgrid fit">${ks.map(k => { const o = S.ok[k], a = S.done[k] ? ansText(k, S.resp[k]) : null;
+      return `<article class="card rv fit ${o ? "ok" : "ko"}"><p class="rvh"><span class="badge">${esc(U("step"))} ${k + 1}</span><span class="st">${o ? IC_OK : IC_KO}${esc(o ? U("success") : U("fail"))}</span></p><h3>${esc(ST(k).title)}</h3><p><span class="lab2">${esc(U("yours"))}</span> ${esc(a == null ? U("noAnswer") : plain(a))}</p>${o ? "" : `<p><span class="lab2">${esc(U("expected"))}</span> ${esc(plain(corrText(k)))}</p>`}</article>`; }).join("")}</div>
+  </section>`;
+}
+function renderNav() {
+  if (S.view === "intro" || S.view === "result") { nav.hidden = true; nav.innerHTML = ""; return; }
+  nav.hidden = false;
+  if (S.view === "review") {
+    const pages = pageCount();
+    nav.innerHTML = `<button type="button" class="btn" data-act="back" data-key="back">${AR_L}<span class="btxt">${esc(U("back"))}</span></button>
+      <p class="sp">${pages > 1 ? esc(fmtT(U("page"), { n: S.page + 1, t: pages })) : ""}</p>
+      ${pages > 1 ? `<button type="button" class="btn" data-act="pgprev" data-key="pgprev" ${S.page === 0 ? "disabled" : ""} aria-label="${esc(U("prevPage"))}">${AR_L}</button><button type="button" class="btn" data-act="pgnext" data-key="pgnext" ${S.page >= pages - 1 ? "disabled" : ""} aria-label="${esc(U("nextPage"))}">${AR_R}</button>` : ""}
+      <button type="button" class="btn pri" data-act="restart" data-key="restart2">${esc(U("restart"))}</button>`;
+    return;
+  }
+  const i = S.i, done = S.done[i], last = i === N - 1;
+  nav.innerHTML = `<button type="button" class="btn" data-act="prev" data-key="prev" aria-label="${esc(U("prev"))}">${AR_L}<span class="btxt" aria-hidden="true">${esc(U("prev"))}</span></button>
+    <p class="sp" id="navHint">${done ? "" : esc(U("needAnswer"))}</p>
+    ${done ? "" : `<button type="button" class="btn pri" data-act="validate" data-key="validate" ${complete(i) ? "" : "disabled"} aria-describedby="navHint">${esc(U("validate"))}</button>`}
+    <button type="button" class="btn${done ? " pri" : ""}" data-act="next" data-key="next" ${done ? "" : "disabled"}>${esc(last ? U("result") : U("next"))}${AR_R}</button>`;
+}
+
+/* ---------- Ajustement automatique : aucun défilement ---------- */
+function setK(k) { document.documentElement.style.setProperty("--k", k.toFixed(2)); }
+function overflowing() {
+  const els = [main].concat(Array.prototype.slice.call(main.querySelectorAll(".fit")));
+  return els.some(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
+}
+function fit() {
+  const root = main.firstElementChild; if (!root) return;
+  root.classList.remove("c1", "c2", "c3");
+  let k = 1; setK(k);
+  while (overflowing() && k > 0.8) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c1"); k = 1; setK(k);
+  while (overflowing() && k > 0.76) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c2"); k = 1; setK(k);
+  while (overflowing() && k > 0.72) { k -= 0.04; setK(k); }
+  if (!overflowing()) return;
+  root.classList.add("c3"); k = 1; setK(k);
+  while (overflowing() && k > 0.62) { k -= 0.04; setK(k); }
+}
+
+/* ---------- Actions ---------- */
+function validate() {
+  const i = S.i; if (S.done[i] || !complete(i)) return;
+  S.done[i] = true; S.ok[i] = check(i); S.sel = null;
+  render('[data-key="next"]');
+  const st = ST(i);
+  announce((S.ok[i] ? U("ok") : U("ko")) + ". " + plain(S.ok[i] ? st.ok : st.ko) + " " + U("remember") + " : " + plain(st.key));
+}
+function place(l, z) {
+  const arr = S.resp[S.i];
+  for (let k = 0; k < arr.length; k++) if (arr[k] === l) arr[k] = null;
+  arr[z] = l; S.sel = null;
+  render(`[data-key="dz-${z}"]`);
+  announce(fmtT(U("placed"), { l: ST(S.i).labels[l], z: ST(S.i).zones[z] }));
+}
+function act(a, b) {
+  const i = S.i;
+  switch (a) {
+    case "start": S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "prev": if (S.i > 0) { S.i--; render("#stTitle"); } else { S.view = "intro"; render("#startBtn"); } break;
+    case "next": if (!S.done[i]) return; if (i < N - 1) { S.i++; render("#stTitle"); } else { S.view = "result"; render("#resTitle"); } break;
+    case "validate": validate(); break;
+    case "pick": if (S.done[i]) return; S.resp[i] = parseInt(b.dataset.v, 10); render(`[data-key="${b.dataset.key}"]`); break;
+    case "gpick": {
+      if (S.done[i]) return;
+      const g = parseInt(b.dataset.g, 10); S.resp[i][g] = parseInt(b.dataset.v, 10);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "up": case "down": {
+      if (S.done[i]) return;
+      const arr = S.resp[i], item = parseInt(b.dataset.item, 10), p = arr.indexOf(item), q = a === "up" ? p - 1 : p + 1;
+      if (q < 0 || q >= arr.length) return;
+      arr[p] = arr[q]; arr[q] = item;
+      let key = (a === "up" ? "up-" : "dn-") + item;
+      if (a === "up" && q === 0) key = "dn-" + item;
+      if (a === "down" && q === arr.length - 1) key = "up-" + item;
+      render(`[data-key="${key}"]`);
+      announce(fmtT(U("moved"), { l: ST(i).order[item], n: q + 1 }));
+      break;
+    }
+    case "htoggle":
+    case "toggle": {
+      if (S.done[i]) return;
+      const v = parseInt(b.dataset.v, 10), arr = S.resp[i], p = arr.indexOf(v);
+      if (p >= 0) arr.splice(p, 1); else arr.push(v);
+      render(`[data-key="${b.dataset.key}"]`); break;
+    }
+    case "chip": {
+      if (S.done[i]) return;
+      if (suppressClick) { suppressClick = false; return; }
+      const l = parseInt(b.dataset.l, 10); S.sel = S.sel === l ? null : l;
+      if (S.sel != null) { const arr = S.resp[i]; const z = Math.max(0, arr.indexOf(null)); render(`[data-key="dz-${z}"]`); announce(fmtT(U("labelSel"), { l: ST(i).labels[l] })); }
+      else render(`[data-key="chip-${l}"]`);
+      break;
+    }
+    case "dz": {
+      if (S.done[i]) return;
+      const z = parseInt(b.dataset.z, 10);
+      if (S.sel != null) place(S.sel, z);
+      else if (S.resp[i][z] != null) { S.resp[i][z] = null; render(`[data-key="dz-${z}"]`); announce(fmtT(U("removed"), { z: ST(i).zones[z] })); }
+      else announce(U("hDrag"));
+      break;
+    }
+    case "review": S.view = "review"; S.page = 0; render("#rvTitle"); break;
+    case "restart": initResp(); S.view = "step"; S.i = 0; render("#stTitle"); break;
+    case "back": S.view = "result"; render("#resTitle"); break;
+    case "pgprev": if (S.page > 0) { S.page--; render(S.page === 0 ? '[data-key="pgnext"]' : '[data-key="pgprev"]'); } break;
+    case "pgnext": if (S.page < pageCount() - 1) { S.page++; render(S.page >= pageCount() - 1 ? '[data-key="pgprev"]' : '[data-key="pgnext"]'); } break;
+    case "pause": S.paused = !S.paused; renderPause(); break;
+  }
+}
+
+/* ---------- Glisser-déposer (souris, stylet, tactile) ---------- */
+function onDown(e) { const c = e.target.closest(".chip"); if (!c || c.disabled || S.done[S.i]) return; drag = { l: parseInt(c.dataset.l, 10), x: e.clientX, y: e.clientY, el: c, moved: false, ghost: null }; }
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+    drag.moved = true; const g = document.createElement("div"); g.className = "ghost"; g.textContent = drag.el.firstChild.textContent;
+    document.body.appendChild(g); drag.ghost = g; drag.el.classList.add("dragging");
+  }
+  if (drag.moved) {
+    e.preventDefault(); drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    document.querySelectorAll(".dz").forEach(z => z.classList.toggle("hover", !!under && z.contains(under)));
+  }
+}
+function onUp(e) {
+  if (!drag) return; const d = drag; drag = null; if (!d.moved) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 400);
+  if (d.ghost) d.ghost.remove(); d.el.classList.remove("dragging");
+  const under = document.elementFromPoint(e.clientX, e.clientY); const z = under ? under.closest(".dz") : null;
+  document.querySelectorAll(".dz").forEach(x => x.classList.remove("hover"));
+  if (z && !z.disabled) place(d.l, parseInt(z.dataset.z, 10));
+}
+function onCancel() { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.classList.remove("dragging"); drag = null; } }
+
+/* ---------- Démarrage ---------- */
+function init() {
+  main = $("#main"); nav = $("#nav"); prog = $("#prog"); live = $("#live");
+  $("#langSel").innerHTML = LANGS.map(l => `<option value="${l}" lang="${l}">${esc(L[l].name)}</option>`).join("");
+  const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  S.paused = rm.matches;
+  if (rm.addEventListener) rm.addEventListener("change", e => { S.paused = e.matches; renderPause(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return; act(b.dataset.act, b); });
+  $("#pauseBtn").addEventListener("click", () => act("pause"));
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "langSel") { S.lang = t.value; render("#langSel"); announce(L[S.lang].name); }
+    else if (t.matches("select[data-row]")) { S.resp[S.i][parseInt(t.dataset.row, 10)] = t.value; render("#" + t.id); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel != null) { const l = S.sel; S.sel = null; render(`[data-key="chip-${l}"]`); } });
+  document.addEventListener("pointerdown", onDown);
+  document.addEventListener("pointermove", onMove, { passive: false });
+  document.addEventListener("pointerup", onUp);
+  document.addEventListener("pointercancel", onCancel);
+  let to = null;
+  window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { if (S.view === "review") render(); else fit(); }, 120); });
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById("app")) init();
+
+})();
+</script>
+</body>
+</html>
